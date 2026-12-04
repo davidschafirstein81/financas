@@ -153,6 +153,7 @@ if(!Array.isArray(state.cdbItens)){
     return {id: idx + 1, categoria: r.para || 'CDB', descricao: r.descricao || '', valor: Number(r.valor || 0)};
   });
 }
+if(state.cdbRetirado == null) state.cdbRetirado = 0;
 state.geminiKey = state.geminiKey || '';
 if(state.limiteMes == null) state.limiteMes = 400;
 if(!state.nextId) state.nextId = state.lancamentos.reduce(function(m,l){ return Math.max(m,l.id); }, 0) + 1;
@@ -231,6 +232,7 @@ function initSync(){
               return {id: idx + 1, categoria: r.para || 'CDB', descricao: r.descricao || '', valor: Number(r.valor || 0)};
             });
           }
+          if(state.cdbRetirado == null) state.cdbRetirado = 0;
           if(state.geminiKey) lsSet('fin_gemini_key_' + TOKEN, state.geminiKey);
           cacheLocal();
         }
@@ -383,37 +385,32 @@ function removeEntry(id){
   return {removido: id};
 }
 
+function calcCdbSaldo(){
+  var tot = (state.cdbItens || []).reduce(function(t,x){ return t + Number(x.valor || 0); }, 0);
+  return Math.round((tot - Number(state.cdbRetirado || 0)) * 100) / 100;
+}
+
 function cdbAdicionar(i){
   var valor = Math.round(Number(i.valor) * 100) / 100;
   if(!(valor > 0)) throw new Error('valor inválido');
   var item = {
     id: Date.now() + Math.floor(Math.random()*1000),
-    categoria: String(i.categoria || 'Reserva').slice(0, 60),
+    categoria: String(i.categoria || 'Aporte').slice(0, 60),
     descricao: String(i.descricao || '').slice(0, 120),
     valor: valor
   };
   state.cdbItens.push(item);
-  return {adicionado: item, saldo_cdb: state.cdbItens.reduce(function(t,x){ return t + x.valor; }, 0)};
+  addEntry({tipo:'cdb_aporte', nome:'CDB', valor:valor, categoria:item.categoria, descricao:item.descricao || item.categoria});
+  return {adicionado: item, saldo_cdb: calcCdbSaldo()};
 }
 
 function cdbRetirar(i){
-  var termo = String(i.termo || '').toLowerCase().trim();
-  var valor = i.valor != null ? Math.round(Number(i.valor) * 100) / 100 : null;
-  var idx = -1;
-  if(termo){
-    idx = state.cdbItens.findIndex(function(x){
-      return (x.categoria + ' ' + x.descricao).toLowerCase().indexOf(termo) >= 0;
-    });
-  }
-  if(idx < 0 && state.cdbItens.length === 1) idx = 0;
-  if(idx < 0) throw new Error('Item não encontrado no CDB: ' + termo);
-  var item = state.cdbItens[idx];
-  if(valor == null || valor >= item.valor - 0.005){
-    state.cdbItens.splice(idx, 1);
-  } else {
-    item.valor = Math.round((item.valor - valor) * 100) / 100;
-  }
-  return {removido_ou_atualizado: item, saldo_cdb: state.cdbItens.reduce(function(t,x){ return t + x.valor; }, 0)};
+  var valor = Math.round(Number(i.valor) * 100) / 100;
+  if(!(valor > 0)) throw new Error('valor inválido');
+  state.cdbRetirado = Math.round((Number(state.cdbRetirado || 0) + valor) * 100) / 100;
+  var desc = String(i.descricao || 'Retirada do CDB').slice(0, 120);
+  addEntry({tipo:'cdb_resgate', nome:'CDB', valor:valor, descricao:desc});
+  return {retirado: valor, saldo_cdb: calcCdbSaldo()};
 }
 
 function cdbDefinir(i){
@@ -426,7 +423,8 @@ function cdbDefinir(i){
       valor: Math.round(Number(x.valor || 0) * 100) / 100
     };
   }).filter(function(x){ return x.valor > 0; });
-  return {itens: state.cdbItens, saldo_cdb: state.cdbItens.reduce(function(t,x){ return t + x.valor; }, 0)};
+  state.cdbRetirado = 0;
+  return {itens: state.cdbItens, saldo_cdb: calcCdbSaldo()};
 }
 
 // ============================================================================
@@ -660,14 +658,14 @@ var GEMINI_TOOLS = [{
     },
     {
       name: 'cdb_retirar',
-      description: 'Retira/remove um valor ou item que saiu do CDB básico.',
+      description: 'Retira um valor do CDB básico: apenas diminui o saldo atual e registra no histórico de lançamentos lá embaixo (sem adicionar linha na tabela do CDB).',
       parameters: {
         type: 'OBJECT',
         properties: {
-          termo: {type:'STRING', description:'Palavra da categoria ou descrição do item a retirar/remover'},
-          valor: {type:'NUMBER', description:'Valor a retirar (opcional: se omitido ou igual ao total, remove o item)'}
+          valor: {type:'NUMBER', description:'Valor retirado do CDB'},
+          descricao: {type:'STRING', description:'Motivo da retirada (vai só para o histórico geral)'}
         },
-        required: ['termo']
+        required: ['valor']
       }
     },
     {
@@ -732,11 +730,11 @@ function systemInstruction(){
     '- Gasto no cartão sem fatura informada vai para a fatura do mês atual (' + mesAtual() + ').\n' +
     '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
     '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
-    '- CDB básico (registra APENAS o que está atualmente guardado nele; o saldo é a soma dos itens):\n' +
-    '  * Itens atuais no CDB básico: ' + JSON.stringify(state.cdbItens) + '\n' +
-    '  * Para colocar dinheiro no CDB básico, use cdb_adicionar (categoria, descricao, valor).\n' +
-    '  * Para tirar/gastar dinheiro do CDB básico, use cdb_retirar (termo, valor) — o item é reduzido ou removido da lista.\n' +
-    '  * Se o usuário disser o que restou/só tem no CDB (ex: "no CDB só tem 160,46 de Fatura Inter"), use cdb_definir.\n' +
+    '- CDB básico:\n' +
+    '  * Saldo atual do CDB: R$ ' + calcCdbSaldo().toFixed(2) + ' | Aportes na lista: ' + JSON.stringify(state.cdbItens) + '\n' +
+    '  * Quando o usuário colocar dinheiro no CDB, use cdb_adicionar (categoria, descricao, valor) — aparece na tabela do CDB e soma no saldo.\n' +
+    '  * Quando o usuário retirar dinheiro do CDB, use cdb_retirar (valor, descricao) — apenas diminui o saldo atual e registra no histórico lá embaixo, sem mexer na tabela do CDB.\n' +
+    '  * Se o usuário quiser redefinir/limpar a lista do CDB (ex: "deixa só X no CDB"), use cdb_definir.\n' +
     '  * Outros investimentos de renda fixa (ex: LIG, LCA, CDB AFINZ) continuam usando registrar(tipo="cdb_aporte", nome=...).\n' +
     '- Responda em até 3 frases curtas e diretas dizendo o que foi registrado e o novo total afetado.\n\n' +
     'Lançamentos atuais (id | data | tipo | descrição | valor | ...):\n' + (rows || '(nenhum)') + '\n\n' +
@@ -878,15 +876,15 @@ function renderApp(){
     ? tbl(['Ativo','Qtd','Preço médio','Total'], acRows, '<tr><td colspan="3"><b>Total da carteira</b></td><td class="num"><b>' + brl(sumAc) + '</b></td></tr>')
     : '<p class="empty">Nenhuma ação registrada.</p>';
 
-  // CDB básico: apenas o que está atualmente nele (saldo = soma exata)
+  // CDB básico: lista de aportes com valor exato (sem +/-) e saldo descontando retiradas
   var cdbItens = state.cdbItens || [];
-  var cdbSaldoReal = cdbItens.reduce(function(t, item){ return t + Number(item.valor || 0); }, 0);
+  var cdbSaldoReal = calcCdbSaldo();
   var cdbRows = cdbItens.map(function(item){
     return '<tr><td><b>' + esc(item.categoria) + '</b></td><td>' + esc(item.descricao || '—') + '</td><td class="num">' + brl(item.valor) + ' <button type="button" class="link-btn del-cdb" data-id="' + esc(item.id) + '" title="Remover" style="color:var(--danger);margin-left:6px;text-decoration:none">×</button></td></tr>';
   });
   var cdbBasico = cdbRows.length
-    ? tbl(['Categoria','Descrição','Valor'], cdbRows, '<tr><td colspan="2"><b>Total (Saldo)</b></td><td class="num"><b>' + brl(cdbSaldoReal) + '</b></td></tr>')
-    : '<p class="empty">Nada guardado no CDB básico no momento.</p>';
+    ? tbl(['Categoria','Descrição','Valor'], cdbRows, '<tr><td colspan="2"><b>Saldo atual</b></td><td class="num"><b>' + brl(cdbSaldoReal) + '</b></td></tr>')
+    : '<p class="empty">Nenhum aporte no CDB básico ainda.</p>';
 
   // Investimentos fora do comum
   var invs = state.lancamentos.filter(function(l){ return l.tipo === 'cdb_aporte' && l.nome !== 'CDB'; });
