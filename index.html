@@ -148,7 +148,9 @@ state.lancamentos = state.lancamentos || [];
 state.chat = state.chat || [];
 state.comprovantes = state.comprovantes || [];
 state.cdbSaques = state.cdbSaques || [];
+          if(state.limiteMes == null) state.limiteMes = 400;
 state.geminiKey = state.geminiKey || '';
+if(state.limiteMes == null) state.limiteMes = 400;
 if(!state.nextId) state.nextId = state.lancamentos.reduce(function(m,l){ return Math.max(m,l.id); }, 0) + 1;
 
 var db = null;
@@ -615,6 +617,17 @@ var GEMINI_TOOLS = [{
       }
     },
     {
+      name: 'definir_limite',
+      description: 'Define o novo valor total do limite mensal pessoal (Ainda posso gastar).',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          valor: {type:'NUMBER', description:'Novo valor total do limite mensal em reais'}
+        },
+        required: ['valor']
+      }
+    },
+    {
       name: 'resumo',
       description: 'Retorna os totais atuais: faturas, categorias, devedores, ações e CDB.',
       parameters: { type: 'OBJECT', properties: {} }
@@ -632,11 +645,18 @@ function systemInstruction(){
     'REGRA DE OURO PARA COMPRAS DE OUTRAS PESSOAS NO CARTÃO: Se o usuário disser que OUTRA PESSOA comprou algo para ela no cartão dele (ex.: "Dani comprou um milkshake para ele de 30,6 reais no cartão inter"), você DEVE chamar a ferramenta registrar DUAS VEZES:\n' +
     '  1) Um "gasto" no cartão e fatura citados (ou mês atual se não citado), com descrição citando o item e a pessoa (ex: "Milkshake do Dani"), categoria "Outros".\n' +
     '  2) Um "emprestimo" no MESMO valor com pessoa = nome da pessoa (ex: "Dani"), para que ela passe a dever esse valor até pagar.\n' +
+    'Categorias de gasto:\n' +
+    '- Se o usuário disser que ELE gastou / comprou algo para ele mesmo, use categoria = "David" (desconta 100% do "Ainda posso gastar").\n' +
+    '- Se o usuário disser que "amor" comprou ou foi gasto com a namorada, use categoria = "amor" (desconta 50% do "Ainda posso gastar").\n' +
+    '- Gastos gerais ou compras de terceiros que viram dívida usam categoria = "Outros".\n' +
+    'Limite mensal ("Ainda posso gastar"):\n' +
+    '- O limite atual é R$ ' + Number(state.limiteMes != null ? state.limiteMes : 400).toFixed(2) + '.\n' +
+    '- Se o usuário disser que pode gastar mais/menos ou informar um novo limite (ex: "posso gastar mais 100" ou "meu limite agora é 600"), chame definir_limite com o novo valor TOTAL do limite.\n' +
     'Outras regras:\n' +
     '- Gasto no cartão sem fatura informada vai para a fatura do mês atual (' + mesAtual() + ').\n' +
     '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
     '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
-    '- CDB/CDD: aportes usam "cdb_aporte" (nome="CDB" para o CDB básico) e saques usam "registrar_saque_cdb".\n' +
+    '- CDB/CDD: aportes no CDB básico usam "cdb_aporte" com nome="CDB", valor, categoria (ex: "Reserva", "Emergência", "Aporte") e descricao (motivo/origem). Saques usam "registrar_saque_cdb".\n' +
     '- Responda em até 3 frases curtas e diretas dizendo o que foi registrado e o novo total afetado.\n\n' +
     'Lançamentos atuais (id | data | tipo | descrição | valor | ...):\n' + (rows || '(nenhum)') + '\n\n' +
     'Totais atuais: ' + JSON.stringify(summarize(state)).slice(0,4000);
@@ -646,6 +666,7 @@ function execLocalTool(name, args){
   if(name === 'registrar') return addEntry(args || {});
   if(name === 'remover') return removeEntry(Number((args || {}).id));
   if(name === 'registrar_saque_cdb') return addCdbSaque(args || {});
+  if(name === 'definir_limite'){ var v = Math.round(Number((args||{}).valor)*100)/100; if(!(v>=0)) throw new Error('limite inválido'); state.limiteMes = v; return {limiteMes: state.limiteMes}; }
   if(name === 'resumo') return summarize(state);
   throw new Error('Ferramenta desconhecida: ' + name);
 }
@@ -774,11 +795,19 @@ function renderApp(){
     ? tbl(['Ativo','Qtd','Preço médio','Total'], acRows, '<tr><td colspan="3"><b>Total da carteira</b></td><td class="num"><b>' + brl(sumAc) + '</b></td></tr>')
     : '<p class="empty">Nenhuma ação registrada.</p>';
 
-  // CDB básico e saques
+  // CDB básico: aportes + saques com categoria e descrição
+  var aportesCdb = state.lancamentos.filter(function(l){ return l.tipo === 'cdb_aporte' && (l.nome || 'CDB') === 'CDB' && l.id > 26; });
+  var apRows = aportesCdb.map(function(l){
+    return '<tr><td><b>' + esc(l.categoria || 'Aporte') + '</b></td><td>' + esc(l.descricao || 'Entrada no CDB') + '</td><td class="num" style="color:var(--accent)">+ ' + brl(l.valor) + '</td></tr>';
+  });
   var saques = state.cdbSaques || [];
-  var saqTot = saques.reduce(function(t,r){ return t + r.valor; }, 0);
-  var saqRows = saques.map(function(r){ return '<tr><td><b>' + esc(r.para) + '</b></td><td>' + esc(r.descricao) + '</td><td class="num">' + brl(r.valor) + '</td></tr>'; });
-  var cdbBasico = tbl(['Para que','Descrição','Valor'], saqRows, '<tr><td colspan="2"><b>Total</b></td><td class="num"><b>' + brl(saqTot) + '</b></td></tr>');
+  var saqRows = saques.map(function(r){
+    return '<tr><td><b>' + esc(r.para) + '</b></td><td>' + esc(r.descricao) + '</td><td class="num" style="color:var(--danger)">- ' + brl(r.valor) + '</td></tr>';
+  });
+  var movRows = apRows.concat(saqRows);
+  var cdbBasico = movRows.length
+    ? tbl(['Categoria / Para que','Descrição','Valor'], movRows, '')
+    : '<p class="empty">Nenhuma movimentação no CDB ainda.</p>';
 
   // Investimentos fora do comum
   var invs = state.lancamentos.filter(function(l){ return l.tipo === 'cdb_aporte' && l.nome !== 'CDB'; });
@@ -820,10 +849,10 @@ function renderApp(){
   }).join('') : '<p class="empty">Nenhum comando enviado no chat ainda.</p>';
 
   // Tiles do topo
-  var LIMITE_MES = 400, CAT_PESSOAL = 'David';
-  function fatTot(card){ return Object.keys(s.faturas).filter(function(k){ return k.split(' · ')[0] === card; }).reduce(function(t,k){ return t + s.faturas[k]; }, 0); }
-  function fatLabel(card){ var ks = Object.keys(s.faturas).filter(function(k){ return k.split(' · ')[0] === card; }); return ks.length ? ks.map(function(k){ return k.split(' · ')[1]; }).join(', ') : 'sem fatura'; }
-  var ainda = LIMITE_MES - (s.categorias[CAT_PESSOAL] || 0);
+  var LIMITE_MES = Number(state.limiteMes != null ? state.limiteMes : 400);
+  function fatTot(card){ return s.faturas[card + ' · ' + s.mesAtual] || 0; }
+  function fatLabel(card){ return s.mesAtual; }
+  var ainda = LIMITE_MES - (s.categorias['David'] || 0) - ((s.categorias['amor'] || 0) / 2);
 
   var dotCls = syncStatus === 'ok' ? 'ok' : syncStatus === 'syncing' ? 'syncing' : syncStatus === 'err' ? 'err' : '';
   var h = '<div class="wrap">' +
@@ -839,7 +868,7 @@ function renderApp(){
   h += '<section class="tiles">' +
     tile('Fatura XP', brl(fatTot('XP')) + '<small>' + esc(fatLabel('XP')) + '</small>') +
     tile('Fatura Inter', brl(fatTot('Inter')) + '<small>' + esc(fatLabel('Inter')) + '</small>') +
-    tile('Ainda posso gastar', brl(ainda)) +
+    tile('Ainda posso gastar', brl(ainda) + '<small>Limite: ' + brl(LIMITE_MES) + '</small>') +
     tile('A receber', brl(sumDev)) +
     tile('Ações, custo líquido', brl(sumAc)) +
     tile('CDB básico', brl(cdbSaldo)) +
