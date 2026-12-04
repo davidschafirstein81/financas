@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finanças Pessoais</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style id="app-style">
+:root{--bg:#F5F5F2;--surface:#FFFFFF;--ink:#191C1A;--muted:#666D69;--line:#E0E3DE;--accent:#0E5E4C;--accent-ink:#FFFFFF;--danger:#B42318;--warn:#B54708}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111312;--surface:#1A1D1B;--ink:#E8EBE7;--muted:#9AA29D;--line:#2C312E;--accent:#5BB79C;--accent-ink:#0B1D17;--danger:#F97066;--warn:#FDB022;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111312;--surface:#1A1D1B;--ink:#E8EBE7;--muted:#9AA29D;--line:#2C312E;--accent:#5BB79C;--accent-ink:#0B1D17;--danger:#F97066;--warn:#FDB022;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:14px/1.45 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 120px;min-width:0}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+header h1{font-size:22px;font-weight:600;margin:0}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.sync-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.ok{background:#12B76A}
+.dot.syncing{background:var(--warn)}
+.dot.err{background:var(--danger)}
+.btn-sec{font:inherit;font-size:12px;font-weight:500;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-sec:hover{border-color:var(--accent)}
+.btn-danger{font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--danger);cursor:pointer}
+.btn-danger:hover{background:rgba(180,35,24,.08)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.tile span{color:var(--muted);font-size:12px}
+.tile b{display:block;font-size:19px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile small{font-size:11px;font-weight:400;color:var(--muted);display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.panel-head h2{margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv span:first-child{min-width:0;overflow-wrap:anywhere}
+.kv span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fat-box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.fat-box:last-child{margin-bottom:0}
+.fat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--line);color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.chat-hist-item{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.chat-hist-item:last-child{border-bottom:0}
+.chat-hist-q{font-weight:600;color:var(--ink)}
+.chat-hist-a{color:var(--muted);margin-top:3px;white-space:pre-wrap}
+.chat-hist-meta{font-size:11px;color:var(--muted);margin-bottom:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:40}
+.thread{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:8px;max-width:1100px;margin:0 auto 8px}
+.msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.msg.assistant{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.composer{display:flex;gap:8px;max-width:1100px;margin:0 auto}
+textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+button.primary{font:inherit;border:0;border-radius:10px;padding:0 16px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
+button.primary:disabled{opacity:.5;cursor:default}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{max-width:1100px;margin:6px auto 0;font-size:12px;color:var(--muted);min-height:1em}
+.dock:not(.open) .chips,.dock:not(.open) .thread,.dock:not(.open) .note,.dock:not(.open) #closechat{display:none!important}
+.dock:not(.open){padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.dock.open{top:0;display:flex;flex-direction:column;z-index:50}
+.dock.open .thread{flex:1;max-height:none}
+#closechat{display:none;margin:0 auto 8px;background:var(--line);color:var(--ink);font-size:12px;padding:6px 12px;border:0;border-radius:10px;cursor:pointer}
+.dock.open #closechat{display:block}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:460px;width:100%;padding:18px;box-shadow:0 12px 36px rgba(0,0,0,.2)}
+.modal h3{margin:0 0 8px;font-size:17px}
+.modal p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.45}
+.modal label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
+.modal input[type="text"],.modal input[type="password"]{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.link-btn{background:none;border:0;color:var(--accent);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dock"></div>
+
+<div id="modal-key" class="modal-bg" hidden>
+  <div class="modal">
+    <h3>Configurar Chat com IA (Gemini)</h3>
+    <p>Cole sua chave gratuita do <b>Google AI Studio</b>. Ela fica salva com segurança na sua conta sincronizada (nunca no código público do GitHub), então você só precisa fazer isso uma vez.</p>
+    <label for="gemini-key-input">Chave da API do Gemini</label>
+    <input type="password" id="gemini-key-input" placeholder="AIzaSy...">
+    <div class="modal-actions">
+      <button type="button" class="btn-sec" id="cancel-key">Fechar</button>
+      <button type="button" class="primary" style="padding:8px 14px" id="save-key">Salvar chave</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (compat) + jsPDF para exportar faturas em PDF -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script id="initial-state" type="application/json">
+{"lancamentos":[{"id":1,"data":"2026-11-16","tipo":"entrada","valor":400,"descricao":"Mesada"},{"id":2,"data":"2026-11-16","tipo":"gasto","valor":237.2,"descricao":"Porto Soso 4/10","cartao":"Inter","fatura":"2026-11","categoria":"Outros"},{"id":3,"data":"2026-11-16","tipo":"gasto","valor":46,"descricao":"Jeronimo","cartao":"Inter","fatura":"2026-11","categoria":"David"},{"id":4,"data":"2026-11-16","tipo":"gasto","valor":45,"descricao":"Duo gourmet","cartao":"XP","fatura":"2026-11","categoria":"Outros"},{"id":5,"data":"2026-11-16","tipo":"gasto","valor":199.74,"descricao":"Kanpai","cartao":"XP","fatura":"2026-11","categoria":"David"},{"id":6,"data":"2026-11-16","tipo":"gasto","valor":28.44,"descricao":"Balas IAPS","cartao":"XP","fatura":"2026-11","categoria":"Outros"},{"id":7,"data":"2026-11-16","tipo":"gasto","valor":91.41,"descricao":"Verdemar Mariana","cartao":"XP","fatura":"2026-11","categoria":"Outros"},{"id":10,"data":"2026-11-16","tipo":"emprestimo","valor":242,"pessoa":"Soso","descricao":"Saldo devedor importado"},{"id":11,"data":"2026-11-16","tipo":"emprestimo","valor":2372.04,"pessoa":"Reformas","descricao":"Saldo devedor importado"},{"id":12,"data":"2026-11-16","tipo":"emprestimo","valor":400,"pessoa":"Mamae","descricao":"Saldo devedor importado"},{"id":13,"data":"2026-11-16","tipo":"emprestimo","valor":28.44,"pessoa":"IAPS","descricao":"Saldo devedor importado"},{"id":14,"data":"2026-11-16","tipo":"compra","valor":405.49,"ativo":"MXRF11","qtd":43,"descricao":"Carteira importada"},{"id":15,"data":"2026-11-16","tipo":"compra","valor":496.25,"ativo":"BBAS3","qtd":30,"descricao":"Carteira importada"},{"id":16,"data":"2026-11-16","tipo":"compra","valor":313.29,"ativo":"BBSE3","qtd":9,"descricao":"Carteira importada"},{"id":17,"data":"2026-11-16","tipo":"compra","valor":408.66,"ativo":"VGIR11","qtd":42,"descricao":"Carteira importada"},{"id":18,"data":"2026-11-16","tipo":"compra","valor":813.12,"ativo":"BTLG11","qtd":8,"descricao":"Carteira importada"},{"id":19,"data":"2026-11-16","tipo":"compra","valor":768,"ativo":"LFTS11","qtd":5,"descricao":"Carteira importada"},{"id":20,"data":"2026-11-16","tipo":"compra","valor":126.27,"ativo":"ITUB4","qtd":3,"descricao":"Carteira importada"},{"id":21,"data":"2026-11-16","tipo":"compra","valor":880.3,"ativo":"IVVB11","qtd":2,"descricao":"Carteira importada"},{"id":22,"data":"2026-11-16","tipo":"compra","valor":85.08,"ativo":"BBDC4","qtd":6,"descricao":"Carteira importada"},{"id":23,"data":"2026-11-16","tipo":"cdb_aporte","valor":281.99,"nome":"LIG sem IR 85%CDI","descricao":"Saldo importado"},{"id":24,"data":"2026-11-16","tipo":"cdb_aporte","valor":1000,"nome":"CDB AFINZ 119% CDI","descricao":"Saldo importado"},{"id":25,"data":"2026-11-16","tipo":"cdb_aporte","valor":1378.32,"nome":"LCA BV isento IR 84%CDI","descricao":"Saldo importado"},{"id":26,"data":"2026-11-16","tipo":"cdb_aporte","valor":191.41,"nome":"CDB","descricao":"Saldo atual (planilha)"},{"id":27,"data":"2026-11-16","tipo":"recebimento","valor":2372.04,"descricao":"Pagamento total","pessoa":"Reformas"}],"chat":[{"role":"user","content":"Reformas me pagou"},{"role":"assistant","content":"\"Reformas me pagou\" não diz quanto foi pago. O saldo devedor de Reformas é R$ 2.372,04.\n\nPara registrar o recebimento, preciso saber qual das opções vale:\n1. Reformas pagou tudo, ou seja, R$ 2.372,04.\n2. Reformas pagou só uma parte. Nesse caso, me diga o valor.\n\nAssim que você responder, eu registro."},{"role":"user","content":"Pagou tudo"},{"role":"assistant","content":"Registrei o recebimento de R$ 2.372,04 de Reformas em 16/11/2026 (id 27). O saldo devedor de Reformas agora é R$ 0,00."}],"nextId":28,"cdbSaques":[{"para":"Emergência","descricao":"Pix","valor":100.0},{"para":"Fatura XP","descricao":"Verdemar mari","valor":91.41}],"comprovantes":[]}
+</script>
+
+<script>
+(function(){
+'use strict';
+
+// ============================================================================
+// 1. CONFIGURAÇÃO DO FIREBASE (COLE AQUI AS INFORMAÇÕES DO SEU PROJETO FIREBASE)
+// ============================================================================
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAmZbuf6VteLgzQ-xq-rWhEJWI119j5BCc",
+  authDomain: "finan-da618.firebaseapp.com",
+  projectId: "finan-da618",
+  storageBucket: "finan-da618.firebasestorage.app",
+  messagingSenderId: "494531095192",
+  appId: "1:494531095192:web:36f0daa9f13528e2017eed"
+};
+
+// Token secreto padrão (ou passe na URL: ?k=seu-codigo-secreto)
+var DEFAULT_TOKEN = "financas-david-privado";
+
+// ============================================================================
+// 2. ESTADO E UTILITÁRIOS
+// ============================================================================
+var $ = function(s){ return document.querySelector(s); };
+var TYPES = {
+  gasto:'Gasto', compra:'Compra de ação', venda:'Venda de ação',
+  emprestimo:'Emprestei a', recebimento:'Recebi de',
+  cdb_aporte:'Aporte CDB', cdb_resgate:'Resgate CDB',
+  entrada:'Entrada', pagamento:'Pagamento de fatura'
+};
+
+var urlParams = new URLSearchParams(window.location.search);
+var TOKEN = (urlParams.get('k') || DEFAULT_TOKEN).replace(/[^a-zA-Z0-9_-]/g, '');
+
+var state = JSON.parse($('#initial-state').textContent);
+state.lancamentos = state.lancamentos || [];
+state.chat = state.chat || [];
+state.comprovantes = state.comprovantes || [];
+state.cdbSaques = state.cdbSaques || [];
+state.geminiKey = state.geminiKey || '';
+if(!state.nextId) state.nextId = state.lancamentos.reduce(function(m,l){ return Math.max(m,l.id); }, 0) + 1;
+
+var db = null;
+var docRef = null;
+var compColRef = null;
+var syncStatus = 'offline'; // 'ok' | 'syncing' | 'err' | 'offline'
+var lastSyncStr = '—';
+var busy = false, pending = '';
+var isApplyingRemote = false;
+
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function todayISO(){ var d = new Date(Date.now() - new Date().getTimezoneOffset()*60000); return d.toISOString().slice(0,10); }
+function mesAtual(){ return todayISO().slice(0,7); }
+function nowTime(){ return new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
+function qtdFmt(q){ return Number(q||0).toLocaleString('pt-BR',{maximumFractionDigits:4}); }
+function setNote(t){ var n = $('#note'); if(n) n.textContent = t; }
+
+function getGeminiKey(){
+  return state.geminiKey || localStorage.getItem('fin_gemini_key_' + TOKEN) || '';
+}
+
+function cacheLocal(){
+  try { localStorage.setItem('fin_state_' + TOKEN, JSON.stringify(state)); } catch(e){}
+}
+function loadLocal(){
+  try {
+    var raw = localStorage.getItem('fin_state_' + TOKEN);
+    if(raw){
+      var parsed = JSON.parse(raw);
+      if(parsed && Array.isArray(parsed.lancamentos)) state = parsed;
+    }
+  } catch(e){}
+}
+
+// ============================================================================
+// 3. SINCRONIZAÇÃO COM FIREBASE FIRESTORE
+// ============================================================================
+function firebaseConfigured(){
+  return FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf('COLE_') !== 0 && typeof firebase !== 'undefined';
+}
+
+function initSync(){
+  if(!firebaseConfigured()){
+    syncStatus = 'offline';
+    lastSyncStr = 'Modo local (configure o Firebase)';
+    renderApp();
+    return;
+  }
+  try {
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+    docRef = db.collection('financas').doc(TOKEN);
+    compColRef = docRef.collection('comprovantes');
+
+    syncStatus = 'syncing';
+    renderApp();
+
+    docRef.onSnapshot(function(snap){
+      if(snap.exists){
+        isApplyingRemote = true;
+        var data = snap.data();
+        if(data && Array.isArray(data.lancamentos)){
+          state = data;
+          state.lancamentos = state.lancamentos || [];
+          state.chat = state.chat || [];
+          state.comprovantes = state.comprovantes || [];
+          state.cdbSaques = state.cdbSaques || [];
+          if(state.geminiKey) localStorage.setItem('fin_gemini_key_' + TOKEN, state.geminiKey);
+          cacheLocal();
+        }
+        isApplyingRemote = false;
+        syncStatus = 'ok';
+        lastSyncStr = nowTime();
+        renderApp(); renderThread();
+      } else {
+        // Primeira vez: envia o estado inicial para a nuvem
+        persist();
+      }
+    }, function(err){
+      console.error('Erro Firestore:', err);
+      syncStatus = 'err';
+      lastSyncStr = 'Erro ao sincronizar';
+      renderApp();
+    });
+  } catch(e){
+    console.error(e);
+    syncStatus = 'err';
+    renderApp();
+  }
+}
+
+async function persist(){
+  cacheLocal();
+  if(!docRef || isApplyingRemote){
+    renderApp();
+    return;
+  }
+  syncStatus = 'syncing';
+  updateSyncPill();
+  try {
+    var payload = JSON.parse(JSON.stringify(state));
+    payload.updatedAt = new Date().toISOString();
+    await docRef.set(payload);
+    syncStatus = 'ok';
+    lastSyncStr = nowTime();
+  } catch(e){
+    console.error('Erro ao salvar:', e);
+    syncStatus = 'err';
+    setNote('Erro ao salvar na nuvem. Dados mantidos localmente.');
+  }
+  updateSyncPill();
+}
+
+async function manualSync(){
+  if(!docRef){
+    setNote('Firebase ainda não configurado no arquivo.');
+    return;
+  }
+  syncStatus = 'syncing';
+  updateSyncPill();
+  try {
+    var snap = await docRef.get();
+    if(snap.exists){
+      var data = snap.data();
+      if(data && Array.isArray(data.lancamentos)){
+        state = data;
+        cacheLocal();
+        renderApp(); renderThread();
+      }
+    } else {
+      await persist();
+    }
+    syncStatus = 'ok';
+    lastSyncStr = nowTime();
+  } catch(e){
+    syncStatus = 'err';
+  }
+  updateSyncPill();
+}
+
+function updateSyncPill(){
+  var dot = $('#sync-dot');
+  var txt = $('#sync-txt');
+  if(!dot || !txt) return;
+  dot.className = 'dot ' + (syncStatus === 'ok' ? 'ok' : syncStatus === 'syncing' ? 'syncing' : syncStatus === 'err' ? 'err' : '');
+  txt.textContent = (syncStatus === 'syncing' ? 'Sincronizando...' : 'Última sinc.: ' + lastSyncStr);
+}
+
+// ============================================================================
+// 4. CÁLCULOS FINANCEIROS
+// ============================================================================
+function summarize(s){
+  var L = s.lancamentos, faturas = {}, pagos = {}, cats = {}, dev = {}, acoes = {}, cdb = {}, gastos = 0, entradas = 0;
+  L.forEach(function(l){
+    if(l.tipo === 'gasto'){
+      gastos += l.valor;
+      var k = (l.cartao || 'Sem cartão') + ' · ' + (l.fatura || 'sem fatura');
+      faturas[k] = (faturas[k] || 0) + l.valor;
+      var c = l.categoria || 'Sem categoria';
+      cats[c] = (cats[c] || 0) + l.valor;
+    }
+    if(l.tipo === 'pagamento'){
+      var kp = (l.cartao || 'Sem cartão') + ' · ' + (l.fatura || 'sem fatura');
+      pagos[kp] = (pagos[kp] || 0) + l.valor;
+    }
+    if(l.tipo === 'entrada') entradas += l.valor;
+    if(l.tipo === 'emprestimo') dev[l.pessoa || 'Sem nome'] = (dev[l.pessoa || 'Sem nome'] || 0) + l.valor;
+    if(l.tipo === 'recebimento') dev[l.pessoa || 'Sem nome'] = (dev[l.pessoa || 'Sem nome'] || 0) - l.valor;
+    if(l.tipo === 'compra' || l.tipo === 'venda'){
+      var sym = l.ativo || '?';
+      var a = acoes[sym] || (acoes[sym] = {qtd:0, custo:0});
+      var q = Number(l.qtd || 0);
+      if(l.tipo === 'compra'){
+        a.qtd += q;
+        a.custo += l.valor;
+      } else {
+        var pm = a.qtd > 0 ? (a.custo / a.qtd) : 0;
+        a.qtd = Math.max(0, a.qtd - q);
+        a.custo = Math.max(0, a.custo - pm * q);
+      }
+    }
+    if(l.tipo === 'cdb_aporte' || l.tipo === 'cdb_resgate'){
+      var n = l.nome || 'CDB';
+      cdb[n] = (cdb[n] || 0) + (l.tipo === 'cdb_aporte' ? l.valor : -l.valor);
+    }
+  });
+  var devedores = {};
+  Object.keys(dev).forEach(function(k){ if(dev[k] > 0.005) devedores[k] = Math.round(dev[k]*100)/100; });
+  return {mesAtual:mesAtual(), gastos:gastos, entradas:entradas, faturas:faturas, pagos:pagos, categorias:cats, devedores:devedores, acoes:acoes, cdb:cdb};
+}
+
+function addEntry(i){
+  var tipo = String(i.tipo || '');
+  if(!Object.prototype.hasOwnProperty.call(TYPES, tipo)) throw new Error('tipo inválido: ' + tipo);
+  var valor = Math.round(Number(i.valor) * 100) / 100;
+  if(!(valor > 0)) throw new Error('valor inválido');
+  var l = {
+    id: state.nextId++,
+    data: /^\d{4}-\d{2}-\d{2}$/.test(i.data || '') ? i.data : todayISO(),
+    tipo: tipo,
+    valor: valor
+  };
+  ['descricao','categoria','cartao','fatura','pessoa','nome'].forEach(function(k){
+    if(i[k]) l[k] = String(i[k]).slice(0,120);
+  });
+  if(i.ativo) l.ativo = String(i.ativo).toUpperCase().slice(0,12);
+  if(i.qtd != null) l.qtd = Number(i.qtd) || 0;
+  if(tipo === 'gasto' && l.cartao && !l.fatura) l.fatura = mesAtual();
+  state.lancamentos.push(l);
+  return {registrado: l};
+}
+
+function removeEntry(id){
+  var before = state.lancamentos.length;
+  state.lancamentos = state.lancamentos.filter(function(l){ return l.id !== id; });
+  if(state.lancamentos.length === before) throw new Error('lançamento #' + id + ' não encontrado');
+  return {removido: id};
+}
+
+function addCdbSaque(i){
+  var valor = Math.round(Number(i.valor) * 100) / 100;
+  if(!(valor > 0)) throw new Error('valor inválido');
+  var item = {
+    para: String(i.para || 'Geral').slice(0, 60),
+    descricao: String(i.descricao || '').slice(0, 120),
+    valor: valor
+  };
+  state.cdbSaques.push(item);
+  addEntry({tipo:'cdb_resgate', nome:'CDB', valor:valor, descricao:item.para + (item.descricao ? ' - ' + item.descricao : '')});
+  return {saque_registrado: item};
+}
+
+// ============================================================================
+// 5. FECHAR FATURA E EXPORTAR PDF
+// ============================================================================
+async function fecharFaturaPDF(chaveFatura){
+  var parts = chaveFatura.split(' · ');
+  var cartao = parts[0];
+  var fatura = parts[1];
+  var itens = state.lancamentos.filter(function(l){
+    return l.tipo === 'gasto' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
+  });
+  if(!itens.length){ alert('Não há lançamentos nessa fatura.'); return; }
+
+  var total = itens.reduce(function(t,l){ return t + l.valor; }, 0);
+  var pagos = state.lancamentos.filter(function(l){
+    return l.tipo === 'pagamento' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
+  }).reduce(function(t,l){ return t + l.valor; }, 0);
+
+  if(!confirm('Fechar a fatura "' + chaveFatura + '" (' + brl(total) + ')?\n\nO PDF será baixado e os lançamentos dessa fatura serão removidos do painel para abrir espaço para novas compras.')){
+    return;
+  }
+
+  // Gerar PDF com jsPDF
+  if(window.jspdf && window.jspdf.jsPDF){
+    var doc = new window.jspdf.jsPDF();
+    doc.setFontSize(16);
+    doc.text('Fatura Fechada - ' + cartao + ' (' + fatura + ')', 14, 18);
+    doc.setFontSize(10);
+    doc.setTextColor(100);
+    doc.text('Fechada em: ' + todayISO() + ' | Total: ' + brl(total) + ' | Já pago: ' + brl(pagos) + ' | Restante: ' + brl(Math.max(total - pagos, 0)), 14, 25);
+
+    var y = 35;
+    doc.setTextColor(0);
+    doc.setFont(undefined, 'bold');
+    doc.text('Data', 14, y);
+    doc.text('Descrição', 42, y);
+    doc.text('Categoria', 128, y);
+    doc.text('Valor', 195, y, {align:'right'});
+    doc.line(14, y+2, 195, y+2);
+    doc.setFont(undefined, 'normal');
+    y += 8;
+
+    itens.forEach(function(l){
+      if(y > 275){ doc.addPage(); y = 20; }
+      doc.text(String(l.data || ''), 14, y);
+      doc.text(String(l.descricao || '—').slice(0,45), 42, y);
+      doc.text(String(l.categoria || '—').slice(0,22), 128, y);
+      doc.text(brl(l.valor), 195, y, {align:'right'});
+      y += 7;
+    });
+
+    y += 4;
+    doc.line(14, y, 195, y);
+    y += 7;
+    doc.setFont(undefined, 'bold');
+    doc.text('TOTAL DA FATURA: ' + brl(total), 195, y, {align:'right'});
+
+    var fileName = 'fatura-' + cartao.toLowerCase().replace(/\s+/g,'-') + '-' + fatura + '.pdf';
+    var pdfDataUri = doc.output('datauristring');
+    doc.save(fileName);
+
+    // Salva registro na aba de comprovantes
+    await salvarComprovanteDados(fileName, pdfDataUri, 'Fatura fechada (' + brl(total) + ')');
+  } else {
+    alert('Biblioteca de PDF ainda carregando. Tente novamente em 2 segundos.');
+    return;
+  }
+
+  // Remove gastos e pagamentos dessa fatura
+  state.lancamentos = state.lancamentos.filter(function(l){
+    var matchGasto = l.tipo === 'gasto' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
+    var matchPag = l.tipo === 'pagamento' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
+    return !(matchGasto || matchPag);
+  });
+
+  renderApp();
+  await persist();
+}
+
+// ============================================================================
+// 6. COMPROVANTES (COMPRESSÃO + ARMAZENAMENTO NO FIRESTORE)
+// ============================================================================
+function compressImage(file){
+  return new Promise(function(resolve, reject){
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1400;
+        var w = img.width, h = img.height;
+        if(w > max || h > max){
+          if(w > h){ h = Math.round(h * max / w); w = max; }
+          else { w = Math.round(w * max / h); h = max; }
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function readAsDataURL(file){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(r.result); };
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function salvarComprovanteDados(nome, dataUrl, nota){
+  var id = 'comp_' + Date.now();
+  if(compColRef && dataUrl.length < 950000){
+    await compColRef.doc(id).set({nome: nome, dataUrl: dataUrl, data: todayISO(), nota: nota || ''});
+  }
+  state.comprovantes = (state.comprovantes || []).concat([{
+    id: id,
+    nome: nome.slice(0,120),
+    data: todayISO(),
+    nota: nota || '',
+    inlineData: (!compColRef && dataUrl.length < 250000) ? dataUrl : ''
+  }]);
+}
+
+async function uploadAnexo(input){
+  var f = input.files && input.files[0];
+  if(!f) return;
+  setNote('Enviando comprovante...');
+  try {
+    var dataUrl = f.type.indexOf('image/') === 0 ? await compressImage(f) : await readAsDataURL(f);
+    if(dataUrl.length > 950000){
+      alert('Esse arquivo ficou maior que ~700 KB. Para imagens o site comprime sozinho; para PDFs, tente um arquivo menor.');
+      input.value = '';
+      setNote('');
+      return;
+    }
+    await salvarComprovanteDados(f.name, dataUrl, '');
+    renderApp();
+    await persist();
+    setNote('Comprovante salvo e sincronizado!');
+  } catch(e){
+    console.error(e);
+    setNote('Não consegui salvar o comprovante.');
+  }
+  input.value = '';
+}
+
+async function abrirComprovante(id){
+  var c = (state.comprovantes || []).find(function(x){ return x.id === id; });
+  if(!c) return;
+  var url = c.inlineData || c.url || '';
+  if(!url && compColRef){
+    try {
+      var snap = await compColRef.doc(id).get();
+      if(snap.exists) url = snap.data().dataUrl;
+    } catch(e){}
+  }
+  if(!url){ alert('Arquivo não encontrado.'); return; }
+  var w = window.open();
+  if(w){
+    w.document.write('<title>' + esc(c.nome) + '</title><iframe src="' + url + '" style="border:0;width:100%;height:100vh"></iframe>');
+  } else {
+    var a = document.createElement('a');
+    a.href = url; a.download = c.nome; a.click();
+  }
+}
+
+async function removerComprovante(id){
+  if(!confirm('Remover este comprovante?')) return;
+  state.comprovantes = (state.comprovantes || []).filter(function(c){ return c.id !== id; });
+  if(compColRef){ try { await compColRef.doc(id).delete(); } catch(e){} }
+  renderApp();
+  await persist();
+}
+
+// ============================================================================
+// 7. CHAT COM GOOGLE GEMINI API (FUNCTION CALLING)
+// ============================================================================
+var GEMINI_TOOLS = [{
+  functionDeclarations: [
+    {
+      name: 'registrar',
+      description: 'Registra um lançamento financeiro. Tipos: gasto, compra, venda, emprestimo, recebimento, cdb_aporte, cdb_resgate, entrada, pagamento.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          tipo: {type:'STRING', description:'gasto | compra | venda | emprestimo | recebimento | cdb_aporte | cdb_resgate | entrada | pagamento'},
+          data: {type:'STRING', description:'AAAA-MM-DD'},
+          descricao: {type:'STRING'},
+          valor: {type:'NUMBER'},
+          categoria: {type:'STRING', description:'Outros | David | amor'},
+          cartao: {type:'STRING', description:'Ex: Inter, XP, Nubank'},
+          fatura: {type:'STRING', description:'AAAA-MM'},
+          ativo: {type:'STRING', description:'Ticker em maiúsculas, ex: MXRF11'},
+          qtd: {type:'NUMBER'},
+          pessoa: {type:'STRING', description:'Nome da pessoa para emprestimo ou recebimento'},
+          nome: {type:'STRING', description:'Nome do CDB/investimento, ex: CDB'}
+        },
+        required: ['tipo','valor']
+      }
+    },
+    {
+      name: 'remover',
+      description: 'Remove um lançamento pelo id numérico. Use somente quando o usuário pedir explicitamente.',
+      parameters: {
+        type: 'OBJECT',
+        properties: { id: {type:'NUMBER'} },
+        required: ['id']
+      }
+    },
+    {
+      name: 'registrar_saque_cdb',
+      description: 'Registra uma retirada/saque do CDB básico na tabela de saques e desconta do saldo do CDB.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          para: {type:'STRING', description:'Destino, ex: Emergência, Fatura XP'},
+          descricao: {type:'STRING'},
+          valor: {type:'NUMBER'}
+        },
+        required: ['para','valor']
+      }
+    },
+    {
+      name: 'resumo',
+      description: 'Retorna os totais atuais: faturas, categorias, devedores, ações e CDB.',
+      parameters: { type: 'OBJECT', properties: {} }
+    }
+  ]
+}];
+
+function systemInstruction(){
+  var rows = state.lancamentos.slice(-150).map(function(l){
+    return [l.id,l.data,l.tipo,l.descricao,l.valor,l.categoria,l.cartao,l.fatura,l.ativo,l.qtd,l.pessoa,l.nome].filter(function(v){ return v !== undefined && v !== ''; }).join(' | ');
+  }).join('\n');
+
+  return 'Você organiza as finanças pessoais do usuário no Brasil, em português.\n' +
+    'Hoje é ' + todayISO() + ' (mês de referência atual: ' + mesAtual() + ').\n' +
+    'REGRA DE OURO PARA COMPRAS DE OUTRAS PESSOAS NO CARTÃO: Se o usuário disser que OUTRA PESSOA comprou algo para ela no cartão dele (ex.: "Dani comprou um milkshake para ele de 30,6 reais no cartão inter"), você DEVE chamar a ferramenta registrar DUAS VEZES:\n' +
+    '  1) Um "gasto" no cartão e fatura citados (ou mês atual se não citado), com descrição citando o item e a pessoa (ex: "Milkshake do Dani"), categoria "Outros".\n' +
+    '  2) Um "emprestimo" no MESMO valor com pessoa = nome da pessoa (ex: "Dani"), para que ela passe a dever esse valor até pagar.\n' +
+    'Outras regras:\n' +
+    '- Gasto no cartão sem fatura informada vai para a fatura do mês atual (' + mesAtual() + ').\n' +
+    '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
+    '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
+    '- CDB/CDD: aportes usam "cdb_aporte" (nome="CDB" para o CDB básico) e saques usam "registrar_saque_cdb".\n' +
+    '- Responda em até 3 frases curtas e diretas dizendo o que foi registrado e o novo total afetado.\n\n' +
+    'Lançamentos atuais (id | data | tipo | descrição | valor | ...):\n' + (rows || '(nenhum)') + '\n\n' +
+    'Totais atuais: ' + JSON.stringify(summarize(state)).slice(0,4000);
+}
+
+function execLocalTool(name, args){
+  if(name === 'registrar') return addEntry(args || {});
+  if(name === 'remover') return removeEntry(Number((args || {}).id));
+  if(name === 'registrar_saque_cdb') return addCdbSaque(args || {});
+  if(name === 'resumo') return summarize(state);
+  throw new Error('Ferramenta desconhecida: ' + name);
+}
+
+async function ask(text){
+  var apiKey = getGeminiKey();
+  if(!apiKey){
+    $('#modal-key').hidden = false;
+    setNote('Configure sua chave gratuita do Gemini para usar o chat.');
+    return;
+  }
+
+  state.chat.push({role:'user', content:text, ts: todayISO() + ' ' + nowTime().slice(0,5)});
+  state.chat = state.chat.slice(-30);
+  busy = true; pending = 'Pensando...'; setNote(''); renderThread();
+
+  var contents = state.chat.slice(-12).map(function(m){
+    return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}] };
+  });
+
+  var reply = '';
+  try {
+    var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+    for(var step = 0; step < 5; step++){
+      var res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          systemInstruction: { parts: [{text: systemInstruction()}] },
+          contents: contents,
+          tools: GEMINI_TOOLS
+        })
+      });
+      var data = await res.json();
+      if(data.error) throw new Error(data.error.message || 'Erro na API do Gemini');
+      var cand = data.candidates && data.candidates[0];
+      var parts = (cand && cand.content && cand.content.parts) || [];
+
+      var fnCalls = parts.filter(function(p){ return !!p.functionCall; });
+      if(fnCalls.length){
+        contents.push({ role: 'model', parts: parts });
+        var fnResponses = fnCalls.map(function(p){
+          var fc = p.functionCall;
+          var out;
+          try { out = execLocalTool(fc.name, fc.args); }
+          catch(err){ out = {erro: err.message}; }
+          return { functionResponse: { name: fc.name, response: out } };
+        });
+        contents.push({ role: 'user', parts: fnResponses });
+        pending = 'Registrando...'; renderThread();
+        continue;
+      }
+
+      reply = parts.map(function(p){ return p.text || ''; }).join('').trim() || 'Pronto!';
+      break;
+    }
+  } catch(e){
+    reply = 'Erro ao falar com a IA: ' + (e.message || 'tente novamente');
+  }
+
+  busy = false; pending = '';
+  state.chat.push({role:'assistant', content:reply, ts: todayISO() + ' ' + nowTime().slice(0,5)});
+  state.chat = state.chat.slice(-30);
+  renderApp(); renderThread();
+  await persist();
+}
+
+// ============================================================================
+// 8. RENDERIZAÇÃO DA INTERFACE
+// ============================================================================
+function desc(l){
+  var parts = [
+    l.descricao || '',
+    l.ativo ? l.ativo + (l.qtd ? ' × ' + qtdFmt(l.qtd) : '') : '',
+    l.pessoa || '',
+    l.nome || '',
+    l.cartao ? 'cartão ' + l.cartao + (l.fatura ? ' · ' + l.fatura : '') : ''
+  ];
+  return parts.filter(Boolean).join(' · ') || '—';
+}
+
+function byValue(obj){ return Object.keys(obj).sort(function(a,b){ return Math.abs(obj[b]) - Math.abs(obj[a]); }); }
+
+function renderApp(){
+  var s = summarize(state);
+  var recent = state.lancamentos.slice().sort(function(a,b){ return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1); }).slice(0,10);
+  var sumDev = Object.keys(s.devedores).reduce(function(t,k){ return t + s.devedores[k]; }, 0);
+  var sumAc = Object.keys(s.acoes).reduce(function(t,k){ return t + s.acoes[k].custo; }, 0);
+
+  function tile(a,b){ return '<div class="tile"><span>' + a + '</span><b>' + b + '</b></div>'; }
+  function kv(a,b){ return '<div class="kv"><span>' + a + '</span><span>' + b + '</span></div>'; }
+  function panel(title, inner){ return '<section class="panel"><h2>' + esc(title) + '</h2>' + inner + '</section>'; }
+  function tbl(head, rows, total){
+    return '<div class="scroll"><table><thead><tr>' + head.map(function(h,i){ return '<th' + (i===head.length-1?' class="num"':'') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + total + '</tbody></table></div>';
+  }
+
+  // Faturas com botão de Fechar PDF
+  var fat = Object.keys(s.faturas).sort().map(function(k){
+    var total = s.faturas[k];
+    var pago = s.pagos[k] || 0;
+    return '<div class="fat-box">' +
+      '<div class="fat-top"><b>' + esc(k) + '</b><button type="button" class="btn-danger close-fat-btn" data-fat="' + esc(k) + '">Fechar fatura (PDF)</button></div>' +
+      kv('Total da fatura', brl(total)) +
+      kv('Já paguei', brl(pago)) +
+      kv('Ainda a pagar', '<b>' + brl(Math.max(total - pago, 0)) + '</b>') +
+      '</div>';
+  }).join('');
+  var faturasInner = fat || '<p class="empty">Nenhuma fatura em aberto.</p>';
+
+  // Categorias
+  var crit = {'Outros':'gastos gerais','David':'pra mim (Davi)','amor':'com minha namorada','Sem categoria':'sem categoria'};
+  var base = ['Outros','David','amor'];
+  var catKeys = base.concat(Object.keys(s.categorias).filter(function(k){ return base.indexOf(k) < 0; }));
+  var catInner = catKeys.map(function(k){ return kv(esc(k) + ' · ' + esc(crit[k] || 'sem critério'), brl(s.categorias[k] || 0)); }).join('');
+
+  // Devedores
+  var devInner = byValue(s.devedores).map(function(k){ return kv(esc(k), brl(s.devedores[k])); }).join('') || '<p class="empty">Ninguém devendo no momento.</p>';
+
+  // Ações com Preço Médio
+  var acRows = Object.keys(s.acoes).filter(function(k){ return s.acoes[k].qtd > 0 || s.acoes[k].custo > 0; }).map(function(k){
+    var a = s.acoes[k];
+    var pm = a.qtd > 0 ? (a.custo / a.qtd) : 0;
+    return '<tr><td><b>' + esc(k) + '</b></td><td class="num">' + qtdFmt(a.qtd) + '</td><td class="num">' + brl(pm) + '</td><td class="num">' + brl(a.custo) + '</td></tr>';
+  });
+  var acInner = acRows.length
+    ? tbl(['Ativo','Qtd','Preço médio','Total'], acRows, '<tr><td colspan="3"><b>Total da carteira</b></td><td class="num"><b>' + brl(sumAc) + '</b></td></tr>')
+    : '<p class="empty">Nenhuma ação registrada.</p>';
+
+  // CDB básico e saques
+  var saques = state.cdbSaques || [];
+  var saqTot = saques.reduce(function(t,r){ return t + r.valor; }, 0);
+  var saqRows = saques.map(function(r){ return '<tr><td><b>' + esc(r.para) + '</b></td><td>' + esc(r.descricao) + '</td><td class="num">' + brl(r.valor) + '</td></tr>'; });
+  var cdbBasico = tbl(['Para que','Descrição','Valor'], saqRows, '<tr><td colspan="2"><b>Total</b></td><td class="num"><b>' + brl(saqTot) + '</b></td></tr>');
+
+  // Investimentos fora do comum
+  var invs = state.lancamentos.filter(function(l){ return l.tipo === 'cdb_aporte' && l.nome !== 'CDB'; });
+  var invTot = invs.reduce(function(t,l){ return t + l.valor; }, 0);
+  var invRows = invs.map(function(l){ return '<tr><td>' + esc(l.nome) + '</td><td class="num">' + brl(l.valor) + '</td></tr>'; });
+  var invTable = tbl(['Nome','Valor'], invRows, '<tr><td><b>Total</b></td><td class="num"><b>' + brl(invTot) + '</b></td></tr>');
+  var cdbSaldo = s.cdb['CDB'] || 0;
+
+  // Comprovantes
+  var comps = (state.comprovantes || []).map(function(c){
+    return kv(
+      esc(c.nome) + ' <small style="color:var(--muted)">' + esc(c.data) + (c.nota ? ' · ' + esc(c.nota) : '') + '</small>',
+      '<span style="display:inline-flex;gap:8px;align-items:center"><button type="button" class="link-btn open-comp" data-id="' + esc(c.id) + '">abrir</button><button type="button" class="link-btn del-comp" data-id="' + esc(c.id) + '" style="color:var(--danger)">excluir</button></span>'
+    );
+  }).join('') || '<p class="empty">Nenhum comprovante ainda.</p>';
+  var anexoPanel = panel('Comprovantes e faturas fechadas', comps + '<p class="empty" style="margin:10px 0 6px">Anexar comprovante (foto ou PDF):</p><input type="file" id="anexo" accept="image/*,application/pdf,.csv,.md,.txt,.json" style="font-size:13px;max-width:100%">');
+
+  // Últimos 10 lançamentos
+  var empty = '<p class="empty">Ainda não há lançamentos. Escreva no campo abaixo o que aconteceu.</p>';
+  var table = '<div class="scroll"><table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class="num">Valor</th></tr></thead><tbody>' + recent.map(function(l){
+    return '<tr><td>' + esc(l.data) + '</td><td><span class="tag">' + esc(TYPES[l.tipo] || l.tipo) + '</span></td><td>' + esc(desc(l)) + '</td><td class="num">' + brl(l.valor) + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+
+  // Histórico do chat (últimos 15 comandos do usuário)
+  var pairs = [];
+  for(var i = 0; i < state.chat.length; i++){
+    if(state.chat[i].role === 'user'){
+      var ans = (state.chat[i+1] && state.chat[i+1].role === 'assistant') ? state.chat[i+1].content : '';
+      pairs.push({q: state.chat[i].content, a: ans, ts: state.chat[i].ts || ''});
+    }
+  }
+  var last15 = pairs.slice(-15).reverse();
+  var histHtml = last15.length ? last15.map(function(p){
+    return '<div class="chat-hist-item">' +
+      (p.ts ? '<div class="chat-hist-meta">' + esc(p.ts) + '</div>' : '') +
+      '<div class="chat-hist-q">Você: ' + esc(p.q) + '</div>' +
+      (p.a ? '<div class="chat-hist-a">' + esc(p.a) + '</div>' : '') +
+      '</div>';
+  }).join('') : '<p class="empty">Nenhum comando enviado no chat ainda.</p>';
+
+  // Tiles do topo
+  var LIMITE_MES = 400, CAT_PESSOAL = 'David';
+  function fatTot(card){ return Object.keys(s.faturas).filter(function(k){ return k.split(' · ')[0] === card; }).reduce(function(t,k){ return t + s.faturas[k]; }, 0); }
+  function fatLabel(card){ var ks = Object.keys(s.faturas).filter(function(k){ return k.split(' · ')[0] === card; }); return ks.length ? ks.map(function(k){ return k.split(' · ')[1]; }).join(', ') : 'sem fatura'; }
+  var ainda = LIMITE_MES - (s.categorias[CAT_PESSOAL] || 0);
+
+  var dotCls = syncStatus === 'ok' ? 'ok' : syncStatus === 'syncing' ? 'syncing' : syncStatus === 'err' ? 'err' : '';
+  var h = '<div class="wrap">' +
+    '<header>' +
+      '<div><h1>Finanças Pessoais</h1><p class="sub">Mês de referência: ' + esc(s.mesAtual) + '. Tudo salva automaticamente na nuvem.</p></div>' +
+      '<div class="sync-bar">' +
+        '<span class="sync-pill"><span id="sync-dot" class="dot ' + dotCls + '"></span><span id="sync-txt">' + (syncStatus === 'syncing' ? 'Sincronizando...' : 'Última sinc.: ' + esc(lastSyncStr)) + '</span></span>' +
+        '<button type="button" class="btn-sec" id="btn-sync">Sincronizar</button>' +
+        '<button type="button" class="btn-sec" id="btn-cfg">IA</button>' +
+      '</div>' +
+    '</header>';
+
+  h += '<section class="tiles">' +
+    tile('Fatura XP', brl(fatTot('XP')) + '<small>' + esc(fatLabel('XP')) + '</small>') +
+    tile('Fatura Inter', brl(fatTot('Inter')) + '<small>' + esc(fatLabel('Inter')) + '</small>') +
+    tile('Ainda posso gastar', brl(ainda)) +
+    tile('A receber', brl(sumDev)) +
+    tile('Ações, custo líquido', brl(sumAc)) +
+    tile('CDB básico', brl(cdbSaldo)) +
+  '</section>';
+
+  h += '<div class="grid"><div class="stack">' +
+    panel('Faturas de cartão', faturasInner) +
+    panel('Gastos por critério', catInner) +
+    panel('Devedores', devInner) +
+    panel('Carteira de ações', acInner) +
+    anexoPanel +
+    panel('CDB básico', kv('Saldo atual', brl(cdbSaldo)) + cdbBasico) +
+    panel('Investimentos fora do comum', invTable) +
+  '</div></div>';
+
+  h += '<div style="margin-top:16px">' + panel('Últimos 10 lançamentos', recent.length ? table : empty) + '</div>';
+  h += '<div style="margin-top:16px">' + panel('Histórico do chat (últimos 15 comandos)', histHtml) + '</div>';
+  h += '</div>';
+
+  $('#app').innerHTML = h;
+}
+
+function renderThread(){
+  var t = $('#thread'); if(!t) return;
+  var items = state.chat.slice(-24).map(function(m){ return '<div class="msg ' + m.role + '">' + esc(m.content) + '</div>'; });
+  if(busy) items.push('<div class="msg assistant">' + esc(pending || 'Pensando...') + '</div>');
+  t.innerHTML = items.join('');
+  t.hidden = items.length === 0;
+  t.scrollTop = t.scrollHeight;
+  var b = $('#send'); if(b) b.disabled = busy;
+}
+
+// ============================================================================
+// 9. INICIALIZAÇÃO E EVENTOS
+// ============================================================================
+function boot(){
+  loadLocal();
+
+  $('#dock').innerHTML = '<div class="dock">' +
+    '<button type="button" id="closechat">Fechar conversa</button>' +
+    '<div class="chips" style="display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto 8px">' +
+      '<button type="button" class="chip" data-t="Dani comprou um milkshake para ele de 30,6 reais no cartão inter" style="font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap;border-radius:8px;cursor:pointer">Compra de outra pessoa</button>' +
+      '<button type="button" class="chip" data-t="comprei 5 ações da MXRF11 por 50 reais no total" style="font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap;border-radius:8px;cursor:pointer">Compra de ação</button>' +
+      '<button type="button" class="chip" data-t="Dani me pagou" style="font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap;border-radius:8px;cursor:pointer">Recebi pagamento</button>' +
+    '</div>' +
+    '<div class="thread" id="thread" hidden></div>' +
+    '<form class="composer" id="form">' +
+      '<textarea id="msg" rows="1" placeholder="Ex.: Dani comprou um milkshake de 30,6 no cartão Inter"></textarea>' +
+      '<button id="send" class="primary" type="submit">Enviar</button>' +
+    '</form>' +
+    '<p class="note" id="note"></p>' +
+  '</div>';
+
+  var ta = $('#msg');
+  var dockEl = $('.dock');
+  ta.addEventListener('focus', function(){ dockEl.classList.add('open'); });
+  dockEl.addEventListener('focusout', function(e){ if(!dockEl.contains(e.relatedTarget)) dockEl.classList.remove('open'); });
+  $('#closechat').addEventListener('click', function(){ dockEl.classList.remove('open'); ta.blur(); });
+
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click', function(){ ta.value = b.getAttribute('data-t'); ta.focus(); });
+  });
+
+  ta.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('#form').requestSubmit(); }
+  });
+  $('#form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var txt = ta.value.trim();
+    if(!txt || busy) return;
+    ta.value = '';
+    ask(txt);
+  });
+
+  // Delegação de eventos para botões dinâmicos
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.id === 'btn-sync') manualSync();
+    if(t.id === 'btn-cfg'){
+      $('#gemini-key-input').value = getGeminiKey();
+      $('#modal-key').hidden = false;
+    }
+    if(t.classList.contains('close-fat-btn')) fecharFaturaPDF(t.getAttribute('data-fat'));
+    if(t.classList.contains('open-comp')) abrirComprovante(t.getAttribute('data-id'));
+    if(t.classList.contains('del-comp')) removerComprovante(t.getAttribute('data-id'));
+  });
+  document.addEventListener('change', function(e){
+    if(e.target && e.target.id === 'anexo') uploadAnexo(e.target);
+  });
+
+  // Modal da chave Gemini
+  $('#cancel-key').addEventListener('click', function(){ $('#modal-key').hidden = true; });
+  $('#save-key').addEventListener('click', async function(){
+    var k = $('#gemini-key-input').value.trim();
+    if(!k) return;
+    state.geminiKey = k;
+    localStorage.setItem('fin_gemini_key_' + TOKEN, k);
+    $('#modal-key').hidden = true;
+    setNote('Chave da IA salva e sincronizada!');
+    await persist();
+  });
+
+  renderApp();
+  renderThread();
+  initSync();
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
