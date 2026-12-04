@@ -377,14 +377,10 @@ function removeEntry(id){
 function addCdbSaque(i){
   var valor = Math.round(Number(i.valor) * 100) / 100;
   if(!(valor > 0)) throw new Error('valor inválido');
-  var item = {
-    para: String(i.para || 'Geral').slice(0, 60),
-    descricao: String(i.descricao || '').slice(0, 120),
-    valor: valor
-  };
-  state.cdbSaques.push(item);
-  addEntry({tipo:'cdb_resgate', nome:'CDB', valor:valor, descricao:item.para + (item.descricao ? ' - ' + item.descricao : '')});
-  return {saque_registrado: item};
+  var para = String(i.para || 'Retirada').slice(0, 60);
+  var descricao = String(i.descricao || '').slice(0, 120);
+  var r = addEntry({tipo:'cdb_resgate', nome:'CDB', valor:valor, categoria:para, descricao:descricao || para});
+  return {saque_registrado: r.registrado};
 }
 
 // ============================================================================
@@ -795,18 +791,19 @@ function renderApp(){
     ? tbl(['Ativo','Qtd','Preço médio','Total'], acRows, '<tr><td colspan="3"><b>Total da carteira</b></td><td class="num"><b>' + brl(sumAc) + '</b></td></tr>')
     : '<p class="empty">Nenhuma ação registrada.</p>';
 
-  // CDB básico: aportes + saques com categoria e descrição
-  var aportesCdb = state.lancamentos.filter(function(l){ return l.tipo === 'cdb_aporte' && (l.nome || 'CDB') === 'CDB' && l.id > 26; });
-  var apRows = aportesCdb.map(function(l){
-    return '<tr><td><b>' + esc(l.categoria || 'Aporte') + '</b></td><td>' + esc(l.descricao || 'Entrada no CDB') + '</td><td class="num" style="color:var(--accent)">+ ' + brl(l.valor) + '</td></tr>';
-  });
+  // CDB básico: soma de todos os itens (base inicial + aportes - resgates)
   var saques = state.cdbSaques || [];
-  var saqRows = saques.map(function(r){
-    return '<tr><td><b>' + esc(r.para) + '</b></td><td>' + esc(r.descricao) + '</td><td class="num" style="color:var(--danger)">- ' + brl(r.valor) + '</td></tr>';
+  var baseRows = saques.map(function(r){
+    return '<tr><td><b>' + esc(r.para) + '</b></td><td>' + esc(r.descricao) + '</td><td class="num">' + brl(r.valor) + '</td></tr>';
   });
-  var movRows = apRows.concat(saqRows);
-  var cdbBasico = movRows.length
-    ? tbl(['Categoria / Para que','Descrição','Valor'], movRows, '')
+  var movsCdb = state.lancamentos.filter(function(l){ return (l.tipo === 'cdb_aporte' || l.tipo === 'cdb_resgate') && (l.nome || 'CDB') === 'CDB' && l.id > 26; });
+  var movCdbRows = movsCdb.map(function(l){
+    var isResg = l.tipo === 'cdb_resgate';
+    return '<tr><td><b>' + esc(l.categoria || (isResg ? 'Retirada' : 'Aporte')) + '</b></td><td>' + esc(l.descricao || '—') + '</td><td class="num" style="color:' + (isResg ? 'var(--danger)' : 'var(--accent)') + '">' + (isResg ? '- ' : '+ ') + brl(l.valor) + '</td></tr>';
+  });
+  var allCdbRows = baseRows.concat(movCdbRows);
+  var cdbBasico = allCdbRows.length
+    ? tbl(['Categoria / Para que','Descrição','Valor'], allCdbRows, '<tr><td colspan="2"><b>Total (Saldo)</b></td><td class="num"><b>' + brl(cdbSaldo) + '</b></td></tr>')
     : '<p class="empty">Nenhuma movimentação no CDB ainda.</p>';
 
   // Investimentos fora do comum
