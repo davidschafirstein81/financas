@@ -167,8 +167,11 @@ function nowTime(){ return new Date().toLocaleTimeString('pt-BR', {hour:'2-digit
 function qtdFmt(q){ return Number(q||0).toLocaleString('pt-BR',{maximumFractionDigits:4}); }
 function setNote(t){ var n = $('#note'); if(n) n.textContent = t; }
 
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
 function getGeminiKey(){
-  return state.geminiKey || localStorage.getItem('fin_gemini_key_' + TOKEN) || '';
+  return state.geminiKey || lsGet('fin_gemini_key_' + TOKEN) || '';
 }
 
 function cacheLocal(){
@@ -217,7 +220,7 @@ function initSync(){
           state.chat = state.chat || [];
           state.comprovantes = state.comprovantes || [];
           state.cdbSaques = state.cdbSaques || [];
-          if(state.geminiKey) localStorage.setItem('fin_gemini_key_' + TOKEN, state.geminiKey);
+          if(state.geminiKey) lsSet('fin_gemini_key_' + TOKEN, state.geminiKey);
           cacheLocal();
         }
         isApplyingRemote = false;
@@ -258,7 +261,7 @@ async function persist(){
   } catch(e){
     console.error('Erro ao salvar:', e);
     syncStatus = 'err';
-    setNote('Erro ao salvar na nuvem. Dados mantidos localmente.');
+    setNote('Erro ao salvar na nuvem (' + (e.code || e.message || 'erro') + '). Confira o ?k=CODIGO na URL.');
   }
   updateSyncPill();
 }
@@ -665,7 +668,7 @@ async function ask(text){
 
   var reply = '';
   try {
-    var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+    var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
     for(var step = 0; step < 5; step++){
       var res = await fetch(endpoint, {
         method: 'POST',
@@ -933,7 +936,7 @@ function boot(){
     var k = $('#gemini-key-input').value.trim();
     if(!k) return;
     state.geminiKey = k;
-    localStorage.setItem('fin_gemini_key_' + TOKEN, k);
+    lsSet('fin_gemini_key_' + TOKEN, k);
     $('#modal-key').hidden = true;
     setNote('Chave da IA salva e sincronizada!');
     await persist();
