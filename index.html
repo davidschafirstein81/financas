@@ -498,25 +498,35 @@ async function fecharFaturaPDF(chaveFatura){
     doc.text('TOTAL DA FATURA: ' + brl(total), 195, y, {align:'right'});
 
     var fileName = 'fatura-' + cartao.toLowerCase().replace(/\s+/g,'-') + '-' + fatura + '.pdf';
-    var pdfDataUri = doc.output('datauristring');
+    var pdfDataUri = '';
+    try { pdfDataUri = doc.output('datauristring'); } catch(e){}
     doc.save(fileName);
 
-    // Salva registro na aba de comprovantes
-    await salvarComprovanteDados(fileName, pdfDataUri, 'Fatura fechada (' + brl(total) + ')');
+    // Remove gastos e pagamentos dessa fatura imediatamente para zerar o painel
+    state.lancamentos = state.lancamentos.filter(function(l){
+      var c = String(l.cartao || 'Sem cartão').trim();
+      var f = String(l.fatura || 'sem fatura').trim();
+      var matchGasto = l.tipo === 'gasto' && c === cartao.trim() && f === fatura.trim();
+      var matchPag = l.tipo === 'pagamento' && c === cartao.trim() && f === fatura.trim();
+      return !(matchGasto || matchPag);
+    });
+
+    renderApp();
+    await persist();
+
+    // Tenta salvar uma cópia na aba de comprovantes sem travar o fechamento
+    if(pdfDataUri){
+      try {
+        await salvarComprovanteDados(fileName, pdfDataUri, 'Fatura fechada (' + brl(total) + ')');
+        renderApp();
+        await persist();
+      } catch(e){ console.warn('Aviso ao guardar cópia em comprovantes:', e); }
+    }
+    setNote('Fatura ' + chaveFatura + ' fechada e zerada!');
   } else {
     alert('Biblioteca de PDF ainda carregando. Tente novamente em 2 segundos.');
     return;
   }
-
-  // Remove gastos e pagamentos dessa fatura
-  state.lancamentos = state.lancamentos.filter(function(l){
-    var matchGasto = l.tipo === 'gasto' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
-    var matchPag = l.tipo === 'pagamento' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
-    return !(matchGasto || matchPag);
-  });
-
-  renderApp();
-  await persist();
 }
 
 // ============================================================================
