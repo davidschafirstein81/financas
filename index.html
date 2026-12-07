@@ -373,7 +373,13 @@ function addEntry(i){
   });
   if(i.ativo) l.ativo = String(i.ativo).toUpperCase().slice(0,12);
   if(i.qtd != null) l.qtd = Number(i.qtd) || 0;
-  if(tipo === 'gasto' && l.cartao && !l.fatura) l.fatura = mesAtual();
+  if(l.cartao){
+    var cn = l.cartao.trim();
+    if(/inter/i.test(cn)) l.cartao = 'Inter';
+    else if(/\bxp\b/i.test(cn)) l.cartao = 'XP';
+    else if(/nubank/i.test(cn)) l.cartao = 'Nubank';
+  }
+  if(tipo === 'gasto' && !l.fatura) l.fatura = mesAtual();
   state.lancamentos.push(l);
   return {registrado: l};
 }
@@ -745,12 +751,12 @@ function systemInstruction(){
     'Categorias de gasto:\n' +
     '- Se o usuário disser que ELE gastou / comprou algo para ele mesmo, use categoria = "David" (desconta 100% do "Ainda posso gastar").\n' +
     '- Se o usuário disser que "amor" comprou ou foi gasto com a namorada, use categoria = "amor" (desconta 50% do "Ainda posso gastar").\n' +
-    '- Gastos gerais ou compras de terceiros que viram dívida usam categoria = "Outros".\n' +
+    '- Gastos gerais ou compras de terceiros que viram dívida (ex: "Dani comprou...") usam SEMPRE categoria = "Outros". NUNCA use "David" se o usuário não disse que foi ele quem comprou/gastou para si.\n' +
     'Limite mensal ("Ainda posso gastar"):\n' +
     '- O limite atual é R$ ' + Number(state.limiteMes != null ? state.limiteMes : 400).toFixed(2) + '.\n' +
     '- Se o usuário disser que pode gastar mais/menos ou informar um novo limite (ex: "posso gastar mais 100" ou "meu limite agora é 600"), chame definir_limite com o novo valor TOTAL do limite.\n' +
     'Outras regras:\n' +
-    '- Gasto no cartão sem fatura informada vai para a fatura do mês atual (' + mesAtual() + ').\n' +
+    '- REGRA DE CARTÃO E FATURA: Em TODO gasto (tipo="gasto"), se o usuário citar um cartão ou fatura (ex: "na fatura Inter", "no Inter", "na XP"), preencha OBRIGATORIAMENTE cartao ("Inter", "XP", "Nubank") e fatura (AAAA-MM, padrão ' + mesAtual() + '). Nunca deixe sem cartão quando ele informar o cartão/fatura! Se for gasto dele mesmo no cartão, preencha TANTO cartao (ex: "Inter") QUANTO categoria="David".\n' +
     '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
     '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
     '- CDB básico:\n' +
