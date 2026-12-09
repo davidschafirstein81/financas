@@ -35,6 +35,11 @@ header h1{font-size:22px;font-weight:600;margin:0}
 .tag.warn{background:rgba(181,71,8,.15);color:var(--warn)}
 .tag.bad{background:rgba(180,35,24,.15);color:var(--danger)}
 input[type=number]{width:62px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+input[type=text],select.inp{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.inbox-form{display:grid;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.inbox-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fbtn{font:inherit;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.fbtn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 button.primary{font:inherit;border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;font-size:12px}
 button.primary:disabled{opacity:.5;cursor:default}
 .web-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;font-size:13px;white-space:pre-line}
@@ -87,11 +92,41 @@ textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radi
       <h2>Duo Gourmet BH &amp; Radar EUA</h2>
       <div id="duo-eua-box"></div>
     </section>
+
+    <section class="panel" id="inbox" style="grid-column:1/-1">
+      <h2>Caixa de Entrada (Anotações, Links, Papers &amp; Dados)</h2>
+      <form class="inbox-form" onsubmit="salvarInbox(event)">
+        <div class="flex">
+          <select class="inp" id="inb-tipo" style="max-width:170px">
+            <option value="Paper/Leitura">Paper / Leitura</option>
+            <option value="Tarefa">Fazer (Tarefa)</option>
+            <option value="Link">Link</option>
+            <option value="Telefone/Dado">Telefone / Dado</option>
+            <option value="Anotação">Anotação</option>
+          </select>
+          <input type="text" id="inb-titulo" placeholder="Título curto (ex.: Paper sono, Telefone Dra. Ana)" style="flex:1;min-width:180px">
+        </div>
+        <input type="text" id="inb-conteudo" placeholder="Cole o link, telefone, código ou anotação...">
+        <div class="flex">
+          <input type="file" id="inb-arquivo" accept=".pdf,image/*,.doc,.docx,.txt" style="font-size:12px;color:var(--muted);max-width:100%">
+          <button class="primary" id="btn-inb-save" type="submit">Salvar na Caixa</button>
+        </div>
+      </form>
+      <div class="inbox-filters" id="inbox-filters">
+        <button class="fbtn active" onclick="filtrarInbox('Tudo',this)">Tudo</button>
+        <button class="fbtn" onclick="filtrarInbox('Paper/Leitura',this)">Papers / Ler</button>
+        <button class="fbtn" onclick="filtrarInbox('Tarefa',this)">Fazer</button>
+        <button class="fbtn" onclick="filtrarInbox('Link',this)">Links</button>
+        <button class="fbtn" onclick="filtrarInbox('Telefone/Dado',this)">Telefones / Dados</button>
+      </div>
+      <div id="inbox-box"></div>
+    </section>
   </div>
 </div>
 
 <div class="dock">
   <div class="chips">
+    <button class="chip" onclick="document.getElementById('inbox').scrollIntoView({behavior:'smooth'})">Caixa de entrada</button>
     <button class="chip" onclick="usarChip('Qual matéria devo focar mais agora?')">Matéria foco</button>
     <button class="chip" onclick="usarChip('Me sugira um restaurante Duo Gourmet em BH para hoje')">Date Duo Gourmet BH</button>
     <button class="chip" onclick="usarChip('Pesquise promoções de flores e presentes na web agora')">Promoções na web</button>
@@ -192,6 +227,92 @@ function render(d){
     : '<p class="empty">Nenhuma oportunidade de observership/USMLE nos últimos 30 dias.</p>');
 
   document.getElementById('duo-eua-box').innerHTML = duoHtml + euaHtml;
+
+  window._INBOX_ITENS = d.inboxNotas || [];
+  renderInbox();
+}
+
+let _INBOX_FILTRO = 'Tudo';
+function filtrarInbox(tipo, btn){
+  _INBOX_FILTRO = tipo;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderInbox();
+}
+
+function linkify(txt){
+  return esc(txt).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--accent)">$1 ↗</a>');
+}
+
+function renderInbox(){
+  const lista = (window._INBOX_ITENS || []).filter(it => _INBOX_FILTRO === 'Tudo' || it.tipo === _INBOX_FILTRO);
+  document.getElementById('inbox-box').innerHTML = lista.map(it => {
+    const feito = it.status === 'Feito';
+    return `<div class="row flex" style="${feito ? 'opacity:.55' : ''}">
+      <div style="flex:1;min-width:220px">
+        <span class="tag">${esc(it.tipo)}</span> <b>${esc(it.titulo)}</b>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;word-break:break-word">${linkify(it.conteudo)} · ${esc(it.data)}</div>
+      </div>
+      <div class="flex">
+        ${feito ? '<span class="tag ok">Feito</span>' : `<button class="btn-sec" onclick="concluirInbox(${it.row})">Feito</button>`}
+        <button class="btn-sec" onclick="excluirInbox(${it.row})" title="Excluir">×</button>
+      </div>
+    </div>`;
+  }).join('') || '<p class="empty">Nenhum item salvo nesta categoria.</p>';
+}
+
+async function salvarInbox(e){
+  e.preventDefault();
+  const btn = document.getElementById('btn-inb-save');
+  const tipo = document.getElementById('inb-tipo').value;
+  const titulo = document.getElementById('inb-titulo').value.trim();
+  const conteudo = document.getElementById('inb-conteudo').value.trim();
+  const fileInput = document.getElementById('inb-arquivo');
+  const file = fileInput.files && fileInput.files[0];
+  if(!titulo && !conteudo && !file){ alert('Escreva algo ou escolha um arquivo/paper.'); return; }
+
+  btn.disabled = true;
+  btn.textContent = file ? 'Enviando arquivo...' : 'Salvando...';
+
+  let arquivoBase64 = '', arquivoNome = '', arquivoMime = '';
+  if(file){
+    if(file.size > 8 * 1024 * 1024){ alert('Arquivo muito grande (máx. 8 MB). Para PDFs maiores, cole o link do Drive.'); btn.disabled = false; btn.textContent = 'Salvar na Caixa'; return; }
+    arquivoNome = file.name;
+    arquivoMime = file.type || 'application/pdf';
+    arquivoBase64 = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1] || '');
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ token: TOKEN, acao: 'salvar_inbox_web', tipo, titulo, conteudo, arquivoBase64, arquivoNome, arquivoMime })
+    });
+    const data = await res.json();
+    if(data.ok){
+      document.getElementById('inb-titulo').value = '';
+      document.getElementById('inb-conteudo').value = '';
+      fileInput.value = '';
+      carregar();
+    } else { alert('Erro: ' + data.erro); }
+  } catch(err){ alert('Erro: ' + err.message); }
+
+  btn.disabled = false;
+  btn.textContent = 'Salvar na Caixa';
+}
+
+async function concluirInbox(row){
+  await fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, acao: 'concluir_inbox_web', row }) });
+  carregar();
+}
+
+async function excluirInbox(row){
+  await fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, acao: 'excluir_inbox_web', row }) });
+  carregar();
 }
 
 async function pesquisarWebAgora(){
