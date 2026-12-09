@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jarvis Hub — UFMG & Pessoal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F5F5F2;--surface:#FFFFFF;--ink:#191C1A;--muted:#666D69;--line:#E0E3DE;--accent:#0E5E4C;--accent-ink:#FFFFFF;--danger:#B42318;--warn:#B54708;--ok:#12B76A}
+@media (prefers-color-scheme:dark){:root{--bg:#111312;--surface:#1A1D1B;--ink:#E8EBE7;--muted:#9AA29D;--line:#2C312E;--accent:#5BB79C;--accent-ink:#0B1D17;--danger:#F97066;--warn:#FDB022;--ok:#32D583;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:14px/1.45 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 120px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+header h1{font-size:22px;font-weight:600;margin:0}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sec{font:inherit;font-size:12px;font-weight:500;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn-sec:hover{border-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile span{color:var(--muted);font-size:12px}
+.tile b{display:block;font-size:18px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px;font-weight:600}
+.row{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row:last-child{border-bottom:0}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar-bg{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;border-radius:999px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{background:rgba(18,183,106,.15);color:var(--ok)}
+.tag.warn{background:rgba(181,71,8,.15);color:var(--warn)}
+.tag.bad{background:rgba(180,35,24,.15);color:var(--danger)}
+input[type=number]{width:62px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+button.primary{font:inherit;border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;font-size:12px}
+button.primary:disabled{opacity:.5;cursor:default}
+.web-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;font-size:13px;white-space:pre-line}
+.web-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.web-links a{font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--accent);text-decoration:none}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:40}
+.chips{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto 8px}
+.chip{font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap;border-radius:8px;cursor:pointer}
+.composer{display:flex;gap:8px;max-width:1100px;margin:0 auto}
+textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.reply{max-width:1100px;margin:8px auto 0;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:none}
+.empty{color:var(--muted);font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Jarvis Hub — UFMG &amp; Pessoal</h1>
+      <p class="sub" id="sub">Carregando dados ao vivo...</p>
+    </div>
+    <div class="actions">
+      <a class="btn-sec" id="btn-triagem" target="_blank" href="#">Triagem Gmail (<span id="tri-count">0</span>)</a>
+      <button class="btn-sec" onclick="carregar()">Atualizar</button>
+    </div>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Controle de Faltas UFMG (4º Período)</h2>
+      <div id="faltas-box"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Notas &amp; Matéria Foco (Meta: 60 pts)</h2>
+      <div id="notas-box"></div>
+    </section>
+
+    <section class="panel">
+      <div class="flex" style="margin-bottom:10px">
+        <h2 style="margin:0">Presentes &amp; Pesquisa Web (BH / Ofertas)</h2>
+        <button class="primary" id="btn-web-promo" onclick="pesquisarWebAgora()">Pesquisar na Web agora</button>
+      </div>
+      <div id="presentes-box"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Duo Gourmet BH &amp; Radar EUA</h2>
+      <div id="duo-eua-box"></div>
+    </section>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="chips">
+    <button class="chip" onclick="usarChip('Qual matéria devo focar mais agora?')">Matéria foco</button>
+    <button class="chip" onclick="usarChip('Me sugira um restaurante Duo Gourmet em BH para hoje')">Date Duo Gourmet BH</button>
+    <button class="chip" onclick="usarChip('Pesquise promoções de flores e presentes na web agora')">Promoções na web</button>
+    <button class="chip" onclick="usarChip('Tem alguma oportunidade de observership ou estágio nos EUA?')">Radar EUA</button>
+  </div>
+  <form class="composer" onsubmit="enviarJarvis(event)">
+    <textarea id="msg" rows="1" placeholder="Pergunte ao Jarvis (ex.: Tirei 18 de 25 em Farmacologia, ou Me sugira um Duo Gourmet)..."></textarea>
+    <button class="primary" id="send-btn" type="submit" style="padding:0 16px;font-size:14px">Enviar</button>
+  </form>
+  <div class="reply" id="reply"></div>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzFV8KIGaULOzfRYiiqJ3YsoogujSI0gboZSHLHQfGDYbkQ53-9TJuZjNjooxpLij3T/exec';
+const TOKEN = new URLSearchParams(location.search).get('token') || '020123';
+
+function esc(t){ return String(t||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+
+async function carregar(){
+  document.getElementById('btn-triagem').href = `${API_URL}?modo=triagem&token=${encodeURIComponent(TOKEN)}`;
+  try {
+    const res = await fetch(`${API_URL}?modo=painel_json&token=${encodeURIComponent(TOKEN)}`);
+    const d = await res.json();
+    if(!d.ok){ document.getElementById('sub').textContent = 'Erro: ' + d.erro; return; }
+    render(d);
+  } catch(e){
+    document.getElementById('sub').textContent = 'Erro ao conectar no Jarvis: ' + e.message;
+  }
+}
+
+function render(d){
+  document.getElementById('sub').textContent = `Atualizado em ${d.hoje} · Finanças, Planilha, Gmail & Google Search`;
+  document.getElementById('tri-count').textContent = d.triagemPendente || 0;
+
+  const notasOrdenadas = (d.notas || []).slice().map(n => {
+    const apr = n.distribuidos > 0 ? Math.round((n.nota / n.distribuidos) * 100) : 100;
+    return Object.assign({}, n, { apr });
+  }).sort((a,b) => a.apr - b.apr);
+  const foco = notasOrdenadas[0];
+
+  const fin = d.financas || {};
+  const pw = d.promocoesWeb || {};
+  document.getElementById('tiles').innerHTML = `
+    <div class="tile"><span>Ainda posso gastar</span><b>${brl(fin.aindaPossoGastar)}</b><small>Limite: ${brl(fin.limiteMes)} (amor conta 50%)</small></div>
+    <div class="tile"><span>Matéria Foco</span><b>${foco ? esc(foco.codigo) : '—'}</b><small>${foco ? esc(foco.disciplina) + ' (' + foco.apr + '%)' : 'Sem notas ainda'}</small></div>
+    <div class="tile"><span>Presentes salvos</span><b>${(d.presentes||[]).length}</b><small>${pw.atualizadoEm ? 'Web: ' + esc(pw.atualizadoEm) : 'Clique p/ pesquisar na web'}</small></div>
+    <div class="tile"><span>Radar EUA (30d)</span><b>${(d.oportunidadesEua||[]).length}</b><small>E-mails de estágio/USMLE</small></div>
+  `;
+
+  document.getElementById('faltas-box').innerHTML = (d.faltas || []).map(f => {
+    const pct = Math.min(100, Math.round((f.faltas / f.limite) * 100));
+    const cor = pct >= 80 ? 'var(--danger)' : pct >= 55 ? 'var(--warn)' : 'var(--ok)';
+    return `<div class="row">
+      <div class="flex"><span><b>${esc(f.codigo)}</b> · ${esc(f.disciplina)}</span><span><b>${f.faltas}/${f.limite}</b> (restam ${f.restantes})</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${cor}"></div></div>
+    </div>`;
+  }).join('') || '<p class="empty">Nenhuma disciplina cadastrada.</p>';
+
+  document.getElementById('notas-box').innerHTML = notasOrdenadas.map(n => {
+    const falta = Math.max(0, n.meta - n.nota);
+    const restDist = Math.max(0, 100 - n.distribuidos);
+    const cls = n.apr < 60 ? 'bad' : n.apr < 72 ? 'warn' : 'ok';
+    const label = n.apr < 60 ? 'Foco Máximo' : n.apr < 72 ? 'Atenção' : 'No ritmo';
+    return `<div class="row flex">
+      <div>
+        <b>${esc(n.codigo)}</b> · ${esc(n.disciplina)} <span class="tag ${cls}">${label} (${n.apr}%)</span>
+        <div style="font-size:12px;color:var(--muted)">Faltam <b>${falta}</b> pts em <b>${restDist}</b> pts restantes</div>
+      </div>
+      <div class="flex">
+        <input type="number" id="n-${esc(n.codigo)}" value="${n.nota}" title="Nota atual">
+        <input type="number" id="d-${esc(n.codigo)}" value="${n.distribuidos}" title="Pontos distribuídos">
+        <button class="primary" onclick="salvarNota('${esc(n.codigo)}')">Salvar</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const presHtml = (d.presentes || []).map(p =>
+    `<div class="row"><b>${esc(p.item)}</b><div style="font-size:12px;color:var(--muted)">${esc(p.contexto)} · ${esc(p.status)}</div></div>`
+  ).join('') || '<p class="empty">Nenhum presente salvo ainda. Diga ao Jarvis o que ela comentar!</p>';
+
+  const linksHtml = (pw.links || []).map(l =>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.titulo)} ↗</a>`
+  ).join('');
+
+  const webHtml = pw.resumo
+    ? `<div class="web-box"><div style="font-size:11px;color:var(--muted);margin-bottom:6px">Pesquisa ativa no Google (${esc(pw.atualizadoEm)})</div>${esc(pw.resumo)}${linksHtml ? `<div class="web-links">${linksHtml}</div>` : ''}</div>`
+    : '<p class="empty" style="margin-top:10px">Clique em "Pesquisar na Web agora" para buscar ofertas reais de presentes e floriculturas em BH.</p>';
+
+  document.getElementById('presentes-box').innerHTML = presHtml + webHtml;
+
+  const duoHtml = (d.duoGourmetBh || []).slice(0, 6).map(r =>
+    `<div class="row flex"><span><b>${esc(r.nome)}</b> · ${esc(r.estilo)}</span><span class="tag">${esc(r.regiao)}</span></div>`
+  ).join('');
+
+  const euaHtml = '<h2 style="margin-top:14px">Radar EUA (Últimos 30 dias)</h2>' + ((d.oportunidadesEua || []).length
+    ? d.oportunidadesEua.map(o => `<div class="row"><b>${esc(o.data)}</b> · ${esc(o.remetente)}<div style="font-size:12px;color:var(--muted)">${esc(o.assunto)}</div></div>`).join('')
+    : '<p class="empty">Nenhuma oportunidade de observership/USMLE nos últimos 30 dias.</p>');
+
+  document.getElementById('duo-eua-box').innerHTML = duoHtml + euaHtml;
+}
+
+async function pesquisarWebAgora(){
+  const btn = document.getElementById('btn-web-promo');
+  btn.disabled = true;
+  btn.textContent = 'Pesquisando na web...';
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ token: TOKEN, acao: 'pesquisar_promocoes_web' })
+    });
+    const data = await res.json();
+    if(data.ok){ carregar(); } else { alert('Erro: ' + data.erro); }
+  } catch(e){
+    alert('Erro ao pesquisar: ' + e.message);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Pesquisar na Web agora';
+}
+
+async function salvarNota(cod){
+  const nota = Number(document.getElementById('n-' + cod).value || 0);
+  const distribuidos = Number(document.getElementById('d-' + cod).value || 0);
+  await fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify({ token: TOKEN, acao: 'salvar_nota_web', codigo: cod, nota, distribuidos })
+  });
+  carregar();
+}
+
+function usarChip(txt){
+  document.getElementById('msg').value = txt;
+  enviarJarvis({ preventDefault: ()=>{} });
+}
+
+async function enviarJarvis(e){
+  e.preventDefault();
+  const ta = document.getElementById('msg');
+  const txt = ta.value.trim();
+  if(!txt) return;
+  const btn = document.getElementById('send-btn');
+  const rep = document.getElementById('reply');
+  btn.disabled = true;
+  rep.style.display = 'block';
+  rep.textContent = 'Jarvis pensando...';
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ token: TOKEN, texto: txt })
+    });
+    const data = await res.json();
+    rep.textContent = data.ok ? data.resposta_falada : ('Erro: ' + data.erro);
+    ta.value = '';
+    carregar();
+  } catch(err){
+    rep.textContent = 'Erro de conexão: ' + err.message;
+  }
+  btn.disabled = false;
+}
+
+carregar();
+</script>
+</body>
+</html>
