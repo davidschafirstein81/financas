@@ -154,8 +154,12 @@ if(!Array.isArray(state.cdbItens)){
   });
 }
 if(state.cdbRetirado == null) state.cdbRetirado = 0;
+          state.cartaoMesAtual = state.cartaoMesAtual || {};
+          state.parcelamentos = state.parcelamentos || [];
 state.geminiKey = state.geminiKey || '';
 if(state.limiteMes == null) state.limiteMes = 400;
+state.cartaoMesAtual = state.cartaoMesAtual || {};
+state.parcelamentos = state.parcelamentos || [];
 if(!state.nextId) state.nextId = state.lancamentos.reduce(function(m,l){ return Math.max(m,l.id); }, 0) + 1;
 
 var db = null;
@@ -170,6 +174,43 @@ function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'
 function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 function todayISO(){ var d = new Date(Date.now() - new Date().getTimezoneOffset()*60000); return d.toISOString().slice(0,10); }
 function mesAtual(){ return todayISO().slice(0,7); }
+function nextMes(ym){
+  var p = String(ym || mesAtual()).split('-');
+  var y = Number(p[0]), m = Number(p[1]) + 1;
+  if(m > 12){ m = 1; y++; }
+  return y + '-' + (m < 10 ? '0' + m : m);
+}
+function normCartao(c){
+  var cn = String(c || '').trim();
+  if(/inter/i.test(cn)) return 'Inter';
+  if(/\bxp\b/i.test(cn)) return 'XP';
+  if(/nubank/i.test(cn)) return 'Nubank';
+  return cn;
+}
+function mesCartao(cartao){
+  var c = normCartao(cartao);
+  return (state.cartaoMesAtual && c && state.cartaoMesAtual[c]) ? state.cartaoMesAtual[c] : mesAtual();
+}
+function gerarParcelasDoMes(cartao, mes){
+  var cNorm = normCartao(cartao);
+  var restantes = [];
+  (state.parcelamentos || []).forEach(function(p){
+    if(normCartao(p.cartao) === cNorm && p.proximaFatura <= mes){
+      addEntry({
+        tipo: 'gasto',
+        cartao: cNorm,
+        fatura: mes,
+        categoria: p.categoria || 'Outros',
+        valor: p.valorParcela,
+        descricao: p.descricao + ' (' + p.parcelaAtual + '/' + p.totalParcelas + ')'
+      });
+      p.parcelaAtual += 1;
+      p.proximaFatura = nextMes(mes);
+    }
+    if(p.parcelaAtual <= p.totalParcelas) restantes.push(p);
+  });
+  state.parcelamentos = restantes;
+}
 function nowTime(){ return new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
 function qtdFmt(q){ return Number(q||0).toLocaleString('pt-BR',{maximumFractionDigits:4}); }
 function setNote(t){ var n = $('#note'); if(n) n.textContent = t; }
@@ -373,13 +414,11 @@ function addEntry(i){
   });
   if(i.ativo) l.ativo = String(i.ativo).toUpperCase().slice(0,12);
   if(i.qtd != null) l.qtd = Number(i.qtd) || 0;
-  if(l.cartao){
-    var cn = l.cartao.trim();
-    if(/inter/i.test(cn)) l.cartao = 'Inter';
-    else if(/\bxp\b/i.test(cn)) l.cartao = 'XP';
-    else if(/nubank/i.test(cn)) l.cartao = 'Nubank';
+  if(l.cartao) l.cartao = normCartao(l.cartao);
+  if(l.pessoa){
+    l.pessoa = l.pessoa.trim().replace(/\S+/g, function(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
   }
-  if(tipo === 'gasto' && !l.fatura) l.fatura = mesAtual();
+  if(tipo === 'gasto' && !l.fatura) l.fatura = l.cartao ? mesCartao(l.cartao) : mesAtual();
   state.lancamentos.push(l);
   return {registrado: l};
 }
@@ -389,6 +428,46 @@ function removeEntry(id){
   state.lancamentos = state.lancamentos.filter(function(l){ return l.id !== id; });
   if(state.lancamentos.length === before) throw new Error('lançamento #' + id + ' não encontrado');
   return {removido: id};
+}
+
+function registrarParcelado(i){
+  var totalP = Math.max(2, Math.round(Number(i.parcelas || 2)));
+  var vParc = i.valor_parcela ? Math.round(Number(i.valor_parcela)*100)/100 : Math.round((Number(i.valor_total || 0) / totalP)*100)/100;
+  if(!(vParc > 0)) throw new Error('valor inválido');
+  var cartao = normCartao(i.cartao || '');
+  if(!cartao) throw new Error('informe o cartão');
+  var fatIni = /^\d{4}-\d{2}$/.test(i.fatura_inicial || '') ? i.fatura_inicial : mesCartao(cartao);
+  var cat = i.categoria || 'Outros';
+  var descBase = String(i.descricao || 'Compra parcelada').slice(0, 90);
+  var first = addEntry({
+    tipo: 'gasto',
+    cartao: cartao,
+    fatura: fatIni,
+    categoria: cat,
+    valor: vParc,
+    descricao: descBase + ' (1/' + totalP + ')'
+  });
+  var plan = {
+    id: Date.now() + Math.floor(Math.random()*1000),
+    descricao: descBase,
+    cartao: cartao,
+    categoria: cat,
+    valorParcela: vParc,
+    parcelaAtual: 2,
+    totalParcelas: totalP,
+    proximaFatura: nextMes(fatIni)
+  };
+  state.parcelamentos.push(plan);
+  return {primeira_parcela: first.registrado, parcelamento_salvo: plan};
+}
+
+function avancarFatura(i){
+  var cartao = normCartao(i.cartao || '');
+  if(!cartao) throw new Error('informe o cartão');
+  var novoMes = /^\d{4}-\d{2}$/.test(i.mes || '') ? i.mes : nextMes(mesCartao(cartao));
+  state.cartaoMesAtual[cartao] = novoMes;
+  gerarParcelasDoMes(cartao, novoMes);
+  return {cartao: cartao, fatura_atual: novoMes};
 }
 
 function calcCdbSaldo(){
@@ -516,6 +595,16 @@ async function fecharFaturaPDF(chaveFatura){
       var matchPag = l.tipo === 'pagamento' && c === cartao.trim() && f === fatura.trim();
       return !(matchGasto || matchPag);
     });
+
+    // Avança o mês ativo do cartão para a próxima fatura e lança parcelas agendadas
+    var cNorm = normCartao(cartao);
+    if(cNorm && /^\d{4}-\d{2}$/.test(fatura.trim())){
+      var prox = nextMes(fatura.trim());
+      if(!state.cartaoMesAtual[cNorm] || state.cartaoMesAtual[cNorm] <= fatura.trim()){
+        state.cartaoMesAtual[cNorm] = prox;
+      }
+      gerarParcelasDoMes(cNorm, state.cartaoMesAtual[cNorm]);
+    }
 
     renderApp();
     await persist();
@@ -731,6 +820,35 @@ var GEMINI_TOOLS = [{
       }
     },
     {
+      name: 'registrar_parcelado',
+      description: 'Registra uma compra parcelada: lança apenas a 1ª parcela na fatura atual e salva as parcelas futuras para entrarem automaticamente ao fechar cada fatura.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          descricao: {type:'STRING'},
+          parcelas: {type:'NUMBER', description:'Quantidade total de parcelas'},
+          valor_total: {type:'NUMBER', description:'Valor total da compra (opcional se informar valor_parcela)'},
+          valor_parcela: {type:'NUMBER', description:'Valor de cada parcela (opcional se informar valor_total)'},
+          cartao: {type:'STRING', description:'Inter, XP, Nubank'},
+          categoria: {type:'STRING', description:'David | amor | Outros'},
+          fatura_inicial: {type:'STRING', description:'AAAA-MM (opcional)'}
+        },
+        required: ['descricao','parcelas','cartao']
+      }
+    },
+    {
+      name: 'avancar_fatura',
+      description: 'Muda o mês ativo da fatura de um cartão (ex: de 2026-12 para 2027-01 após pagar) e lança eventuais parcelas futuras daquele mês.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          cartao: {type:'STRING', description:'Inter, XP, Nubank'},
+          mes: {type:'STRING', description:'Novo mês AAAA-MM (opcional: se omitido, avança 1 mês)'}
+        },
+        required: ['cartao']
+      }
+    },
+    {
       name: 'resumo',
       description: 'Retorna os totais atuais: faturas, categorias, devedores, ações e CDB.',
       parameters: { type: 'OBJECT', properties: {} }
@@ -745,9 +863,10 @@ function systemInstruction(){
 
   return 'Você organiza as finanças pessoais do usuário no Brasil, em português.\n' +
     'Hoje é ' + todayISO() + ' (mês de referência atual: ' + mesAtual() + ').\n' +
-    'REGRA DE OURO PARA COMPRAS DE OUTRAS PESSOAS NO CARTÃO: Se o usuário disser que OUTRA PESSOA comprou algo para ela no cartão dele (ex.: "Dani comprou um milkshake para ele de 30,6 reais no cartão inter"), você DEVE chamar a ferramenta registrar DUAS VEZES:\n' +
-    '  1) Um "gasto" no cartão e fatura citados (ou mês atual se não citado), com descrição citando o item e a pessoa (ex: "Milkshake do Dani"), categoria "Outros".\n' +
-    '  2) Um "emprestimo" no MESMO valor com pessoa = nome da pessoa (ex: "Dani"), para que ela passe a dever esse valor até pagar.\n' +
+    'REGRA DE OURO PARA DÍVIDAS E DEVEDORES (OBRIGATÓRIO):\n' +
+    '- Sempre que o usuário disser que alguém está devendo ou emprestou dinheiro (ex: "Mariana tá me devendo 32,33 e 20,9", "Mariana me deve 50"), você DEVE chamar registrar(tipo="emprestimo", pessoa="Nome", valor=...) para CADA valor citado (só assim aparece em Devedores!).\n' +
+    '- Se citar cartão junto com outra pessoa (ex: "Dani comprou um milkshake de 30,6 no cartão Inter" ou "paguei 32,33 da Mariana no Inter"), chame registrar DUAS VEZES por item: (1) tipo="gasto" no cartão e fatura citados com categoria="Outros", E (2) tipo="emprestimo" no MESMO valor com pessoa="Nome".\n' +
+    '- NUNCA responda que registrou uma dívida sem ter chamado registrar(tipo="emprestimo") antes!\n' +
     'Categorias de gasto:\n' +
     '- Se o usuário disser que ELE gastou / comprou algo para ele mesmo, use categoria = "David" (desconta 100% do "Ainda posso gastar").\n' +
     '- Se o usuário disser que "amor" comprou ou foi gasto com a namorada, use categoria = "amor" (desconta 50% do "Ainda posso gastar").\n' +
@@ -756,6 +875,9 @@ function systemInstruction(){
     '- O limite atual é R$ ' + Number(state.limiteMes != null ? state.limiteMes : 400).toFixed(2) + '.\n' +
     '- Se o usuário disser que pode gastar mais/menos ou informar um novo limite (ex: "posso gastar mais 100" ou "meu limite agora é 600"), chame definir_limite com o novo valor TOTAL do limite.\n' +
     'Outras regras:\n' +
+    '- Mês atual aberto por cartão: XP=' + mesCartao('XP') + ', Inter=' + mesCartao('Inter') + '.\n' +
+    '- COMPRAS PARCELADAS: Quando o usuário registrar uma compra parcelada (ex: "em 3x", "parcelado em 5 vezes"), use registrar_parcelado (ele lança a 1ª parcela agora e agenda as próximas para entrarem sozinhas quando fechar cada fatura).\n' +
+    '- MUDAR MÊS DA FATURA: Se o usuário disser que já pagou/fechou a fatura de um mês e quer ir para a próxima (ex: "já paguei dezembro do Inter, vai pra janeiro"), chame avancar_fatura.\n' +
     '- REGRA DE CARTÃO E FATURA: Em TODO gasto (tipo="gasto"), se o usuário citar um cartão ou fatura (ex: "na fatura Inter", "no Inter", "na XP"), preencha OBRIGATORIAMENTE cartao ("Inter", "XP", "Nubank") e fatura (AAAA-MM, padrão ' + mesAtual() + '). Nunca deixe sem cartão quando ele informar o cartão/fatura! Se for gasto dele mesmo no cartão, preencha TANTO cartao (ex: "Inter") QUANTO categoria="David".\n' +
     '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
     '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
@@ -777,6 +899,8 @@ function execLocalTool(name, args){
   if(name === 'cdb_retirar') return cdbRetirar(args || {});
   if(name === 'cdb_definir') return cdbDefinir(args || {});
   if(name === 'definir_limite'){ var v = Math.round(Number((args||{}).valor)*100)/100; if(!(v>=0)) throw new Error('limite inválido'); state.limiteMes = v; return {limiteMes: state.limiteMes}; }
+  if(name === 'registrar_parcelado') return registrarParcelado(args || {});
+  if(name === 'avancar_fatura') return avancarFatura(args || {});
   if(name === 'resumo') return summarize(state);
   throw new Error('Ferramenta desconhecida: ' + name);
 }
@@ -956,8 +1080,8 @@ function renderApp(){
 
   // Tiles do topo
   var LIMITE_MES = Number(state.limiteMes != null ? state.limiteMes : 400);
-  function fatTot(card){ return s.faturas[card + ' · ' + s.mesAtual] || 0; }
-  function fatLabel(card){ return s.mesAtual; }
+  function fatTot(card){ return s.faturas[card + ' · ' + mesCartao(card)] || 0; }
+  function fatLabel(card){ return mesCartao(card); }
   var ainda = LIMITE_MES - (s.categorias['David'] || 0) - ((s.categorias['amor'] || 0) / 2);
 
   var dotCls = syncStatus === 'ok' ? 'ok' : syncStatus === 'syncing' ? 'syncing' : syncStatus === 'err' ? 'err' : '';
@@ -984,6 +1108,9 @@ function renderApp(){
     panel('Faturas de cartão', faturasInner) +
     panel('Gastos por critério', catInner) +
     panel('Devedores', devInner) +
+    (state.parcelamentos && state.parcelamentos.length ? panel('Parcelamentos ativos', state.parcelamentos.map(function(p){
+      return kv(esc(p.descricao) + ' · ' + esc(p.cartao) + ' <small style="color:var(--muted)">(próx. ' + p.parcelaAtual + '/' + p.totalParcelas + ' em ' + esc(p.proximaFatura) + ')</small>', brl(p.valorParcela) + ' <button type="button" class="link-btn del-parc" data-id="' + esc(p.id) + '" style="color:var(--danger);margin-left:6px;text-decoration:none">×</button>');
+    }).join('')) : '') +
     panel('Carteira de ações', acInner) +
     anexoPanel +
     panel('CDB básico', cdbBasico) +
@@ -1060,6 +1187,12 @@ function boot(){
     if(t.classList.contains('close-fat-btn')) fecharFaturaPDF(t.getAttribute('data-fat'));
     if(t.classList.contains('open-comp')) abrirComprovante(t.getAttribute('data-id'));
     if(t.classList.contains('del-comp')) removerComprovante(t.getAttribute('data-id'));
+    if(t.classList.contains('del-parc')){
+      var pid = Number(t.getAttribute('data-id'));
+      state.parcelamentos = (state.parcelamentos || []).filter(function(x){ return x.id !== pid; });
+      renderApp();
+      persist();
+    }
     if(t.classList.contains('del-cdb')){
       var cid = Number(t.getAttribute('data-id'));
       state.cdbItens = (state.cdbItens || []).filter(function(x){ return x.id !== cid; });
