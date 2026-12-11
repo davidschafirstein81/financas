@@ -69,7 +69,7 @@ textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radi
       <div class="flex" style="gap:10px">
         <div class="ap-field" style="flex:1;min-width:120px">
           <label>Cartão</label>
-          <select class="inp" id="ap-cartao">
+          <select class="inp" id="ap-cartao" onchange="atualizarFaturaPorCartao()">
             <option value="XP">XP</option>
             <option value="Inter">Inter</option>
             <option value="Nubank">Nubank</option>
@@ -83,7 +83,8 @@ textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radi
       <div class="flex" style="gap:10px">
         <div class="ap-field" style="flex:1;min-width:120px">
           <label>Fatura inicial (AAAA-MM)</label>
-          <input type="text" id="ap-fatura" placeholder="2026-12">
+          <input type="text" id="ap-fatura" placeholder="2026-12" oninput="window._AP_FATURA_EDITADA=true">
+          <div id="ap-fatura-hint" style="font-size:11px;color:var(--muted);margin-top:4px">Buscando fatura ativa no Financeiro...</div>
         </div>
         <div class="ap-field" style="flex:1;min-width:120px">
           <label>Parcelamento</label>
@@ -364,97 +365,7 @@ async function salvarInbox(e){
       document.getElementById('inb-titulo').value = '';
       document.getElementById('inb-conteudo').value = '';
       fileInput.value = '';
-      let _AP_QUEM = 'David';
-function selecionarQuem(q, btn){
-  _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
-}
-
-function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
-  if(p > 1 && v > 0){
-    el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
-}
-
-function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
-  document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
-  if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
-  else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
-  else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
-  if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
-  atualizarParcelaPreview();
-  return true;
-}
-
-async function confirmarApplePay(e){
-  e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
-    if(d.ok){
-      st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
-      btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
-}
-
-if(!iniciarModoApplePay()){
-  carregar();
-}
+      carregar();
     } else { alert('Erro: ' + data.erro); }
   } catch(err){ alert('Erro: ' + err.message); }
 
@@ -464,192 +375,12 @@ if(!iniciarModoApplePay()){
 
 async function concluirInbox(row){
   await fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, acao: 'concluir_inbox_web', row }) });
-  let _AP_QUEM = 'David';
-function selecionarQuem(q, btn){
-  _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
-}
-
-function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
-  if(p > 1 && v > 0){
-    el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
-}
-
-function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
-  document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
-  if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
-  else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
-  else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
-  if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
-  atualizarParcelaPreview();
-  return true;
-}
-
-async function confirmarApplePay(e){
-  e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
-    if(d.ok){
-      st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
-      btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
-}
-
-if(!iniciarModoApplePay()){
   carregar();
-}
 }
 
 async function excluirInbox(row){
   await fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, acao: 'excluir_inbox_web', row }) });
-  let _AP_QUEM = 'David';
-function selecionarQuem(q, btn){
-  _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
-}
-
-function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
-  if(p > 1 && v > 0){
-    el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
-}
-
-function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
-  document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
-  if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
-  else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
-  else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
-  if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
-  atualizarParcelaPreview();
-  return true;
-}
-
-async function confirmarApplePay(e){
-  e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
-    if(d.ok){
-      st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
-      btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
-}
-
-if(!iniciarModoApplePay()){
   carregar();
-}
 }
 
 async function pesquisarWebAgora(){
@@ -662,97 +393,7 @@ async function pesquisarWebAgora(){
       body: JSON.stringify({ token: TOKEN, acao: 'pesquisar_promocoes_web' })
     });
     const data = await res.json();
-    if(data.ok){ let _AP_QUEM = 'David';
-function selecionarQuem(q, btn){
-  _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
-}
-
-function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
-  if(p > 1 && v > 0){
-    el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
-}
-
-function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
-  document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
-  if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
-  else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
-  else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
-  if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
-  atualizarParcelaPreview();
-  return true;
-}
-
-async function confirmarApplePay(e){
-  e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
-    if(d.ok){
-      st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
-      btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
-}
-
-if(!iniciarModoApplePay()){
-  carregar();
-} } else { alert('Erro: ' + data.erro); }
+    if(data.ok){ carregar(); } else { alert('Erro: ' + data.erro); }
   } catch(e){
     alert('Erro ao pesquisar: ' + e.message);
   }
@@ -767,97 +408,7 @@ async function salvarNota(cod){
     method: 'POST',
     body: JSON.stringify({ token: TOKEN, acao: 'salvar_nota_web', codigo: cod, nota, distribuidos })
   });
-  let _AP_QUEM = 'David';
-function selecionarQuem(q, btn){
-  _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
-}
-
-function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
-  if(p > 1 && v > 0){
-    el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
-}
-
-function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
-  document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
-  if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
-  else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
-  else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
-  if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
-  atualizarParcelaPreview();
-  return true;
-}
-
-async function confirmarApplePay(e){
-  e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
-    if(d.ok){
-      st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
-      btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
-}
-
-if(!iniciarModoApplePay()){
   carregar();
-}
 }
 
 function usarChip(txt){
@@ -883,97 +434,7 @@ async function enviarJarvis(e){
     const data = await res.json();
     rep.textContent = data.ok ? data.resposta_falada : ('Erro: ' + data.erro);
     ta.value = '';
-    let _AP_QUEM = 'David';
-function selecionarQuem(q, btn){
-  _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
-}
-
-function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
-  if(p > 1 && v > 0){
-    el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
-}
-
-function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
-  document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
-  if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
-  else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
-  else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
-  if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
-  atualizarParcelaPreview();
-  return true;
-}
-
-async function confirmarApplePay(e){
-  e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
-    if(d.ok){
-      st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
-      btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
-}
-
-if(!iniciarModoApplePay()){
-  carregar();
-}
+    carregar();
   } catch(err){
     rep.textContent = 'Erro de conexão: ' + err.message;
   }
@@ -981,11 +442,25 @@ if(!iniciarModoApplePay()){
 }
 
 let _AP_QUEM = 'David';
+window._FATURAS_ATIVAS = null;
+window._AP_FATURA_EDITADA = false;
+
 function selecionarQuem(q, btn){
   _AP_QUEM = q;
   document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
+}
+
+function atualizarFaturaPorCartao(){
+  if(window._AP_FATURA_EDITADA || !window._FATURAS_ATIVAS) return;
+  const c = document.getElementById('ap-cartao').value;
+  const ativa = window._FATURAS_ATIVAS[c];
+  if(ativa){
+    document.getElementById('ap-fatura').value = ativa;
+    const hint = document.getElementById('ap-fatura-hint');
+    if(hint) hint.textContent = `Fatura ativa do ${c} no Financeiro`;
+  }
 }
 
 function atualizarParcelaPreview(){
@@ -1019,8 +494,24 @@ function iniciarModoApplePay(){
 
   const now = new Date();
   const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('ap-fatura').value = qs.get('fatura') || ym;
+  const fatParam = qs.get('fatura');
+  document.getElementById('ap-fatura').value = fatParam || ym;
+  if(fatParam) window._AP_FATURA_EDITADA = true;
   atualizarParcelaPreview();
+
+  fetch(`${API_URL}?modo=faturas_ativas&token=${encodeURIComponent(TOKEN)}`)
+    .then(r => r.json())
+    .then(d => {
+      if(d && d.ok && d.faturasAtivas){
+        window._FATURAS_ATIVAS = d.faturasAtivas;
+        atualizarFaturaPorCartao();
+      }
+    })
+    .catch(() => {
+      const hint = document.getElementById('ap-fatura-hint');
+      if(hint) hint.textContent = 'Padrão do mês atual (editável)';
+    });
+
   return true;
 }
 
