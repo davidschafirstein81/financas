@@ -529,29 +529,28 @@ function cdbDefinir(i){
 // ============================================================================
 // 5. FECHAR FATURA E EXPORTAR PDF
 // ============================================================================
-async function fecharFaturaPDF(chaveFatura){
-  var parts = chaveFatura.split(' · ');
-  var cartao = parts[0];
-  var fatura = parts[1];
+async function fecharFaturaCore(cartao, fatura, baixarPdf){
+  var cAlvo = normCartao(cartao || 'Sem cartão');
+  var fAlvo = String(fatura || mesCartao(cAlvo)).trim();
   var itens = state.lancamentos.filter(function(l){
-    return l.tipo === 'gasto' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
+    var c = normCartao(l.cartao || 'Sem cartão');
+    var f = String(l.fatura || 'sem fatura').trim();
+    return l.tipo === 'gasto' && c === cAlvo && f === fAlvo;
   });
-  if(!itens.length){ alert('Não há lançamentos nessa fatura.'); return; }
 
   var total = itens.reduce(function(t,l){ return t + l.valor; }, 0);
   var pagos = state.lancamentos.filter(function(l){
-    return l.tipo === 'pagamento' && (l.cartao || 'Sem cartão') === cartao && (l.fatura || 'sem fatura') === fatura;
+    var c = normCartao(l.cartao || 'Sem cartão');
+    var f = String(l.fatura || 'sem fatura').trim();
+    return l.tipo === 'pagamento' && c === cAlvo && f === fAlvo;
   }).reduce(function(t,l){ return t + l.valor; }, 0);
 
-  if(!confirm('Fechar a fatura "' + chaveFatura + '" (' + brl(total) + ')?\n\nO PDF será baixado e os lançamentos dessa fatura serão removidos do painel para abrir espaço para novas compras.')){
-    return;
-  }
-
-  // Gerar PDF com jsPDF
-  if(window.jspdf && window.jspdf.jsPDF){
-    var doc = new window.jspdf.jsPDF();
+  // 1. Prepara o PDF na memória (ainda sem baixar/navegar)
+  var doc = null, fileName = '', pdfDataUri = '';
+  if(itens.length && window.jspdf && window.jspdf.jsPDF){
+    doc = new window.jspdf.jsPDF();
     doc.setFontSize(16);
-    doc.text('Fatura Fechada - ' + cartao + ' (' + fatura + ')', 14, 18);
+    doc.text('Fatura Fechada - ' + cAlvo + ' (' + fAlvo + ')', 14, 18);
     doc.setFontSize(10);
     doc.setTextColor(100);
     doc.text('Fechada em: ' + todayISO() + ' | Total: ' + brl(total) + ' | Já pago: ' + brl(pagos) + ' | Restante: ' + brl(Math.max(total - pagos, 0)), 14, 25);
@@ -582,46 +581,54 @@ async function fecharFaturaPDF(chaveFatura){
     doc.setFont(undefined, 'bold');
     doc.text('TOTAL DA FATURA: ' + brl(total), 195, y, {align:'right'});
 
-    var fileName = 'fatura-' + cartao.toLowerCase().replace(/\s+/g,'-') + '-' + fatura + '.pdf';
-    var pdfDataUri = '';
+    fileName = 'fatura-' + cAlvo.toLowerCase().replace(/\s+/g,'-') + '-' + fAlvo + '.pdf';
     try { pdfDataUri = doc.output('datauristring'); } catch(e){}
-    doc.save(fileName);
-
-    // Remove gastos e pagamentos dessa fatura imediatamente para zerar o painel
-    state.lancamentos = state.lancamentos.filter(function(l){
-      var c = String(l.cartao || 'Sem cartão').trim();
-      var f = String(l.fatura || 'sem fatura').trim();
-      var matchGasto = l.tipo === 'gasto' && c === cartao.trim() && f === fatura.trim();
-      var matchPag = l.tipo === 'pagamento' && c === cartao.trim() && f === fatura.trim();
-      return !(matchGasto || matchPag);
-    });
-
-    // Avança o mês ativo do cartão para a próxima fatura e lança parcelas agendadas
-    var cNorm = normCartao(cartao);
-    if(cNorm && /^\d{4}-\d{2}$/.test(fatura.trim())){
-      var prox = nextMes(fatura.trim());
-      if(!state.cartaoMesAtual[cNorm] || state.cartaoMesAtual[cNorm] <= fatura.trim()){
-        state.cartaoMesAtual[cNorm] = prox;
-      }
-      gerarParcelasDoMes(cNorm, state.cartaoMesAtual[cNorm]);
-    }
-
-    renderApp();
-    await persist();
-
-    // Tenta salvar uma cópia na aba de comprovantes sem travar o fechamento
-    if(pdfDataUri){
-      try {
-        await salvarComprovanteDados(fileName, pdfDataUri, 'Fatura fechada (' + brl(total) + ')');
-        renderApp();
-        await persist();
-      } catch(e){ console.warn('Aviso ao guardar cópia em comprovantes:', e); }
-    }
-    setNote('Fatura ' + chaveFatura + ' fechada e zerada!');
-  } else {
-    alert('Biblioteca de PDF ainda carregando. Tente novamente em 2 segundos.');
-    return;
   }
+
+  // 2. Remove gastos e pagamentos dessa fatura e avança para o próximo mês ANTES de abrir/baixar o PDF
+  state.lancamentos = state.lancamentos.filter(function(l){
+    var c = normCartao(l.cartao || 'Sem cartão');
+    var f = String(l.fatura || 'sem fatura').trim();
+    var matchGasto = l.tipo === 'gasto' && c === cAlvo && f === fAlvo;
+    var matchPag = l.tipo === 'pagamento' && c === cAlvo && f === fAlvo;
+    return !(matchGasto || matchPag);
+  });
+
+  var proxMes = fAlvo;
+  if(cAlvo !== 'Sem cartão' && /^\d{4}-\d{2}$/.test(fAlvo)){
+    proxMes = nextMes(fAlvo);
+    if(!state.cartaoMesAtual[cAlvo] || state.cartaoMesAtual[cAlvo] <= fAlvo){
+      state.cartaoMesAtual[cAlvo] = proxMes;
+    } else {
+      proxMes = state.cartaoMesAtual[cAlvo];
+    }
+    gerarParcelasDoMes(cAlvo, state.cartaoMesAtual[cAlvo]);
+  }
+
+  // 3. Salva cópia nos comprovantes e persiste TUDO na nuvem antes do doc.save (evita perda no iOS Safari)
+  if(pdfDataUri){
+    try {
+      await salvarComprovanteDados(fileName, pdfDataUri, 'Fatura fechada (' + brl(total) + ')');
+    } catch(e){ console.warn('Aviso ao guardar cópia em comprovantes:', e); }
+  }
+
+  renderApp();
+  await persist();
+  setNote('Fatura ' + cAlvo + ' · ' + fAlvo + ' fechada! Próxima fatura: ' + proxMes);
+
+  // 4. Só agora dispara o download/abertura do PDF
+  if(baixarPdf && doc){
+    doc.save(fileName);
+  }
+
+  return {fechada: cAlvo + ' · ' + fAlvo, total_fechado: total, proxima_fatura: proxMes, pdf_gerado: !!doc};
+}
+
+async function fecharFaturaPDF(chaveFatura){
+  var parts = chaveFatura.split(' · ');
+  var cartao = parts[0];
+  var fatura = parts[1];
+  await fecharFaturaCore(cartao, fatura, true);
 }
 
 // ============================================================================
@@ -837,6 +844,18 @@ var GEMINI_TOOLS = [{
       }
     },
     {
+      name: 'fechar_fatura',
+      description: 'Fecha a fatura de um cartão: gera e baixa o PDF, salva nos comprovantes, apaga os gastos dessa fatura e já avança o cartão para o mês seguinte.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          cartao: {type:'STRING', description:'Inter, XP, Nubank'},
+          fatura: {type:'STRING', description:'AAAA-MM da fatura a fechar (opcional: usa a fatura atual do cartão)'}
+        },
+        required: ['cartao']
+      }
+    },
+    {
       name: 'avancar_fatura',
       description: 'Muda o mês ativo da fatura de um cartão (ex: de 2026-12 para 2027-01 após pagar) e lança eventuais parcelas futuras daquele mês.',
       parameters: {
@@ -877,7 +896,8 @@ function systemInstruction(){
     'Outras regras:\n' +
     '- Mês atual aberto por cartão: XP=' + mesCartao('XP') + ', Inter=' + mesCartao('Inter') + '.\n' +
     '- COMPRAS PARCELADAS: Quando o usuário registrar uma compra parcelada (ex: "em 3x", "parcelado em 5 vezes"), use registrar_parcelado (ele lança a 1ª parcela agora e agenda as próximas para entrarem sozinhas quando fechar cada fatura).\n' +
-    '- MUDAR MÊS DA FATURA: Se o usuário disser que já pagou/fechou a fatura de um mês e quer ir para a próxima (ex: "já paguei dezembro do Inter, vai pra janeiro"), chame avancar_fatura.\n' +
+    '- FECHAR FATURA PELO CHAT: Se o usuário pedir para fechar ou pagar uma fatura (ex: "fecha a fatura do Inter", "paguei a fatura da XP"), chame fechar_fatura(cartao, fatura). Ela já gera o PDF, zera a fatura e avança para o mês seguinte.\n' +
+    '- MUDAR MÊS DA FATURA: Se ele só quiser mudar o mês ativo do cartão sem fechar gastos, chame avancar_fatura.\n' +
     '- REGRA DE CARTÃO E FATURA: Em TODO gasto (tipo="gasto"), se o usuário citar um cartão ou fatura (ex: "na fatura Inter", "no Inter", "na XP"), preencha OBRIGATORIAMENTE cartao ("Inter", "XP", "Nubank") e fatura (AAAA-MM, padrão ' + mesAtual() + '). Nunca deixe sem cartão quando ele informar o cartão/fatura! Se for gasto dele mesmo no cartão, preencha TANTO cartao (ex: "Inter") QUANTO categoria="David".\n' +
     '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
     '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
@@ -892,7 +912,7 @@ function systemInstruction(){
     'Totais atuais: ' + JSON.stringify(summarize(state)).slice(0,4000);
 }
 
-function execLocalTool(name, args){
+async function execLocalTool(name, args){
   if(name === 'registrar') return addEntry(args || {});
   if(name === 'remover') return removeEntry(Number((args || {}).id));
   if(name === 'cdb_adicionar') return cdbAdicionar(args || {});
@@ -900,6 +920,7 @@ function execLocalTool(name, args){
   if(name === 'cdb_definir') return cdbDefinir(args || {});
   if(name === 'definir_limite'){ var v = Math.round(Number((args||{}).valor)*100)/100; if(!(v>=0)) throw new Error('limite inválido'); state.limiteMes = v; return {limiteMes: state.limiteMes}; }
   if(name === 'registrar_parcelado') return registrarParcelado(args || {});
+  if(name === 'fechar_fatura') return await fecharFaturaCore((args||{}).cartao, (args||{}).fatura, true);
   if(name === 'avancar_fatura') return avancarFatura(args || {});
   if(name === 'resumo') return summarize(state);
   throw new Error('Ferramenta desconhecida: ' + name);
@@ -942,13 +963,13 @@ async function ask(text){
       var fnCalls = parts.filter(function(p){ return !!p.functionCall; });
       if(fnCalls.length){
         contents.push({ role: 'model', parts: parts });
-        var fnResponses = fnCalls.map(function(p){
+        var fnResponses = await Promise.all(fnCalls.map(async function(p){
           var fc = p.functionCall;
           var out;
-          try { out = execLocalTool(fc.name, fc.args); }
+          try { out = await execLocalTool(fc.name, fc.args); }
           catch(err){ out = {erro: err.message}; }
           return { functionResponse: { name: fc.name, response: out } };
-        });
+        }));
         contents.push({ role: 'user', parts: fnResponses });
         pending = 'Registrando...'; renderThread();
         continue;
