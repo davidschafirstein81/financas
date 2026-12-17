@@ -153,6 +153,42 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
 .ap-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
 .ap-pill{-webkit-flex:1;flex:1;min-width:95px;padding:9px 10px;border-radius:8px;border:1px solid #273F61;background:#09101B;color:#E6F1FF;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:center;margin-right:6px;margin-bottom:6px}
 .ap-pill.active{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
+
+/* Casa Inteligente v2 (iOS 12 compatible) */
+.sh-status{font-size:11px;color:#8EA5C4;margin:-4px 0 10px}
+.sh-status.ok{color:#34D399}
+.sh-group-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7DF9FF;margin:12px 0 6px}
+.sh-group-title:first-child{margin-top:2px}
+.sh-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
+.sh-col{width:50%;padding:0 4px 8px}
+@media (max-width:420px){.sh-col{width:100%}}
+.sh-card{background:#0D1526;border:1px solid #1E3250;border-radius:12px;padding:10px 10px 9px;min-height:76px;position:relative;-webkit-transition:border-color .15s,background .15s;transition:border-color .15s,background .15s}
+.sh-card.clickable{cursor:pointer}
+.sh-card.on{background:#102235;border-color:#14B8A6}
+.sh-card-top{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-start;align-items:flex-start}
+.sh-name{font-size:13px;font-weight:700;color:#E6F1FF;padding-right:6px;line-height:1.25}
+.sh-meta{font-size:11px;color:#8EA5C4;margin-top:3px;min-height:15px}
+.sh-card.on .sh-meta{color:#A7F3D0}
+.sh-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid rgba(255,255,255,.35)}
+.sh-toggle{font:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #2A4060;background:#162238;color:#9FB3CC;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
+.sh-toggle.on{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
+.sh-hint{font-size:10px;color:#5D7494;margin-top:4px}
+.sh-preview-bar{height:12px;border-radius:999px;margin:8px 0 12px;border:1px solid rgba(255,255,255,.15);background:#FFE4B5}
+.sh-slider-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:8px 0}
+.sh-slider-row input[type=range]{-webkit-flex:1;flex:1;margin:0 10px}
+.sh-big-val{font-size:28px;font-weight:700;color:#7DF9FF;text-align:center;margin:6px 0}
+.sh-temp-ctrl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:8px 0 10px}
+.sh-temp-btn{width:46px;height:46px;border-radius:50%;border:1px solid #2D476C;background:#132038;color:#E6F1FF;font-size:22px;font-weight:700;cursor:pointer}
+.sh-temp-num{font-size:38px;font-weight:700;color:#7DF9FF;min-width:110px;text-align:center}
+.sh-swatches{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:8px -4px}
+.sh-swatch{width:32px;height:32px;border-radius:50%;margin:4px;border:2px solid rgba(255,255,255,.22);cursor:pointer;padding:0}
+.sh-swatch.active{border-color:#FFFFFF;box-shadow:0 0 0 2px #14B8A6}
+.sh-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px -3px}
+.sh-pill{font:inherit;font-size:12px;font-weight:600;padding:7px 11px;margin:3px;border-radius:8px;border:1px solid #284062;background:#111C30;color:#D3E3F7;cursor:pointer}
+.sh-pill.active{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
+.sh-modal-title{margin:0 0 4px;font-size:17px;color:#7DF9FF}
+.sh-modal-sub{font-size:12px;color:#8EA5C4;margin:0 0 12px}
+
 </style>
 </head>
 <body>
@@ -299,8 +335,9 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
       <!-- CASA INTELIGENTE -->
       <div class="col-6 sec-blk" data-sec="casa">
         <section class="panel">
-          <h2>Casa Inteligente (Ar, Roborock &amp; Luzes)</h2>
-          <div id="home-box">Conectando à VM...</div>
+          <h2>Casa Inteligente (Alexa · LG ThinQ · Positivo)</h2>
+          <div class="sh-status" id="sh-status">Toque no botão para ligar/desligar · toque no nome para ajustar</div>
+          <div id="home-box"></div>
         </section>
       </div>
 
@@ -374,6 +411,12 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
 </div>
 
 <!-- Modal de Configurações -->
+<div class="modal-bg" id="sh-modal" onclick="if(event.target===this)fecharModalCasa()">
+  <div class="modal-box" id="sh-modal-box">
+    <div id="sh-modal-content"></div>
+  </div>
+</div>
+
 <div class="modal-bg" id="cfg-modal">
   <div class="modal-box">
     <h3>Configurações do Painel</h3>
@@ -711,7 +754,9 @@ function carregarHubState(){
       renderHubState(d);
     })
     .catch(function(){
-      document.getElementById('home-box').innerHTML = '<p class="empty">VM offline ou aguardando HTTPS (' + esc(HUB_URL) + ').</p>';
+      var st = document.getElementById('sh-status');
+      if(st){ st.className = 'sh-status'; st.textContent = 'Modo local (VM indisponível agora) · toque no botão ou no nome do aparelho'; }
+      renderSmartHome();
       renderRestaurantes();
       renderFilmes();
     });
@@ -952,41 +997,414 @@ function renderHubState(d){
   var itens = (d.shopping && d.shopping.itens) || [];
   renderShoppingItems(itens);
 
-  var h = d.home || {};
-  var ar = h.ar_condicionado || {ligado:false, temp:22};
-  var rb = h.roborock || {status:'docked', bateria:100};
-  var luzes = h.luzes || {};
-  var luzBtns = '';
-  for(var lk in luzes){
-    if(Object.prototype.hasOwnProperty.call(luzes, lk)){
-      var on = luzes[lk].ligado;
-      luzBtns += '<button type="button" class="btn btn-sm ' + (on ? 'btn-accent' : '') + '" onclick="cmdCasa(\'luz\',{comodo:\'' + esc(lk) + '\',ligado:' + (!on) + '})">' + esc(lk.toUpperCase()) + ': ' + (on ? 'ON' : 'OFF') + '</button>';
-    }
-  }
-  document.getElementById('home-box').innerHTML =
-    '<div class="home-card"><div class="flex-between"><b>Ar-Condicionado (' + esc(ar.comodo || 'Quarto') + ')</b><span class="tag ' + (ar.ligado ? 'ok' : '') + '">' + (ar.ligado ? (ar.temp + '°C LIGADO') : 'DESLIGADO') + '</span></div>' +
-    '<div class="home-ctrl">' +
-    '<button type="button" class="btn btn-sm ' + (ar.ligado ? 'btn-danger' : 'btn-accent') + '" onclick="cmdCasa(\'ar_condicionado\',{ligado:' + (!ar.ligado) + '})">' + (ar.ligado ? 'Desligar' : 'Ligar') + '</button>' +
-    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'ar_condicionado\',{ligado:true,temp:' + (Number(ar.temp||22)-1) + '})">-1°</button>' +
-    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'ar_condicionado\',{ligado:true,temp:' + (Number(ar.temp||22)+1) + '})">+1°</button>' +
-    '</div></div>' +
-    '<div class="home-card"><div class="flex-between"><b>Roborock Aspirador</b><span class="tag ok">' + esc(rb.status) + ' · ' + esc(rb.bateria) + '%</span></div>' +
-    '<div class="home-ctrl">' +
-    '<button type="button" class="btn btn-sm btn-accent" onclick="cmdCasa(\'roborock\',{status:\'cleaning\'})">Limpar Agora</button>' +
-    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'roborock\',{status:\'paused\'})">Pausar</button>' +
-    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'roborock\',{status:\'docked\'})">Base</button>' +
-    '</div></div>' +
-    '<div class="home-card"><b>Luzes</b><div class="home-ctrl">' + (luzBtns || '<span class="empty">Nenhuma luz retornada pela VM.</span>') + '</div></div>';
+  var st = document.getElementById('sh-status');
+  if(st){ st.className = 'sh-status ok'; st.textContent = 'VM online · toque no botão para ligar/desligar · toque no nome para ajustar'; }
+  syncSmartHomeFromHub(d.home || {});
+  renderSmartHome();
 }
 
-function cmdCasa(device, updates){
+var SH_KEY = 'jarvis_smart_home_v1';
+var SH_COLOR_PRESETS = [
+  {nome:'Quente', hex:'#FFD08A'},
+  {nome:'Neutro', hex:'#FFF2DC'},
+  {nome:'Frio', hex:'#E8F4FF'},
+  {nome:'Amarelo', hex:'#FDE047'},
+  {nome:'Laranja', hex:'#FB923C'},
+  {nome:'Vermelho', hex:'#EF4444'},
+  {nome:'Rosa', hex:'#EC4899'},
+  {nome:'Roxo', hex:'#A855F7'},
+  {nome:'Azul', hex:'#3B82F6'},
+  {nome:'Ciano', hex:'#22D3EE'},
+  {nome:'Verde', hex:'#22C55E'}
+];
+var SH_ROBO_ROOMS = ['Sala', 'Cozinha', 'Corredor', 'Quarto David', 'Quarto casal', 'Quarto Dani', 'Casa toda'];
+var SH_DEFAULT_DEVICES = [
+  {id:'ar', nome:'Ar', tipo:'ac', ligado:false, temp:22, timerMin:0, timerFim:0},
+  {id:'ar_casal', nome:'Ar casal', tipo:'ac', ligado:false, temp:22, timerMin:0, timerFim:0},
+  {id:'ar_sala', nome:'Ar da sala', tipo:'ac', ligado:false, temp:22, timerMin:0, timerFim:0},
+  {id:'ar_dani', nome:'Ar Dani', tipo:'ac', ligado:false, temp:22, timerMin:0, timerFim:0},
+  {id:'ar_david', nome:'Ar David', tipo:'ac', ligado:false, temp:22, timerMin:0, timerFim:0},
+  {id:'ar_vovo', nome:'Ar vovô', tipo:'ac', ligado:false, temp:23, timerMin:0, timerFim:0},
+  {id:'luz_1', nome:'Luz 1', tipo:'light', ligado:false, brilho:100, cor:'#FFD08A'},
+  {id:'luz_2', nome:'Luz 2', tipo:'light', ligado:false, brilho:100, cor:'#FFD08A'},
+  {id:'luz_3', nome:'Luz 3', tipo:'light', ligado:false, brilho:100, cor:'#FFF2DC'},
+  {id:'luz_4', nome:'Luz 4', tipo:'light', ligado:false, brilho:100, cor:'#E8F4FF'},
+  {id:'aspirador', nome:'Aspirador', tipo:'roborock', ligado:false, status:'docked', lugar:'Casa toda', bateria:100},
+  {id:'tv', nome:'TV', tipo:'switch', ligado:false},
+  {id:'tv_58', nome:'TV 58', tipo:'switch', ligado:false},
+  {id:'xbox', nome:'Xbox', tipo:'switch', ligado:false}
+];
+
+function shCloneDefault(){
+  var arr = [];
+  for(var i=0;i<SH_DEFAULT_DEVICES.length;i++){
+    var o = SH_DEFAULT_DEVICES[i], c = {};
+    for(var k in o){ if(Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; }
+    arr.push(c);
+  }
+  return arr;
+}
+
+function shLoadDevices(){
+  var raw = lsGet(SH_KEY);
+  var base = shCloneDefault();
+  if(!raw) return base;
+  try{
+    var saved = JSON.parse(raw);
+    if(!saved || !saved.length) return base;
+    for(var i=0;i<base.length;i++){
+      for(var j=0;j<saved.length;j++){
+        if(saved[j].id === base[i].id){
+          for(var k in saved[j]){
+            if(Object.prototype.hasOwnProperty.call(saved[j], k) && k !== 'nome' && k !== 'tipo'){
+              base[i][k] = saved[j][k];
+            }
+          }
+          break;
+        }
+      }
+    }
+  }catch(e){}
+  return base;
+}
+
+var SH_DEVICES = shLoadDevices();
+var SH_ACTIVE_ID = null;
+
+function shSaveDevices(){
+  lsSet(SH_KEY, JSON.stringify(SH_DEVICES));
+}
+
+function shGetDevice(id){
+  for(var i=0;i<SH_DEVICES.length;i++){
+    if(SH_DEVICES[i].id === id) return SH_DEVICES[i];
+  }
+  return null;
+}
+
+function syncSmartHomeFromHub(h){
+  if(!h) return;
+  if(h.devices && h.devices.length){
+    for(var i=0;i<h.devices.length;i++){
+      var hd = h.devices[i];
+      var d = shGetDevice(hd.id);
+      if(d){
+        if(typeof hd.ligado === 'boolean') d.ligado = hd.ligado;
+        if(typeof hd.temp === 'number') d.temp = hd.temp;
+        if(typeof hd.brilho === 'number') d.brilho = hd.brilho;
+        if(hd.cor) d.cor = hd.cor;
+        if(hd.status) d.status = hd.status;
+        if(hd.lugar) d.lugar = hd.lugar;
+        if(typeof hd.bateria === 'number') d.bateria = hd.bateria;
+      }
+    }
+    shSaveDevices();
+  }else if(h.roborock){
+    var rb = shGetDevice('aspirador');
+    if(rb){
+      rb.status = h.roborock.status || rb.status;
+      rb.ligado = (rb.status === 'cleaning');
+      if(typeof h.roborock.bateria === 'number') rb.bateria = h.roborock.bateria;
+    }
+    shSaveDevices();
+  }
+}
+
+function shFormatTimer(d){
+  if(!d.timerFim || d.timerFim <= Date.now()) return '';
+  var dt = new Date(d.timerFim);
+  var hh = String(dt.getHours()); if(hh.length < 2) hh = '0' + hh;
+  var mm = String(dt.getMinutes()); if(mm.length < 2) mm = '0' + mm;
+  var minLeft = Math.max(1, Math.ceil((d.timerFim - Date.now()) / 60000));
+  return 'Timer: ' + minLeft + ' min (às ' + hh + ':' + mm + ')';
+}
+
+function shDeviceMeta(d){
+  if(d.tipo === 'ac'){
+    var parts = [d.ligado ? (d.temp + '°C') : ('Desligado · ' + d.temp + '°C')];
+    var tm = shFormatTimer(d);
+    if(tm) parts.push(tm);
+    return parts.join(' · ');
+  }
+  if(d.tipo === 'light'){
+    var dot = '<span class="sh-dot" style="background:' + esc(d.cor || '#FFD08A') + '"></span>';
+    return dot + (d.ligado ? (d.brilho + '%') : 'Desligada');
+  }
+  if(d.tipo === 'roborock'){
+    var lbl = d.status === 'cleaning' ? ('Limpando: ' + (d.lugar || 'Casa toda')) : (d.status === 'paused' ? 'Pausado' : 'Na base');
+    return lbl + (d.bateria ? (' · ' + d.bateria + '%') : '');
+  }
+  return d.ligado ? 'Ligado' : 'Desligado';
+}
+
+function shCardHtml(d){
+  var clickable = (d.tipo !== 'switch');
+  var cls = 'sh-card' + (d.ligado ? ' on' : '') + (clickable ? ' clickable' : '');
+  var openAttr = clickable ? (' onclick="abrirModalCasa(\'' + esc(d.id) + '\')"') : '';
+  var hint = d.tipo === 'ac' ? 'Toque para temp. e timer' : (d.tipo === 'light' ? 'Toque para brilho e cor' : (d.tipo === 'roborock' ? 'Toque para escolher cômodo' : ''));
+  return '<div class="sh-col">' +
+    '<div class="' + cls + '"' + openAttr + '>' +
+      '<div class="sh-card-top">' +
+        '<div><div class="sh-name">' + esc(d.nome) + '</div>' +
+        '<div class="sh-meta">' + shDeviceMeta(d) + '</div></div>' +
+        '<button type="button" class="sh-toggle' + (d.ligado ? ' on' : '') + '" onclick="event.stopPropagation();shToggle(\'' + esc(d.id) + '\')">' + (d.ligado ? 'Desligar' : 'Ligar') + '</button>' +
+      '</div>' +
+      (hint ? ('<div class="sh-hint">' + hint + '</div>') : '') +
+    '</div>' +
+  '</div>';
+}
+
+function renderSmartHome(){
+  var box = document.getElementById('home-box');
+  if(!box) return;
+  var acs = [], lights = [], others = [];
+  for(var i=0;i<SH_DEVICES.length;i++){
+    var d = SH_DEVICES[i];
+    if(d.tipo === 'ac') acs.push(shCardHtml(d));
+    else if(d.tipo === 'light') lights.push(shCardHtml(d));
+    else others.push(shCardHtml(d));
+  }
+  box.innerHTML =
+    '<div class="sh-group-title">Ar-condicionados</div><div class="sh-grid">' + acs.join('') + '</div>' +
+    '<div class="sh-group-title">Luzes</div><div class="sh-grid">' + lights.join('') + '</div>' +
+    '<div class="sh-group-title">Roborock, TV &amp; Xbox</div><div class="sh-grid">' + others.join('') + '</div>';
+}
+
+function shToggle(id){
+  var d = shGetDevice(id);
+  if(!d) return;
+  d.ligado = !d.ligado;
+  var updates = {ligado: d.ligado};
+  if(d.tipo === 'roborock'){
+    d.status = d.ligado ? 'cleaning' : 'docked';
+    updates.status = d.status;
+    updates.lugar = d.lugar || 'Casa toda';
+  }
+  if(!d.ligado && d.tipo === 'ac'){
+    d.timerMin = 0;
+    d.timerFim = 0;
+    updates.timer_min = 0;
+  }
+  shSaveDevices();
+  renderSmartHome();
+  toast(d.nome + ': ' + (d.ligado ? 'ligado' : 'desligado'));
+  cmdCasa(d.id, updates, d.nome, d.ligado ? 'ligar' : 'desligar');
+}
+
+function abrirModalCasa(id){
+  var d = shGetDevice(id);
+  if(!d || d.tipo === 'switch') return;
+  SH_ACTIVE_ID = id;
+  renderModalCasa();
+  document.getElementById('sh-modal').className = 'modal-bg open';
+}
+
+function fecharModalCasa(){
+  SH_ACTIVE_ID = null;
+  document.getElementById('sh-modal').className = 'modal-bg';
+}
+
+function renderModalCasa(){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  var box = document.getElementById('sh-modal-content');
+  var h = '';
+  if(d.tipo === 'light'){
+    var sw = '';
+    for(var i=0;i<SH_COLOR_PRESETS.length;i++){
+      var cp = SH_COLOR_PRESETS[i];
+      var act = (String(d.cor || '').toLowerCase() === cp.hex.toLowerCase()) ? ' active' : '';
+      sw += '<button type="button" class="sh-swatch' + act + '" title="' + esc(cp.nome) + '" style="background:' + esc(cp.hex) + '" onclick="shSetLightColor(\'' + esc(cp.hex) + '\',\'' + esc(cp.nome) + '\')"></button>';
+    }
+    var bPresets = '';
+    var pvals = [25, 50, 75, 100];
+    for(var j=0;j<pvals.length;j++){
+      var pv = pvals[j];
+      bPresets += '<button type="button" class="sh-pill' + (Number(d.brilho) === pv ? ' active' : '') + '" onclick="shSetLightBright(' + pv + ')">' + pv + '%</button>';
+    }
+    h = '<h3 class="sh-modal-title">' + esc(d.nome) + '</h3>' +
+        '<p class="sh-modal-sub">Painel estilo Positivo · intensidade e cor</p>' +
+        '<div class="sh-preview-bar" id="sh-light-preview" style="background:' + esc(d.cor || '#FFD08A') + ';opacity:' + (Math.max(15, Number(d.brilho||100))/100) + '"></div>' +
+        '<button type="button" class="btn ' + (d.ligado ? 'btn-danger' : 'btn-accent') + '" style="width:100%;margin-bottom:12px" onclick="shToggle(\'' + esc(d.id) + '\');renderModalCasa();">' + (d.ligado ? 'Desligar luz' : 'Ligar luz') + '</button>' +
+        '<div class="sh-group-title">Intensidade: <span id="sh-bright-lbl">' + esc(d.brilho) + '%</span></div>' +
+        '<div class="sh-slider-row"><span style="font-size:11px;color:#8EA5C4">1%</span><input type="range" min="1" max="100" value="' + esc(d.brilho) + '" id="sh-bright-range" oninput="shPreviewBright(this.value)" onchange="shSetLightBright(this.value)"><span style="font-size:11px;color:#8EA5C4">100%</span></div>' +
+        '<div class="sh-pills">' + bPresets + '</div>' +
+        '<div class="sh-group-title">Cor</div>' +
+        '<div class="sh-swatches">' + sw + '</div>' +
+        '<div class="sh-slider-row" style="margin-top:8px"><label style="font-size:12px;color:#8EA5C4;margin-right:8px">Cor personalizada:</label><input type="color" value="' + esc(d.cor || '#FFD08A') + '" onchange="shSetLightColor(this.value,\'Personalizada\')" style="width:46px;height:32px;background:transparent;border:none;cursor:pointer"></div>' +
+        '<div style="display:-webkit-flex;display:flex;margin-top:14px">' +
+          '<button type="button" class="btn btn-accent" style="-webkit-flex:1;flex:1;margin-right:6px" onclick="shAplicarLuz()">Aplicar</button>' +
+          '<button type="button" class="btn" onclick="fecharModalCasa()">Fechar</button>' +
+        '</div>';
+  }else if(d.tipo === 'ac'){
+    var tmOpts = [
+      {m:0, l:'Sem timer'}, {m:30, l:'30 min'}, {m:60, l:'1h'},
+      {m:120, l:'2h'}, {m:180, l:'3h'}, {m:240, l:'4h'}, {m:360, l:'6h'}, {m:480, l:'8h'}
+    ];
+    var tmHtml = '';
+    for(var t=0;t<tmOpts.length;t++){
+      var to = tmOpts[t];
+      tmHtml += '<button type="button" class="sh-pill' + (Number(d.timerMin || 0) === to.m ? ' active' : '') + '" onclick="shSetAcTimer(' + to.m + ')">' + to.l + '</button>';
+    }
+    var tmTxt = shFormatTimer(d) || 'Nenhum timer ativo';
+    h = '<h3 class="sh-modal-title">' + esc(d.nome) + '</h3>' +
+        '<p class="sh-modal-sub">Temperatura e timer para desligar</p>' +
+        '<button type="button" class="btn ' + (d.ligado ? 'btn-danger' : 'btn-accent') + '" style="width:100%;margin-bottom:10px" onclick="shToggle(\'' + esc(d.id) + '\');renderModalCasa();">' + (d.ligado ? 'Desligar ar' : 'Ligar ar') + '</button>' +
+        '<div class="sh-temp-ctrl">' +
+          '<button type="button" class="sh-temp-btn" onclick="shSetAcTemp(' + (Number(d.temp||22)-1) + ')">−</button>' +
+          '<div class="sh-temp-num" id="sh-ac-temp-num">' + esc(d.temp) + '°C</div>' +
+          '<button type="button" class="sh-temp-btn" onclick="shSetAcTemp(' + (Number(d.temp||22)+1) + ')">+</button>' +
+        '</div>' +
+        '<div class="sh-slider-row"><span style="font-size:11px;color:#8EA5C4">16°</span><input type="range" min="16" max="30" value="' + esc(d.temp) + '" oninput="document.getElementById(\'sh-ac-temp-num\').textContent=this.value+\'°C\'" onchange="shSetAcTemp(this.value)"><span style="font-size:11px;color:#8EA5C4">30°</span></div>' +
+        '<div class="sh-group-title">Desligar em quanto tempo?</div>' +
+        '<div class="sh-pills">' + tmHtml + '</div>' +
+        '<div class="sh-slider-row"><input type="number" id="sh-ac-min-custom" min="1" max="720" placeholder="Minutos (ex.: 45)" style="width:150px;margin-right:8px"><button type="button" class="btn btn-blue btn-sm" onclick="shSetAcTimerCustom()">Definir timer</button></div>' +
+        '<div style="font-size:12px;color:#A7F3D0;margin:6px 0 12px">' + esc(tmTxt) + '</div>' +
+        '<div style="display:-webkit-flex;display:flex">' +
+          '<button type="button" class="btn btn-accent" style="-webkit-flex:1;flex:1;margin-right:6px" onclick="shAplicarAc()">Aplicar</button>' +
+          '<button type="button" class="btn" onclick="fecharModalCasa()">Fechar</button>' +
+        '</div>';
+  }else if(d.tipo === 'roborock'){
+    var roomsHtml = '';
+    for(var r=0;r<SH_ROBO_ROOMS.length;r++){
+      var rm = SH_ROBO_ROOMS[r];
+      roomsHtml += '<button type="button" class="sh-pill' + (d.lugar === rm ? ' active' : '') + '" onclick="shRoborockLimpar(\'' + esc(rm) + '\')">' + esc(rm) + '</button>';
+    }
+    h = '<h3 class="sh-modal-title">' + esc(d.nome) + ' (Roborock)</h3>' +
+        '<p class="sh-modal-sub">Escolha qual lugar limpar ou controle o ciclo</p>' +
+        '<div class="sh-group-title">Limpar este lugar</div>' +
+        '<div class="sh-pills">' + roomsHtml + '</div>' +
+        '<div class="sh-slider-row" style="margin-top:8px"><input type="text" id="sh-robo-custom" placeholder="Outro cômodo (ex.: Escritório)" style="-webkit-flex:1;flex:1;margin-right:8px"><button type="button" class="btn btn-accent btn-sm" onclick="shRoborockCustom()">Limpar</button></div>' +
+        '<div style="display:-webkit-flex;display:flex;margin-top:12px">' +
+          '<button type="button" class="btn btn-warn" style="-webkit-flex:1;flex:1;margin-right:6px" onclick="shRoborockStatus(\'paused\')">Pausar</button>' +
+          '<button type="button" class="btn" style="-webkit-flex:1;flex:1;margin-right:6px" onclick="shRoborockStatus(\'docked\')">Voltar à base</button>' +
+          '<button type="button" class="btn" onclick="fecharModalCasa()">Fechar</button>' +
+        '</div>';
+  }
+  box.innerHTML = h;
+}
+
+function shPreviewBright(v){
+  var lbl = document.getElementById('sh-bright-lbl');
+  if(lbl) lbl.textContent = v + '%';
+  var pv = document.getElementById('sh-light-preview');
+  if(pv) pv.style.opacity = String(Math.max(15, Number(v||100))/100);
+}
+
+function shSetLightBright(v){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  d.brilho = Math.max(1, Math.min(100, Number(v)||100));
+  d.ligado = true;
+  shSaveDevices();
+  renderSmartHome();
+  renderModalCasa();
+}
+
+function shSetLightColor(hex){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  d.cor = hex;
+  d.ligado = true;
+  shSaveDevices();
+  renderSmartHome();
+  renderModalCasa();
+}
+
+function shAplicarLuz(){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  cmdCasa(d.id, {ligado:d.ligado, brilho:d.brilho, cor:d.cor}, d.nome, 'ajustar_luz');
+  toast(d.nome + ' ajustada (' + d.brilho + '%)');
+  fecharModalCasa();
+}
+
+function shSetAcTemp(t){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  d.temp = Math.max(16, Math.min(30, Number(t)||22));
+  d.ligado = true;
+  shSaveDevices();
+  renderSmartHome();
+  renderModalCasa();
+}
+
+function shSetAcTimer(mins){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  mins = Math.max(0, Math.min(720, Number(mins)||0));
+  d.timerMin = mins;
+  d.timerFim = mins > 0 ? (Date.now() + mins * 60000) : 0;
+  if(mins > 0) d.ligado = true;
+  shSaveDevices();
+  renderSmartHome();
+  renderModalCasa();
+}
+
+function shSetAcTimerCustom(){
+  var el = document.getElementById('sh-ac-min-custom');
+  if(!el || !el.value) return;
+  shSetAcTimer(parseInt(el.value, 10));
+}
+
+function shAplicarAc(){
+  var d = shGetDevice(SH_ACTIVE_ID);
+  if(!d) return;
+  cmdCasa(d.id, {ligado:d.ligado, temp:d.temp, timer_min:d.timerMin || 0}, d.nome, 'ajustar_ar');
+  toast(d.nome + ': ' + d.temp + '°C' + (d.timerMin ? (' · timer ' + d.timerMin + ' min') : ''));
+  fecharModalCasa();
+}
+
+function shRoborockLimpar(lugar){
+  var d = shGetDevice('aspirador');
+  if(!d) return;
+  d.lugar = lugar;
+  d.status = 'cleaning';
+  d.ligado = true;
+  shSaveDevices();
+  renderSmartHome();
+  cmdCasa('aspirador', {ligado:true, status:'cleaning', lugar:lugar}, 'Aspirador', 'limpar_lugar');
+  toast('Roborock: limpar ' + lugar);
+  fecharModalCasa();
+}
+
+function shRoborockCustom(){
+  var el = document.getElementById('sh-robo-custom');
+  var val = el ? el.value.trim() : '';
+  if(!val) return;
+  shRoborockLimpar(val);
+}
+
+function shRoborockStatus(status){
+  var d = shGetDevice('aspirador');
+  if(!d) return;
+  d.status = status;
+  d.ligado = (status === 'cleaning');
+  shSaveDevices();
+  renderSmartHome();
+  cmdCasa('aspirador', {ligado:d.ligado, status:status, lugar:d.lugar || 'Casa toda'}, 'Aspirador', status);
+  toast(status === 'paused' ? 'Roborock pausado' : 'Roborock voltando para a base');
+  fecharModalCasa();
+}
+
+function cmdCasa(device, updates, name, action){
   fetch(HUB_URL + '/api/home', {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({token:TOKEN, device:device, updates:updates})
+    body: JSON.stringify({token:TOKEN, device:device, name:name || device, action:action || 'update', updates:updates})
   }).then(function(r){ return r.json(); }).then(function(d){
-    if(d.ok && LAST_STATE){ LAST_STATE.home = d.home; renderHubState(LAST_STATE); }
-  }).catch(function(){ toast('VM offline no momento.'); });
+    if(d && d.ok && d.home){
+      if(LAST_STATE) LAST_STATE.home = d.home;
+      syncSmartHomeFromHub(d.home);
+      renderSmartHome();
+    }
+  }).catch(function(){
+    var st = document.getElementById('sh-status');
+    if(st){ st.className = 'sh-status'; st.textContent = 'Salvo no iPad (VM aguardando rota de controle Alexa)'; }
+  });
 }
+
+// Renderiza imediatamente na abertura (mesmo antes da VM responder)
+renderSmartHome();
 
 function adicionarCompra(e){
   e.preventDefault();
