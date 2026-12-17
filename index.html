@@ -418,7 +418,10 @@ function addEntry(i){
   if(l.pessoa){
     l.pessoa = l.pessoa.trim().replace(/\S+/g, function(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
   }
-  if(tipo === 'gasto' && !l.fatura) l.fatura = l.cartao ? mesCartao(l.cartao) : mesAtual();
+  if(tipo === 'gasto'){
+    var minMes = l.cartao ? mesCartao(l.cartao) : mesAtual();
+    if(!l.fatura || l.fatura < minMes) l.fatura = minMes;
+  }
   state.lancamentos.push(l);
   return {registrado: l};
 }
@@ -428,6 +431,20 @@ function removeEntry(id){
   state.lancamentos = state.lancamentos.filter(function(l){ return l.id !== id; });
   if(state.lancamentos.length === before) throw new Error('lançamento #' + id + ' não encontrado');
   return {removido: id};
+}
+
+function limparGastos(i){
+  var cFiltro = (i && i.cartao) ? normCartao(i.cartao) : '';
+  var fFiltro = (i && i.fatura) ? String(i.fatura).trim() : '';
+  var before = state.lancamentos.length;
+  state.lancamentos = state.lancamentos.filter(function(l){
+    if(l.tipo !== 'gasto' && l.tipo !== 'pagamento') return true;
+    if(cFiltro && normCartao(l.cartao || '') !== cFiltro) return true;
+    if(fFiltro && String(l.fatura || '').trim() !== fFiltro) return true;
+    return false;
+  });
+  var removidos = before - state.lancamentos.length;
+  return {removidos: removidos, restante: state.lancamentos.length};
 }
 
 function registrarParcelado(i){
@@ -751,7 +768,7 @@ var GEMINI_TOOLS = [{
           valor: {type:'NUMBER'},
           categoria: {type:'STRING', description:'Outros | David | amor'},
           cartao: {type:'STRING', description:'Ex: Inter, XP, Nubank'},
-          fatura: {type:'STRING', description:'AAAA-MM'},
+          fatura: {type:'STRING', description:'AAAA-MM (deixe vazio para usar automaticamente a próxima fatura aberta do cartão)'},
           ativo: {type:'STRING', description:'Ticker em maiúsculas, ex: MXRF11'},
           qtd: {type:'NUMBER'},
           pessoa: {type:'STRING', description:'Nome da pessoa para emprestimo ou recebimento'},
@@ -767,6 +784,17 @@ var GEMINI_TOOLS = [{
         type: 'OBJECT',
         properties: { id: {type:'NUMBER'} },
         required: ['id']
+      }
+    },
+    {
+      name: 'limpar_gastos',
+      description: 'Apaga de uma só vez todos os gastos e pagamentos (ou apenas os de um cartão/fatura específico). Use quando o usuário pedir para apagar todos os gastos ou zerar uma fatura antes de registrar um novo valor.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          cartao: {type:'STRING', description:'Opcional: Inter, XP ou Nubank'},
+          fatura: {type:'STRING', description:'Opcional: AAAA-MM'}
+        }
       }
     },
     {
@@ -898,7 +926,7 @@ function systemInstruction(){
     '- COMPRAS PARCELADAS: Quando o usuário registrar uma compra parcelada (ex: "em 3x", "parcelado em 5 vezes"), use registrar_parcelado (ele lança a 1ª parcela agora e agenda as próximas para entrarem sozinhas quando fechar cada fatura).\n' +
     '- FECHAR FATURA PELO CHAT: Se o usuário pedir para fechar ou pagar uma fatura (ex: "fecha a fatura do Inter", "paguei a fatura da XP"), chame fechar_fatura(cartao, fatura). Ela já gera o PDF, zera a fatura e avança para o mês seguinte.\n' +
     '- MUDAR MÊS DA FATURA: Se ele só quiser mudar o mês ativo do cartão sem fechar gastos, chame avancar_fatura.\n' +
-    '- REGRA DE CARTÃO E FATURA: Em TODO gasto (tipo="gasto"), se o usuário citar um cartão ou fatura (ex: "na fatura Inter", "no Inter", "na XP"), preencha OBRIGATORIAMENTE cartao ("Inter", "XP", "Nubank") e fatura (AAAA-MM, padrão ' + mesAtual() + '). Nunca deixe sem cartão quando ele informar o cartão/fatura! Se for gasto dele mesmo no cartão, preencha TANTO cartao (ex: "Inter") QUANTO categoria="David".\n' +
+    '- REGRA DE CARTÃO E FATURA (CRÍTICO): Em TODO gasto (tipo="gasto"), se o usuário citar um cartão ou fatura (ex: "na fatura Inter", "no Inter", "na XP"), preencha OBRIGATORIAMENTE cartao ("Inter", "XP", "Nubank"). Para o campo fatura: se o usuário não citar um mês específico, OMITA fatura (ou use o mês aberto daquele cartão: XP=' + mesCartao('XP') + ', Inter=' + mesCartao('Inter') + ', Nubank=' + mesCartao('Nubank') + '). NUNCA lance gasto novo em fatura já fechada! Se o usuário pedir para apagar todos os gastos e registrar um novo valor, chame limpar_gastos() e depois registrar() no mesmo fluxo.\n' +
     '- Dívida: "emprestimo" aumenta o que a pessoa deve; "recebimento" reduz. Se o usuário disser "Fulano me pagou" sem dizer o valor, verifique o saldo devedor no resumo; se houver dúvida entre pago total ou parcial, pergunte antes de registrar.\n' +
     '- Ações: "compra" e "venda" usam ativo em maiúsculas, qtd e valor total.\n' +
     '- CDB básico:\n' +
@@ -915,6 +943,7 @@ function systemInstruction(){
 async function execLocalTool(name, args){
   if(name === 'registrar') return addEntry(args || {});
   if(name === 'remover') return removeEntry(Number((args || {}).id));
+  if(name === 'limpar_gastos') return limparGastos(args || {});
   if(name === 'cdb_adicionar') return cdbAdicionar(args || {});
   if(name === 'cdb_retirar') return cdbRetirar(args || {});
   if(name === 'cdb_definir') return cdbDefinir(args || {});
@@ -945,7 +974,7 @@ async function ask(text){
   var reply = '';
   try {
     var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
-    for(var step = 0; step < 5; step++){
+    for(var step = 0; step < 10; step++){
       var res = await fetch(endpoint, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
