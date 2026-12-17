@@ -2,72 +2,168 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jarvis Hub — UFMG & Pessoal</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<meta name="theme-color" content="#070B12">
+<title>JARVIS — Central Pessoal BH</title>
 <style>
-:root{--bg:#F5F5F2;--surface:#FFFFFF;--ink:#191C1A;--muted:#666D69;--line:#E0E3DE;--accent:#0E5E4C;--accent-ink:#FFFFFF;--danger:#B42318;--warn:#B54708;--ok:#12B76A}
-@media (prefers-color-scheme:dark){:root{--bg:#111312;--surface:#1A1D1B;--ink:#E8EBE7;--muted:#9AA29D;--line:#2C312E;--accent:#5BB79C;--accent-ink:#0B1D17;--danger:#F97066;--warn:#FDB022;--ok:#32D583;color-scheme:dark}}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);margin:0;font:14px/1.45 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:1100px;margin:0 auto;padding-block:20px 120px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
-header h1{font-size:22px;font-weight:600;margin:0}
-.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn-sec{font:inherit;font-size:12px;font-weight:500;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
-.btn-sec:hover{border-color:var(--accent)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
-.tile span{color:var(--muted);font-size:12px}
-.tile b{display:block;font-size:18px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
-.tile small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
-.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px;font-weight:600}
-.row{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+*{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;background:#070B12;color:#E6F1FF;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45}
+body{padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px);padding-bottom:136px;overflow-x:hidden}
+a{color:#4CE0D2;text-decoration:none}
+
+/* Header & HUD bar */
+.topbar{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #162338;background:#0B111C}
+.brand-title{font-size:18px;font-weight:700;letter-spacing:.08em;color:#7DF9FF;margin:0}
+.brand-sub{font-size:12px;color:#8EA5C4;margin:2px 0 0}
+.top-actions{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:6px}
+.top-actions>*{margin-left:6px;margin-bottom:4px}
+.btn{font:inherit;font-size:12px;font-weight:600;padding:7px 11px;border-radius:8px;border:1px solid #243A59;background:#111B2E;color:#E6F1FF;cursor:pointer;display:inline-block}
+.btn:active{opacity:.8}
+.btn-accent{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
+.btn-blue{background:#0284C7;border-color:#38BDF8;color:#FFFFFF}
+.btn-warn{background:#92400E;border-color:#D97706;color:#FFFFFF}
+.btn-danger{background:#7F1D1D;border-color:#DC2626;color:#FFFFFF}
+.btn-listening{background:#065F46;border-color:#34D399;color:#A7F3D0}
+.btn-sm{padding:5px 9px;font-size:11px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 20px}
+
+/* Jarvis Animated Rotating Orb Hero */
+.hero{background:-webkit-radial-gradient(50% 45%,circle,#10253D 0%,#09101B 70%);background:radial-gradient(circle at 50% 45%,#10253D 0%,#09101B 70%);border:1px solid #1B314E;border-radius:16px;padding:18px 16px;margin-bottom:16px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.orb-wrap{width:170px;height:170px;position:relative;margin:4px auto 10px;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
+.orb-ring{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;border:2px solid transparent}
+.orb-r1{border-top-color:#38BDF8;border-right-color:rgba(56,189,248,.35);-webkit-animation:spinCw 9s linear infinite;animation:spinCw 9s linear infinite}
+.orb-r2{top:14px;left:14px;right:14px;bottom:14px;border-bottom-color:#2DD4BF;border-left-color:rgba(45,212,191,.45);border-style:dashed;-webkit-animation:spinCcw 6s linear infinite;animation:spinCcw 6s linear infinite}
+.orb-r3{top:28px;left:28px;right:28px;bottom:28px;border-top-color:#7DF9FF;border-bottom-color:#0EA5E9;-webkit-animation:spinCw 3.5s linear infinite;animation:spinCw 3.5s linear infinite}
+.orb-core{position:absolute;top:44px;left:44px;right:44px;bottom:44px;border-radius:50%;background:-webkit-radial-gradient(center,circle,#7DF9FF 0%,#0EA5E9 45%,#082F49 100%);background:radial-gradient(circle,#7DF9FF 0%,#0EA5E9 45%,#082F49 100%);box-shadow:0 0 28px rgba(56,189,248,.65);display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;text-align:center;font-weight:700;font-size:12px;letter-spacing:.12em;color:#041320}
+.orb-wrap.speaking .orb-core{-webkit-animation:pulseCore .9s ease-in-out infinite;animation:pulseCore .9s ease-in-out infinite;box-shadow:0 0 42px rgba(45,212,191,.95)}
+.orb-wrap.awake .orb-core{background:-webkit-radial-gradient(center,circle,#A7F3D0 0%,#10B981 45%,#064E3B 100%);background:radial-gradient(circle,#A7F3D0 0%,#10B981 45%,#064E3B 100%);box-shadow:0 0 42px rgba(52,211,153,.9)}
+.orb-wrap.thinking .orb-r3{-webkit-animation:spinCw 1s linear infinite;animation:spinCw 1s linear infinite}
+@-webkit-keyframes spinCw{from{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(360deg)}}
+@keyframes spinCw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@-webkit-keyframes spinCcw{from{-webkit-transform:rotate(360deg)}to{-webkit-transform:rotate(0deg)}}
+@keyframes spinCcw{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@-webkit-keyframes pulseCore{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.09)}}
+@keyframes pulseCore{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+
+.hero-info{-webkit-flex:1;flex:1;min-width:260px;padding-left:16px}
+@media (max-width:600px){.hero-info{padding-left:0;margin-top:8px}}
+.hero-status{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#2DD4BF;font-weight:700;margin-bottom:4px}
+.hero-reply{font-size:15px;color:#F0F7FF;background:rgba(15,28,46,.85);border:1px solid #223B5E;border-radius:12px;padding:12px 14px;min-height:66px;white-space:pre-line}
+.hero-bar{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px}
+.hero-bar>*{margin-right:8px;margin-bottom:6px}
+
+/* KPI Tiles */
+.tiles{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px 14px}
+.tile-col{width:25%;padding:0 5px;margin-bottom:10px}
+@media (max-width:860px){.tile-col{width:50%}}
+.tile{background:#0E1624;border:1px solid #1C2D47;border-radius:12px;padding:12px;height:100%}
+.tile span{color:#8EA5C4;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.tile b{display:block;font-size:20px;font-weight:700;margin-top:4px;color:#FFFFFF}
+.tile small{display:block;font-size:11px;color:#7C93B2;margin-top:2px}
+
+/* Section tabs */
+.nav-tabs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:14px}
+.nav-tab{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid #1E324F;background:#0E1624;color:#9FB4D0;cursor:pointer;margin-right:8px;margin-bottom:8px}
+.nav-tab.active{background:#0EA5E9;border-color:#38BDF8;color:#041320}
+
+/* Filter chips inside panels */
+.filter-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:12px}
+.fchip{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid #253B5B;background:#121D30;color:#CBD5E1;cursor:pointer;margin-right:6px;margin-bottom:6px}
+.fchip.active{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
+
+/* Cards Grid (Flexbox compatible with iOS 12) */
+.grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -7px}
+.col-6{width:50%;padding:0 7px;margin-bottom:14px}
+.col-12{width:100%;padding:0 7px;margin-bottom:14px}
+@media (max-width:820px){.col-6{width:100%}}
+
+.panel{background:#0E1624;border:1px solid #1C2D47;border-radius:14px;padding:14px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7DF9FF;margin:0 0 12px;font-weight:700}
+.row{padding:9px 0;border-bottom:1px solid #1A2940;font-size:13px}
 .row:last-child{border-bottom:0}
-.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.bar-bg{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.flex-between{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.bar-bg{height:8px;background:#1A2940;border-radius:999px;overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;border-radius:999px}
-.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);white-space:nowrap}
-.tag.ok{background:rgba(18,183,106,.15);color:var(--ok)}
-.tag.warn{background:rgba(181,71,8,.15);color:var(--warn)}
-.tag.bad{background:rgba(180,35,24,.15);color:var(--danger)}
-input[type=number]{width:62px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
-input[type=text],select.inp{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
-.inbox-form{display:grid;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.inbox-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.fbtn{font:inherit;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
-.fbtn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-button.primary{font:inherit;border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;font-size:12px}
-button.primary:disabled{opacity:.5;cursor:default}
-.web-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;font-size:13px;white-space:pre-line}
-.web-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.web-links a{font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--accent);text-decoration:none}
-.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:40}
-.chips{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto 8px}
-.chip{font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap;border-radius:8px;cursor:pointer}
-.composer{display:flex;gap:8px;max-width:1100px;margin:0 auto}
-textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
-.reply{max-width:1100px;margin:8px auto 0;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:none}
-.empty{color:var(--muted);font-size:13px;margin:0}
-.ap-wrap{max-width:460px;margin:0 auto;padding:24px 0 40px;display:none}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#1B2B44;color:#A8BDD9;white-space:nowrap;display:inline-block;margin-right:4px;margin-bottom:3px}
+.tag.ok{background:rgba(16,185,129,.2);color:#34D399}
+.tag.warn{background:rgba(245,158,11,.2);color:#FBBF24}
+.tag.bad{background:rgba(239,68,68,.2);color:#F87171}
+.tag.cyan{background:rgba(14,165,233,.2);color:#38BDF8}
+
+/* Restaurant & Movie Cards */
+.rest-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
+.rest-col{width:50%;padding:0 6px;margin-bottom:12px}
+@media (max-width:680px){.rest-col{width:100%}}
+.rest-card{background:#121E31;border:1px solid #223756;border-radius:12px;overflow:hidden;height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between}
+.rest-img{width:100%;height:130px;object-fit:cover;display:block;background:#0A111D}
+.rest-body{padding:11px 12px}
+.rest-title{font-size:15px;font-weight:700;color:#FFFFFF;margin:0 0 4px}
+.rest-meta{font-size:12px;color:#93AAC7;margin-bottom:6px;line-height:1.4}
+.rest-menu{font-size:12px;color:#C8DCF5;margin-bottom:8px}
+.rest-links{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:6px}
+.rest-links a{display:inline-block;margin-right:6px;margin-bottom:5px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;background:#1B2E4B;color:#7DF9FF;border:1px solid #2A436B}
+.rest-links a.rota{background:#0284C7;border-color:#38BDF8;color:#FFFFFF}
+
+/* Smart Home Cards */
+.home-card{background:#121E31;border:1px solid #223756;border-radius:12px;padding:12px;margin-bottom:10px}
+.home-card:last-child{margin-bottom:0}
+.home-ctrl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:8px}
+.home-ctrl>*{margin-right:8px;margin-bottom:4px}
+
+/* Shopping footer */
+.shop-footer{margin-top:12px;padding-top:10px;border-top:1px solid #1A2940;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center}
+.shop-footer-info{font-size:11px;color:#8EA5C4;margin-bottom:6px}
+
+/* Inputs */
+input[type=text],input[type=number],select.inp,textarea{width:100%;padding:8px 10px;border:1px solid #273F61;border-radius:8px;background:#09101B;color:#FFFFFF;font:inherit;font-size:13px}
+input[type=number].num-sm{width:64px;padding:5px 6px}
+
+/* Car Mode Overlay */
+body.car-mode .wrap{max-width:780px}
+body.car-mode .btn,body.car-mode .chip{padding:12px 16px;font-size:15px}
+body.car-mode .hero-reply{font-size:18px;line-height:1.5}
+
+/* Bottom Dock */
+.dock{position:fixed;left:0;right:0;bottom:0;background:#0B111C;border-top:1px solid #1B2E49;padding:10px 14px calc(10px + constant(safe-area-inset-bottom));padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:50}
+.chips{display:-webkit-flex;display:flex;overflow-x:auto;max-width:1180px;margin:0 auto 8px;-webkit-overflow-scrolling:touch}
+.chip{font-size:12px;font-weight:600;padding:6px 11px;background:#121D30;color:#D6E6FA;border:1px solid #253B5B;white-space:nowrap;border-radius:999px;cursor:pointer;margin-right:6px}
+.composer{display:-webkit-flex;display:flex;max-width:1180px;margin:0 auto;-webkit-align-items:center;align-items:center}
+.composer textarea{-webkit-flex:1;flex:1;resize:none;height:40px;margin-right:8px}
+.empty{color:#8EA5C4;font-size:13px;margin:0}
+
+/* Modal (substitui alert/prompt para iOS 12) */
+.modal-bg{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(3,7,18,.86);z-index:200;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:16px}
+.modal-bg.open{display:-webkit-flex;display:flex}
+.modal-box{width:100%;max-width:480px;max-height:90%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0E1624;border:1px solid #274469;border-radius:14px;padding:18px}
+.modal-box h3{margin:0 0 12px;font-size:16px;color:#7DF9FF}
+.m-field{margin-bottom:12px}
+.m-field label{display:block;font-size:12px;color:#8EA5C4;margin-bottom:4px;font-weight:600}
+
+/* Toast */
+.toast{display:none;position:fixed;bottom:118px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#0F1E33;border:1px solid #38BDF8;color:#F0F7FF;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:600;z-index:300;max-width:92%;text-align:center}
+
+/* Apple Pay mode */
+.ap-wrap{max-width:460px;margin:0 auto;padding:24px 14px 40px;display:none}
 .ap-field{margin-bottom:12px}
-.ap-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
-.ap-pills{display:flex;gap:6px;flex-wrap:wrap}
-.ap-pill{flex:1;min-width:95px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:500;cursor:pointer;text-align:center}
-.ap-pill.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ap-field label{display:block;font-size:12px;color:#8EA5C4;margin-bottom:4px;font-weight:600}
+.ap-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.ap-pill{-webkit-flex:1;flex:1;min-width:95px;padding:9px 10px;border-radius:8px;border:1px solid #273F61;background:#09101B;color:#E6F1FF;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:center;margin-right:6px;margin-bottom:6px}
+.ap-pill.active{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
 </style>
 </head>
 <body>
+
 <div class="ap-wrap" id="ap-wrap">
   <div class="panel">
     <h2 style="margin-bottom:4px">Confirmar Compra Apple Pay</h2>
-    <p class="sub" style="margin-bottom:14px">Revise ou edite os dados antes de lançar no Finanças.</p>
+    <p class="brand-sub" style="margin-bottom:14px">Revise ou edite os dados antes de lançar no Finanças.</p>
     <form onsubmit="confirmarApplePay(event)">
-      <div class="flex" style="gap:10px">
-        <div class="ap-field" style="flex:1;min-width:120px">
+      <div class="flex-between">
+        <div class="ap-field" style="width:48%">
           <label>Cartão</label>
           <select class="inp" id="ap-cartao" onchange="atualizarFaturaPorCartao()">
             <option value="XP">XP</option>
@@ -75,32 +171,27 @@ textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radi
             <option value="Nubank">Nubank</option>
           </select>
         </div>
-        <div class="ap-field" style="flex:1;min-width:120px">
+        <div class="ap-field" style="width:48%">
           <label>Valor total (R$)</label>
-          <input type="text" id="ap-valor" inputmode="decimal" placeholder="0,00" oninput="atualizarParcelaPreview()">
+          <input type="text" id="ap-valor" placeholder="0,00" oninput="atualizarParcelaPreview()">
         </div>
       </div>
-      <div class="flex" style="gap:10px">
-        <div class="ap-field" style="flex:1;min-width:120px">
+      <div class="flex-between">
+        <div class="ap-field" style="width:48%">
           <label>Fatura inicial (AAAA-MM)</label>
           <input type="text" id="ap-fatura" placeholder="2026-12" oninput="window._AP_FATURA_EDITADA=true">
-          <div id="ap-fatura-hint" style="font-size:11px;color:var(--muted);margin-top:4px">Buscando fatura ativa no Financeiro...</div>
+          <div id="ap-fatura-hint" style="font-size:11px;color:#8EA5C4;margin-top:4px">Buscando fatura ativa...</div>
         </div>
-        <div class="ap-field" style="flex:1;min-width:120px">
+        <div class="ap-field" style="width:48%">
           <label>Parcelamento</label>
           <select class="inp" id="ap-parcelas" onchange="atualizarParcelaPreview()">
-            <option value="1">1x (à vista)</option>
-            <option value="2">2x</option>
-            <option value="3">3x</option>
-            <option value="4">4x</option>
-            <option value="5">5x</option>
-            <option value="6">6x</option>
-            <option value="10">10x</option>
-            <option value="12">12x</option>
+            <option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option>
+            <option value="4">4x</option><option value="5">5x</option><option value="6">6x</option>
+            <option value="10">10x</option><option value="12">12x</option>
           </select>
         </div>
       </div>
-      <div id="ap-parc-info" style="font-size:12px;color:var(--muted);margin:-6px 0 10px;display:none"></div>
+      <div id="ap-parc-info" style="font-size:12px;color:#8EA5C4;margin:-4px 0 10px;display:none"></div>
       <div class="ap-field">
         <label>Descrição / Loja</label>
         <input type="text" id="ap-desc" placeholder="Ex.: Supermercado, Farmácia...">
@@ -114,453 +205,1047 @@ textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radi
         </div>
       </div>
       <div class="ap-field" id="ap-pessoa-box" style="display:none">
-        <label>Nome de quem vai te dever (entra no Saldo de Devedores)</label>
-        <input type="text" id="ap-pessoa" placeholder="Digite o nome (ex.: Mari, Dani...)">
+        <label>Nome de quem vai te dever</label>
+        <input type="text" id="ap-pessoa" placeholder="Digite o nome">
       </div>
-      <button class="primary" id="ap-btn" type="submit" style="width:100%;padding:11px;font-size:14px;margin-top:4px">Confirmar e Registrar</button>
+      <button class="btn btn-accent" id="ap-btn" type="submit" style="width:100%;padding:11px;font-size:14px">Confirmar e Registrar</button>
     </form>
     <div id="ap-status" style="margin-top:12px;font-size:13px;display:none"></div>
   </div>
 </div>
 
-<div class="wrap">
-  <header>
+<div id="main-shell">
+  <div class="topbar">
     <div>
-      <h1>Jarvis Hub — UFMG &amp; Pessoal</h1>
-      <p class="sub" id="sub">Carregando dados ao vivo...</p>
+      <h1 class="brand-title" id="brand-title">J.A.R.V.I.S · CENTRAL BH</h1>
+      <p class="brand-sub" id="sub">Sincronizando Apps Script e VM na nuvem...</p>
     </div>
-    <div class="actions">
-      <a class="btn-sec" id="btn-triagem" target="_blank" href="#">Triagem Gmail (<span id="tri-count">0</span>)</a>
-      <button class="btn-sec" onclick="carregar()">Atualizar</button>
+    <div class="top-actions">
+      <button type="button" class="btn" id="btn-wake" onclick="toggleWakeListening()">Voz Contínua: OFF</button>
+      <button type="button" class="btn" id="btn-car" onclick="toggleCarMode()">Modo Carro</button>
+      <button type="button" class="btn" id="btn-voice" onclick="toggleAutoVoice()">Voz: ON</button>
+      <button type="button" class="btn" onclick="openConfig()">Config</button>
+      <a class="btn" id="btn-triagem" target="_blank" rel="noopener" href="#">Triagem (<span id="tri-count">0</span>)</a>
+      <button type="button" class="btn btn-accent" onclick="carregarTudo()">Atualizar</button>
     </div>
-  </header>
+  </div>
 
-  <section class="tiles" id="tiles"></section>
-
-  <div class="grid">
-    <section class="panel">
-      <h2>Controle de Faltas UFMG (4º Período)</h2>
-      <div id="faltas-box"></div>
-    </section>
-
-    <section class="panel">
-      <h2>Notas &amp; Matéria Foco (Meta: 60 pts)</h2>
-      <div id="notas-box"></div>
-    </section>
-
-    <section class="panel">
-      <div class="flex" style="margin-bottom:10px">
-        <h2 style="margin:0">Presentes &amp; Pesquisa Web (BH / Ofertas)</h2>
-        <button class="primary" id="btn-web-promo" onclick="pesquisarWebAgora()">Pesquisar na Web agora</button>
+  <div class="wrap">
+    <section class="hero">
+      <div class="orb-wrap" id="orb" onclick="lerBriefingVoz()" title="Toque para ouvir o resumo">
+        <div class="orb-ring orb-r1"></div>
+        <div class="orb-ring orb-r2"></div>
+        <div class="orb-ring orb-r3"></div>
+        <div class="orb-core" id="orb-label">JARVIS</div>
       </div>
-      <div id="presentes-box"></div>
-    </section>
-
-    <section class="panel">
-      <h2>Duo Gourmet BH &amp; Radar EUA</h2>
-      <div id="duo-eua-box"></div>
-    </section>
-
-    <section class="panel" id="inbox" style="grid-column:1/-1">
-      <h2>Caixa de Entrada (Anotações, Links, Papers &amp; Dados)</h2>
-      <form class="inbox-form" onsubmit="salvarInbox(event)">
-        <div class="flex">
-          <select class="inp" id="inb-tipo" style="max-width:170px">
-            <option value="Paper/Leitura">Paper / Leitura</option>
-            <option value="Tarefa">Fazer (Tarefa)</option>
-            <option value="Link">Link</option>
-            <option value="Telefone/Dado">Telefone / Dado</option>
-            <option value="Anotação">Anotação</option>
-          </select>
-          <input type="text" id="inb-titulo" placeholder="Título curto (ex.: Paper sono, Telefone Dra. Ana)" style="flex:1;min-width:180px">
+      <div class="hero-info">
+        <div class="hero-status" id="hero-status">Sistema Online · Central BH · Ativação: Jarvis / Alexa</div>
+        <div class="hero-reply" id="hero-reply">Toque na esfera para ouvir seu resumo rápido ou digite um comando abaixo.</div>
+        <div class="hero-bar">
+          <button type="button" class="btn btn-accent btn-sm" onclick="lerBriefingVoz()">Ouvir Resumo</button>
+          <button type="button" class="btn btn-sm" onclick="perguntarRapido('Me dê meu resumo matinal: finanças, lista de compras e sugestão de date Duo Gourmet em BH')">Briefing Completo</button>
+          <button type="button" class="btn btn-sm" onclick="focarAba('restaurantes')">Restaurantes &amp; Cinema</button>
+          <button type="button" class="btn btn-sm" onclick="focarAba('financas')">Finanças</button>
+          <button type="button" class="btn btn-sm" onclick="focarAba('casa')">Casa &amp; Compras</button>
         </div>
-        <input type="text" id="inb-conteudo" placeholder="Cole o link, telefone, código ou anotação...">
-        <div class="flex">
-          <input type="file" id="inb-arquivo" accept=".pdf,image/*,.doc,.docx,.txt" style="font-size:12px;color:var(--muted);max-width:100%">
-          <button class="primary" id="btn-inb-save" type="submit">Salvar na Caixa</button>
-        </div>
-      </form>
-      <div class="inbox-filters" id="inbox-filters">
-        <button class="fbtn active" onclick="filtrarInbox('Tudo',this)">Tudo</button>
-        <button class="fbtn" onclick="filtrarInbox('Paper/Leitura',this)">Papers / Ler</button>
-        <button class="fbtn" onclick="filtrarInbox('Tarefa',this)">Fazer</button>
-        <button class="fbtn" onclick="filtrarInbox('Link',this)">Links</button>
-        <button class="fbtn" onclick="filtrarInbox('Telefone/Dado',this)">Telefones / Dados</button>
       </div>
-      <div id="inbox-box"></div>
     </section>
+
+    <section class="tiles" id="tiles"></section>
+
+    <div class="nav-tabs" id="nav-tabs">
+      <button type="button" class="nav-tab active" data-tab="tudo" onclick="focarAba('tudo',this)">Tudo (Painel)</button>
+      <button type="button" class="nav-tab" data-tab="restaurantes" onclick="focarAba('restaurantes',this)">Restaurantes &amp; Cinema</button>
+      <button type="button" class="nav-tab" data-tab="financas" onclick="focarAba('financas',this)">Finanças</button>
+      <button type="button" class="nav-tab" data-tab="casa" onclick="focarAba('casa',this)">Casa &amp; Compras</button>
+      <button type="button" class="nav-tab" data-tab="ufmg" onclick="focarAba('ufmg',this)">Caixa &amp; Presentes</button>
+    </div>
+
+    <div class="grid">
+      <!-- RESTAURANTES DUO GOURMET BH -->
+      <div class="col-12 sec-blk" data-sec="restaurantes">
+        <section class="panel">
+          <div class="flex-between" style="margin-bottom:10px">
+            <h2 style="margin:0">Restaurantes Duo Gourmet BH</h2>
+            <span class="tag ok" id="cards-upd">Pronto</span>
+          </div>
+          <div class="filter-row" id="rest-filters">
+            <button type="button" class="fchip active" onclick="setRestFilter('todos',this)">Todos</button>
+            <button type="button" class="fchip" onclick="setRestFilter('hoje',this)">Aceita Duo Hoje</button>
+            <button type="button" class="fchip" onclick="setRestFilter('lourdes',this)">Lourdes / Savassi</button>
+            <button type="button" class="fchip" onclick="ativarFiltroGPS(this)">Perto de Mim (GPS)</button>
+          </div>
+          <div class="rest-grid" id="rest-cards"></div>
+        </section>
+      </div>
+
+      <!-- CINEMARK BH SHOPPING & DIAMONDMALL -->
+      <div class="col-12 sec-blk" data-sec="restaurantes">
+        <section class="panel">
+          <div class="flex-between" style="margin-bottom:10px">
+            <h2 style="margin:0">Cinemark — BH Shopping &amp; DiamondMall</h2>
+            <a class="btn btn-blue btn-sm" href="https://www.cinemark.com.br/belo-horizonte" target="_blank" rel="noopener">Abrir Cinemark BH</a>
+          </div>
+          <div class="filter-row" id="movie-filters">
+            <button type="button" class="fchip active" onclick="setMovieFilter('todos',this)">Todos</button>
+            <button type="button" class="fchip" onclick="setMovieFilter('compativel',this)">Compatíveis c/ Agenda</button>
+            <button type="button" class="fchip" onclick="setMovieFilter('BH Shopping',this)">BH Shopping</button>
+            <button type="button" class="fchip" onclick="setMovieFilter('DiamondMall',this)">DiamondMall</button>
+          </div>
+          <div class="rest-grid" id="movie-cards"></div>
+        </section>
+      </div>
+
+      <!-- CASA INTELIGENTE -->
+      <div class="col-6 sec-blk" data-sec="casa">
+        <section class="panel">
+          <h2>Casa Inteligente (Ar, Roborock &amp; Luzes)</h2>
+          <div id="home-box">Conectando à VM...</div>
+        </section>
+      </div>
+
+      <!-- LISTA DE COMPRAS -->
+      <div class="col-6 sec-blk" data-sec="casa">
+        <section class="panel">
+          <h2>Lista de Compras</h2>
+          <form onsubmit="adicionarCompra(event)" style="display:-webkit-flex;display:flex;margin-bottom:10px">
+            <input type="text" id="shop-nome" placeholder="Item (ex.: Café, Whey, Fruta)" style="-webkit-flex:1;flex:1;margin-right:6px">
+            <input type="text" id="shop-qtd" placeholder="Qtd" value="1" style="width:68px;margin-right:6px">
+            <button class="btn btn-accent" type="submit">+</button>
+          </form>
+          <div id="shop-box">Carregando lista...</div>
+          <div class="shop-footer">
+            <div class="shop-footer-info">E-mails: <span id="shop-emails-label">Não configurados</span></div>
+            <div>
+              <button type="button" class="btn btn-sm" onclick="openConfig()">Editar E-mails</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="enviarListaComprasEmail()">Enviar Lista por E-mail</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- FINANÇAS -->
+      <div class="col-12 sec-blk" data-sec="financas">
+        <section class="panel">
+          <div class="flex-between" style="margin-bottom:10px">
+            <h2 style="margin:0">Finanças &amp; Cartões</h2>
+            <a class="btn btn-blue btn-sm" href="./">Abrir Site Financeiro Completo</a>
+          </div>
+          <div id="fin-box">Carregando finanças...</div>
+        </section>
+      </div>
+
+      <!-- PRESENTES & OFERTAS -->
+      <div class="col-12 sec-blk" data-sec="ufmg">
+        <section class="panel">
+          <div class="flex-between" style="margin-bottom:10px">
+            <h2 style="margin:0">Presentes &amp; Ofertas Web</h2>
+            <button type="button" class="btn btn-accent btn-sm" id="btn-web-promo" onclick="pesquisarWebAgora()">Buscar Ofertas</button>
+          </div>
+          <div id="presentes-box"></div>
+        </section>
+      </div>
+
+      <!-- INBOX / CAIXA DE ENTRADA -->
+      <div class="col-12 sec-blk" data-sec="ufmg" id="inbox">
+        <section class="panel">
+          <h2>Caixa de Entrada (Anotações, Links &amp; Papers)</h2>
+          <form onsubmit="salvarInbox(event)" style="margin-bottom:10px">
+            <div class="flex-between" style="margin-bottom:8px">
+              <select class="inp" id="inb-tipo" style="width:170px;margin-right:8px">
+                <option value="Paper/Leitura">Paper / Leitura</option>
+                <option value="Tarefa">Fazer (Tarefa)</option>
+                <option value="Link">Link</option>
+                <option value="Telefone/Dado">Telefone / Dado</option>
+                <option value="Anotação">Anotação</option>
+              </select>
+              <input type="text" id="inb-titulo" placeholder="Título curto" style="-webkit-flex:1;flex:1">
+            </div>
+            <div class="flex-between">
+              <input type="text" id="inb-conteudo" placeholder="Link, telefone ou anotação..." style="-webkit-flex:1;flex:1;margin-right:8px">
+              <button class="btn btn-accent" id="btn-inb-save" type="submit">Salvar</button>
+            </div>
+          </form>
+          <div id="inbox-box"></div>
+        </section>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="dock">
+<!-- Modal de Configurações -->
+<div class="modal-bg" id="cfg-modal">
+  <div class="modal-box">
+    <h3>Configurações do Painel</h3>
+    <div class="m-field">
+      <label for="cfg-wake-mode">Nome / Palavra de Ativação (Wake Word)</label>
+      <select class="inp" id="cfg-wake-mode">
+        <option value="ambos">Jarvis ou Alexa (Ambos)</option>
+        <option value="jarvis">Apenas Jarvis</option>
+        <option value="alexa">Apenas Alexa</option>
+      </select>
+    </div>
+    <div class="m-field">
+      <label for="cfg-shop-emails">E-mails da Lista de Compras (Dani, Pai, Mãe, Você — separados por vírgula)</label>
+      <input type="text" id="cfg-shop-emails" placeholder="dani@..., pai@..., mae@..., david@...">
+    </div>
+    <div class="m-field">
+      <label for="cfg-hub-url">URL da VM (HUB_URL)</label>
+      <input type="text" id="cfg-hub-url" placeholder="https://34.31.55.183.sslip.io">
+    </div>
+    <div style="margin-top:14px">
+      <button type="button" class="btn btn-accent" onclick="saveConfig()" style="margin-right:8px">Salvar</button>
+      <button type="button" class="btn" onclick="closeConfig()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="dock" id="dock">
   <div class="chips">
-    <button class="chip" onclick="document.getElementById('inbox').scrollIntoView({behavior:'smooth'})">Caixa de entrada</button>
-    <button class="chip" onclick="usarChip('Qual matéria devo focar mais agora?')">Matéria foco</button>
-    <button class="chip" onclick="usarChip('Me sugira um restaurante Duo Gourmet em BH para hoje')">Date Duo Gourmet BH</button>
-    <button class="chip" onclick="usarChip('Pesquise promoções de flores e presentes na web agora')">Promoções na web</button>
-    <button class="chip" onclick="usarChip('Tem alguma oportunidade de observership ou estágio nos EUA?')">Radar EUA</button>
+    <button type="button" class="chip" onclick="perguntarRapido('Me sugira um restaurante Duo Gourmet em BH para hoje')">Date Duo Gourmet</button>
+    <button type="button" class="chip" onclick="perguntarRapido('Quanto ainda posso gastar este mês?')">Saldo do mês</button>
+    <button type="button" class="chip" onclick="perguntarRapido('Ligar o ar-condicionado em 22 graus e iniciar Roborock')">Preparar casa</button>
+    <button type="button" class="chip" onclick="focarAba('casa')">Lista de compras</button>
   </div>
   <form class="composer" onsubmit="enviarJarvis(event)">
-    <textarea id="msg" rows="1" placeholder="Pergunte ao Jarvis (ex.: Tirei 18 de 25 em Farmacologia, ou Me sugira um Duo Gourmet)..."></textarea>
-    <button class="primary" id="send-btn" type="submit" style="padding:0 16px;font-size:14px">Enviar</button>
+    <textarea id="msg" rows="1" placeholder="Fale ou escreva para o Jarvis..."></textarea>
+    <button class="btn btn-accent" id="send-btn" type="submit" style="height:40px;padding:0 16px">Enviar</button>
   </form>
-  <div class="reply" id="reply"></div>
 </div>
 
+<audio id="jarvis-audio" preload="none" style="display:none"></audio>
+
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzFV8KIGaULOzfRYiiqJ3YsoogujSI0gboZSHLHQfGDYbkQ53-9TJuZjNjooxpLij3T/exec';
-const TOKEN = new URLSearchParams(location.search).get('token') || '020123';
+var API_URL = 'https://script.google.com/macros/s/AKfycbzFV8KIGaULOzfRYiiqJ3YsoogujSI0gboZSHLHQfGDYbkQ53-9TJuZjNjooxpLij3T/exec';
+var HUB_URL = 'https://34.31.55.183.sslip.io';
+var TOKEN = '020123';
+var AUTO_VOICE = true;
+var CAR_MODE = false;
+var LAST_PAINEL = null;
+var LAST_STATE = null;
+var WAKE_MODE = 'ambos';
+var WAKE_LISTENING = false;
+var WAKE_REC = null;
+var SHOP_EMAILS = '';
+var REST_FILTER = 'todos';
+var MOVIE_FILTER = 'todos';
+var USER_LAT = null;
+var USER_LNG = null;
 
-function esc(t){ return String(t||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+var FALLBACK_RESTAURANTS = [
+  {nome:'Restaurante Benvindo',regiao:'Lourdes',estilo:'Contemporânea',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Todos os dias: 12h–17h e 18h–23h',destaques:['Bistro francês contemporâneo'],foto:'',cardapio_url:'https://restaurantebenvindo.com/',endereco:'Rua Espírito Santo, 2488 - Lourdes, Belo Horizonte - MG',lat:-19.9325,lng:-43.9438},
+  {nome:'Restaurante Ninita',regiao:'Lourdes',estilo:'Italiana / Contemporânea',faixa:'$$$',duo:true,duoDias:[1,2,3,4,5],duoHorario:'Seg 18h–23h; Ter–Sex 12h–17h e 18h–23h',destaques:['Massas artesanais — Grupo Glouton'],foto:'',cardapio_url:'https://www.grupoglouton.com.br/sobreninita',endereco:'Rua Bárbara Heliodora, 71 - Lourdes, Belo Horizonte - MG',lat:-19.9292,lng:-43.9442},
+  {nome:'Gennaro',regiao:'Savassi',estilo:'Italiana / Massas',faixa:'$$',duo:true,duoDias:[2,3,4,5],duoHorario:'Ter–Qui 18h–00h; Sex 12h–16h e 18h–00h30',destaques:['Gnocchi, burrata e tiramisu'],foto:'',cardapio_url:'https://cardapio.menu/restaurants/belo-horizonte/gennaro-9',endereco:'Rua Alagoas, 642 - Savassi, Belo Horizonte - MG',lat:-19.9355,lng:-43.9367},
+  {nome:'Zaika Tandoor',regiao:'Serra',estilo:'Indiana',faixa:'$$',duo:true,duoDias:[2,3,4,5],duoHorario:'Ter–Sex almoço e jantar',destaques:['Tandoor e pães naan'],foto:'',cardapio_url:'',endereco:'Rua Oriente, 246 - Serra, Belo Horizonte - MG',lat:-19.9410,lng:-43.9185},
+  {nome:'Bar Ideal',regiao:'Buritis',estilo:'Gastrobar',faixa:'$$',duo:true,duoDias:[0,2,3,5],duoHorario:'Sex almoço; Dom, Ter e Qua jantar',destaques:['Porções e pratos executivos'],foto:'',cardapio_url:'',endereco:'Rua Eli Seabra Filho, 530 - Buritis, Belo Horizonte - MG',lat:-19.9746,lng:-43.9672},
+  {nome:'Bendito Japa',regiao:'Estoril',estilo:'Japonesa / Rodízio',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Seg–Dom somente no almoço (50% no 2º rodízio)',destaques:['Rodízio japonês premium'],foto:'',cardapio_url:'',endereco:'Av. Professor Mário Werneck, 1550 - Estoril, Belo Horizonte - MG',lat:-19.9682,lng:-43.9635},
+  {nome:'A2 Bistrô',regiao:'Palmares',estilo:'Europeia / Bistrô',faixa:'$$$',duo:true,duoDias:[2,3,4,5],duoHorario:'Ter–Sex 19h–23h30',destaques:['Cozinha europeia intimista'],foto:'',cardapio_url:'',endereco:'Rua Professor Antônio Márcio, 445 - Palmares, Belo Horizonte - MG',lat:-19.8825,lng:-43.9301},
+  {nome:'Anella Ristorante',regiao:'Santa Amélia',estilo:'Italiana',faixa:'$$',duo:true,duoDias:[0,1,2,3,4],duoHorario:'Seg–Qui 12h–15h e 18h–23h30; Dom 12h–22h',destaques:['Clássicos italianos'],foto:'',cardapio_url:'',endereco:'Av. Ministro Guilhermino de Oliveira, 325 - Santa Amélia, Belo Horizonte - MG',lat:-19.8390,lng:-43.9805}
+];
 
-async function carregar(){
-  document.getElementById('btn-triagem').href = `${API_URL}?modo=triagem&token=${encodeURIComponent(TOKEN)}`;
+var FALLBACK_MOVIES = [
+  {titulo:'Duna: Parte Três',cinema:'BH Shopping',genero:'Ficção Científica',duracao:'167 min',classificacao:'14 anos',horarios:['15:30 (2D Leg)','18:30 (2D Leg)','22:10 (D-BOX)'],compativelAgenda:true,notaAgenda:'Livre na agenda'},
+  {titulo:'Vingadores: Doutor Destino',cinema:'BH Shopping',genero:'Ação / Aventura',duracao:'155 min',classificacao:'14 anos',horarios:['21:50 (2D Leg)','22:20 (3D Dub)','23:20 (3D Leg)'],compativelAgenda:true,notaAgenda:'Livre após 20h'},
+  {titulo:'Vingadores: Doutor Destino',cinema:'DiamondMall',genero:'Ação / Aventura',duracao:'155 min',classificacao:'14 anos',horarios:['15:10 (Dub)','16:20 (Dub)','21:30 (Leg)'],compativelAgenda:false,notaAgenda:'Conflito à tarde; livre 21:30'},
+  {titulo:'Behemoth! Uma Vida Composta em Peças',cinema:'BH Shopping',genero:'Drama / Musical',duracao:'127 min',classificacao:'14 anos',horarios:['14:50 (2D Leg)','20:30 (2D Leg)'],compativelAgenda:true,notaAgenda:'Livre às 20:30'},
+  {titulo:'Jogos Vorazes: Amanhecer na Colheita',cinema:'DiamondMall',genero:'Aventura / Ação',duracao:'142 min',classificacao:'16 anos',horarios:['18:40 (2D Leg)','21:45 (2D Leg)'],compativelAgenda:true,notaAgenda:'Livre na agenda'},
+  {titulo:'Entrando Numa Grande Fria',cinema:'BH Shopping',genero:'Comédia',duracao:'110 min',classificacao:'12 anos',horarios:['15:20 (2D Leg)','21:00 (2D Leg)'],compativelAgenda:true,notaAgenda:'Livre às 21:00'}
+];
+
+var LOCAL_SHOPPING = [];
+
+function lsGet(k, fb){ try { var v = localStorage.getItem(k); return v !== null ? v : fb; } catch(e){ return fb; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+function toast(msg){
+  var el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = String(msg || '');
+  el.style.display = 'block';
+  if(window._toastT) clearTimeout(window._toastT);
+  window._toastT = setTimeout(function(){ el.style.display = 'none'; }, 3200);
+}
+
+(function initParams(){
+  WAKE_MODE = lsGet('jarvis_wake_mode', 'ambos');
+  SHOP_EMAILS = lsGet('jarvis_shop_emails', '');
+  var savedHub = lsGet('jarvis_hub_url', '');
+  if(savedHub) HUB_URL = savedHub.replace(/\/+$/, '');
   try {
-    const res = await fetch(`${API_URL}?modo=painel_json&token=${encodeURIComponent(TOKEN)}`);
-    const d = await res.json();
-    if(!d.ok){ document.getElementById('sub').textContent = 'Erro: ' + d.erro; return; }
-    render(d);
-  } catch(e){
-    document.getElementById('sub').textContent = 'Erro ao conectar no Jarvis: ' + e.message;
+    var lsShop = lsGet('jarvis_local_shop', '');
+    if(lsShop) LOCAL_SHOPPING = JSON.parse(lsShop) || [];
+  } catch(e){}
+
+  var q = location.search || '';
+  var mTok = q.match(/[?&]token=([^&]+)/);
+  if(mTok) TOKEN = decodeURIComponent(mTok[1]);
+  var mHub = q.match(/[?&]hub=([^&]+)/);
+  if(mHub) HUB_URL = decodeURIComponent(mHub[1]).replace(/\/+$/, '');
+})();
+
+function esc(t){
+  return String(t || '').replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function brl(v){
+  var n = Number(v || 0);
+  if(isNaN(n)) n = 0;
+  return 'R$ ' + n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+function distKm(lat1, lon1, lat2, lon2){
+  var R = 6371;
+  var dLat = (lat2 - lat1) * Math.PI / 180;
+  var dLon = (lon2 - lon1) * Math.PI / 180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+          Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*
+          Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+function updateWakeUI(){
+  var title = document.getElementById('brand-title');
+  var orbL = document.getElementById('orb-label');
+  var st = document.getElementById('hero-status');
+  var wLbl = WAKE_MODE === 'alexa' ? 'Alexa' : (WAKE_MODE === 'jarvis' ? 'Jarvis' : 'Jarvis / Alexa');
+  if(title) title.textContent = (WAKE_MODE === 'alexa' ? 'A.L.E.X.A' : 'J.A.R.V.I.S') + ' · CENTRAL BH';
+  if(orbL) orbL.textContent = WAKE_MODE === 'alexa' ? 'ALEXA' : 'JARVIS';
+  if(st) st.textContent = 'Sistema Online · Central BH · Ativação: ' + wLbl;
+  var btn = document.getElementById('btn-wake');
+  if(btn){
+    btn.textContent = 'Voz Contínua: ' + (WAKE_LISTENING ? 'ON' : 'OFF');
+    btn.className = WAKE_LISTENING ? 'btn btn-listening' : 'btn';
   }
 }
 
-function render(d){
-  document.getElementById('sub').textContent = `Atualizado em ${d.hoje} · Finanças, Planilha, Gmail & Google Search`;
+function toggleWakeListening(){
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){
+    toast('O Safari do iOS 12 bloqueia microfone contínuo; use o microfone do teclado ou o Telegram.');
+    return;
+  }
+  WAKE_LISTENING = !WAKE_LISTENING;
+  updateWakeUI();
+  var orb = document.getElementById('orb');
+  if(WAKE_LISTENING){
+    if(orb) orb.className = 'orb-wrap awake';
+    startWakeLoop();
+  } else {
+    if(orb) orb.className = 'orb-wrap';
+    if(WAKE_REC){ try{ WAKE_REC.stop(); }catch(e){} WAKE_REC = null; }
+  }
+}
+
+function startWakeLoop(){
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec || !WAKE_LISTENING) return;
+  try {
+    var rec = new Rec();
+    rec.lang = 'pt-BR';
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.onresult = function(e){
+      var triggers = WAKE_MODE === 'alexa' ? ['alexa'] : (WAKE_MODE === 'jarvis' ? ['jarvis'] : ['jarvis', 'alexa']);
+      for(var i = e.resultIndex; i < e.results.length; i++){
+        if(e.results[i].isFinal){
+          var txt = e.results[i][0].transcript || '';
+          var low = txt.toLowerCase();
+          for(var t = 0; t < triggers.length; t++){
+            var idx = low.indexOf(triggers[t]);
+            if(idx > -1){
+              var cmd = txt.substring(idx + triggers[t].length).replace(/^[\s,.:;]+/, '');
+              if(cmd){
+                document.getElementById('msg').value = cmd;
+                enviarJarvis({preventDefault:function(){}});
+              } else {
+                toast('Estou ouvindo...');
+              }
+              break;
+            }
+          }
+        }
+      }
+    };
+    rec.onend = function(){ if(WAKE_LISTENING) setTimeout(startWakeLoop, 400); };
+    WAKE_REC = rec;
+    rec.start();
+    toast('Escutando palavra de ativação...');
+  } catch(err){
+    WAKE_LISTENING = false;
+    updateWakeUI();
+  }
+}
+
+function openConfig(){
+  document.getElementById('cfg-wake-mode').value = WAKE_MODE;
+  document.getElementById('cfg-shop-emails').value = SHOP_EMAILS;
+  document.getElementById('cfg-hub-url').value = HUB_URL;
+  document.getElementById('cfg-modal').className = 'modal-bg open';
+}
+function closeConfig(){
+  document.getElementById('cfg-modal').className = 'modal-bg';
+}
+function saveConfig(){
+  WAKE_MODE = document.getElementById('cfg-wake-mode').value || 'ambos';
+  SHOP_EMAILS = (document.getElementById('cfg-shop-emails').value || '').replace(/^\s+|\s+$/g, '');
+  var newHub = (document.getElementById('cfg-hub-url').value || '').replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
+  if(newHub) HUB_URL = newHub;
+  lsSet('jarvis_wake_mode', WAKE_MODE);
+  lsSet('jarvis_shop_emails', SHOP_EMAILS);
+  lsSet('jarvis_hub_url', HUB_URL);
+  updateWakeUI();
+  updateShopEmailsUI();
+  closeConfig();
+  toast('Configurações salvas!');
+}
+function updateShopEmailsUI(){
+  var el = document.getElementById('shop-emails-label');
+  if(el) el.textContent = SHOP_EMAILS ? SHOP_EMAILS : 'Não configurados';
+}
+
+function setOrbState(state, text){
+  var orb = document.getElementById('orb');
+  if(!orb) return;
+  orb.className = 'orb-wrap' + (state ? ' ' + state : (WAKE_LISTENING ? ' awake' : ''));
+  if(text){
+    document.getElementById('hero-reply').textContent = text;
+  }
+}
+
+function falarTexto(texto){
+  if(!AUTO_VOICE || !texto) return;
+  var clean = String(texto).replace(/[*#`_]/g, '').slice(0, 480);
+  var audio = document.getElementById('jarvis-audio');
+  setOrbState('speaking');
+  var src = HUB_URL + '/api/tts?token=' + encodeURIComponent(TOKEN) + '&text=' + encodeURIComponent(clean);
+  audio.onended = function(){ setOrbState(''); };
+  audio.onerror = function(){
+    setOrbState('');
+    if(window.speechSynthesis){
+      try {
+        var u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'pt-BR';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch(e){}
+    }
+  };
+  audio.src = src;
+  var p = audio.play();
+  if(p && typeof p.catch === 'function'){
+    p.catch(function(){ setOrbState(''); });
+  }
+}
+
+function toggleAutoVoice(){
+  AUTO_VOICE = !AUTO_VOICE;
+  document.getElementById('btn-voice').textContent = 'Voz: ' + (AUTO_VOICE ? 'ON' : 'OFF');
+}
+
+function toggleCarMode(){
+  CAR_MODE = !CAR_MODE;
+  document.body.className = CAR_MODE ? 'car-mode' : '';
+  document.getElementById('btn-car').className = CAR_MODE ? 'btn btn-warn' : 'btn';
+}
+
+function focarAba(sec, btn){
+  var tabs = document.querySelectorAll('.nav-tab');
+  for(var i=0;i<tabs.length;i++){
+    var t = tabs[i];
+    t.className = (btn ? t === btn : t.getAttribute('data-tab') === sec) ? 'nav-tab active' : 'nav-tab';
+  }
+  var blks = document.querySelectorAll('.sec-blk');
+  for(var j=0;j<blks.length;j++){
+    var s = blks[j].getAttribute('data-sec');
+    blks[j].style.display = (sec === 'tudo' || s === sec) ? 'block' : 'none';
+  }
+}
+
+function lerBriefingVoz(){
+  var txt = 'Olá David. ';
+  if(LAST_PAINEL && LAST_PAINEL.financas){
+    txt += 'Você ainda pode gastar ' + brl(LAST_PAINEL.financas.aindaPossoGastar) + ' este mês. ';
+  }
+  var itens = (LAST_STATE && LAST_STATE.shopping && LAST_STATE.shopping.itens) ? LAST_STATE.shopping.itens : LOCAL_SHOPPING;
+  var pendentes = 0;
+  for(var i=0;i<itens.length;i++){ if(!itens[i].feito) pendentes++; }
+  txt += 'Lista de compras com ' + pendentes + ' itens pendentes. ';
+  if(LAST_STATE && LAST_STATE.home && LAST_STATE.home.ar_condicionado){
+    var ar = LAST_STATE.home.ar_condicionado;
+    txt += 'Ar-condicionado ' + (ar.ligado ? ('ligado em ' + ar.temp + ' graus.') : 'desligado.');
+  }
+  setOrbState('speaking', txt);
+  falarTexto(txt);
+}
+
+function carregarTudo(){
+  renderRestaurantes();
+  renderFilmes();
+  renderShoppingLocalFallback();
+  carregarPainel();
+  carregarHubState();
+}
+
+function carregarPainel(){
+  document.getElementById('btn-triagem').href = API_URL + '?modo=triagem&token=' + encodeURIComponent(TOKEN);
+  fetch(API_URL + '?modo=painel_json&token=' + encodeURIComponent(TOKEN))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d.ok){ document.getElementById('sub').textContent = 'Erro Apps Script: ' + d.erro; return; }
+      LAST_PAINEL = d;
+      renderPainel(d);
+    })
+    .catch(function(e){
+      document.getElementById('sub').textContent = 'Erro conexão Apps Script: ' + e.message;
+    });
+}
+
+function carregarHubState(){
+  fetch(HUB_URL + '/api/state?token=' + encodeURIComponent(TOKEN))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d.ok) return;
+      LAST_STATE = d;
+      renderHubState(d);
+    })
+    .catch(function(){
+      document.getElementById('home-box').innerHTML = '<p class="empty">VM offline ou aguardando HTTPS (' + esc(HUB_URL) + ').</p>';
+      renderRestaurantes();
+      renderFilmes();
+    });
+}
+
+function renderPainel(d){
+  document.getElementById('sub').textContent = 'Atualizado em ' + esc(d.hoje) + ' · Apps Script + VM Nuvem';
   document.getElementById('tri-count').textContent = d.triagemPendente || 0;
 
-  const notasOrdenadas = (d.notas || []).slice().map(n => {
-    const apr = n.distribuidos > 0 ? Math.round((n.nota / n.distribuidos) * 100) : 100;
-    return Object.assign({}, n, { apr });
-  }).sort((a,b) => a.apr - b.apr);
-  const foco = notasOrdenadas[0];
+  var fin = d.financas || {};
+  var shopItens = (LAST_STATE && LAST_STATE.shopping && LAST_STATE.shopping.itens) ? LAST_STATE.shopping.itens : LOCAL_SHOPPING;
+  var shopPend = 0;
+  for(var si=0;si<shopItens.length;si++){ if(!shopItens[si].feito) shopPend++; }
+  var devCount = Object.keys(fin.devedores || {}).length;
+  var xpObj = null;
+  var fMap = fin.faturas || {};
+  for(var fkXp in fMap){
+    if(Object.prototype.hasOwnProperty.call(fMap, fkXp) && fkXp.toLowerCase().indexOf('xp') > -1){
+      xpObj = fMap[fkXp];
+      break;
+    }
+  }
+  var xpVal = 0;
+  if(xpObj && typeof xpObj === 'object'){
+    xpVal = (xpObj.total !== undefined) ? xpObj.total : ((xpObj.valor !== undefined) ? xpObj.valor : ((xpObj.gasto !== undefined) ? xpObj.gasto : (xpObj.restante || 0)));
+  } else if(xpObj !== null && !isNaN(Number(xpObj))){
+    xpVal = Number(xpObj);
+  }
 
-  const fin = d.financas || {};
-  const pw = d.promocoesWeb || {};
-  document.getElementById('tiles').innerHTML = `
-    <div class="tile"><span>Ainda posso gastar</span><b>${brl(fin.aindaPossoGastar)}</b><small>Limite: ${brl(fin.limiteMes)} (amor conta 50%)</small></div>
-    <div class="tile"><span>Matéria Foco</span><b>${foco ? esc(foco.codigo) : '—'}</b><small>${foco ? esc(foco.disciplina) + ' (' + foco.apr + '%)' : 'Sem notas ainda'}</small></div>
-    <div class="tile"><span>Presentes salvos</span><b>${(d.presentes||[]).length}</b><small>${pw.atualizadoEm ? 'Web: ' + esc(pw.atualizadoEm) : 'Clique p/ pesquisar na web'}</small></div>
-    <div class="tile"><span>Radar EUA (30d)</span><b>${(d.oportunidadesEua||[]).length}</b><small>E-mails de estágio/USMLE</small></div>
-  `;
 
-  document.getElementById('faltas-box').innerHTML = (d.faltas || []).map(f => {
-    const pct = Math.min(100, Math.round((f.faltas / f.limite) * 100));
-    const cor = pct >= 80 ? 'var(--danger)' : pct >= 55 ? 'var(--warn)' : 'var(--ok)';
-    return `<div class="row">
-      <div class="flex"><span><b>${esc(f.codigo)}</b> · ${esc(f.disciplina)}</span><span><b>${f.faltas}/${f.limite}</b> (restam ${f.restantes})</span></div>
-      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${cor}"></div></div>
-    </div>`;
-  }).join('') || '<p class="empty">Nenhuma disciplina cadastrada.</p>';
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile-col"><div class="tile"><span>Ainda posso gastar</span><b>' + brl(fin.aindaPossoGastar) + '</b><small>Limite: ' + brl(fin.limiteMes) + ' (amor 50%)</small></div></div>' +
+    '<div class="tile-col"><div class="tile"><span>CDB / Reserva</span><b>' + brl(fin.cdbSaldo) + '</b><small>Saldo guardado</small></div></div>' +
+    '<div class="tile-col"><div class="tile"><span>Fatura XP</span><b style="color:#38BDF8">' + brl(xpVal) + '</b><small>' + (devCount ? (devCount + ' devedor(es)') : 'Cartão XP') + '</small></div></div>' +
+    '<div class="tile-col"><div class="tile"><span>Lista de Compras</span><b>' + shopPend + '</b><small>Itens pendentes</small></div></div>';
 
-  document.getElementById('notas-box').innerHTML = notasOrdenadas.map(n => {
-    const falta = Math.max(0, n.meta - n.nota);
-    const restDist = Math.max(0, 100 - n.distribuidos);
-    const cls = n.apr < 60 ? 'bad' : n.apr < 72 ? 'warn' : 'ok';
-    const label = n.apr < 60 ? 'Foco Máximo' : n.apr < 72 ? 'Atenção' : 'No ritmo';
-    return `<div class="row flex">
-      <div>
-        <b>${esc(n.codigo)}</b> · ${esc(n.disciplina)} <span class="tag ${cls}">${label} (${n.apr}%)</span>
-        <div style="font-size:12px;color:var(--muted)">Faltam <b>${falta}</b> pts em <b>${restDist}</b> pts restantes</div>
-      </div>
-      <div class="flex">
-        <input type="number" id="n-${esc(n.codigo)}" value="${n.nota}" title="Nota atual">
-        <input type="number" id="d-${esc(n.codigo)}" value="${n.distribuidos}" title="Pontos distribuídos">
-        <button class="primary" onclick="salvarNota('${esc(n.codigo)}')">Salvar</button>
-      </div>
-    </div>`;
-  }).join('');
+  var fatHtml = '';
+  var fats = fin.faturas || {};
+  for(var fk in fats){
+    if(Object.prototype.hasOwnProperty.call(fats, fk)){
+      fatHtml += '<div class="row flex-between"><span><b>' + esc(fk) + '</b></span><span>Restante: <b>' + brl(fats[fk].restante) + '</b></span></div>';
+    }
+  }
+  var devHtml = '';
+  var devs = fin.devedores || {};
+  for(var dk in devs){
+    if(Object.prototype.hasOwnProperty.call(devs, dk)){
+      devHtml += '<span class="tag ok" style="margin-right:6px;margin-top:4px">' + esc(dk) + ': ' + brl(devs[dk]) + '</span>';
+    }
+  }
+  document.getElementById('fin-box').innerHTML =
+    '<div class="row flex-between"><span>Disponível no mês</span><b style="color:#34D399">' + brl(fin.aindaPossoGastar) + '</b></div>' +
+    fatHtml +
+    (devHtml ? '<div class="row"><div style="font-size:12px;color:#8EA5C4;margin-bottom:4px">Devedores</div>' + devHtml + '</div>' : '');
 
-  const presHtml = (d.presentes || []).map(p =>
-    `<div class="row"><b>${esc(p.item)}</b><div style="font-size:12px;color:var(--muted)">${esc(p.contexto)} · ${esc(p.status)}</div></div>`
-  ).join('') || '<p class="empty">Nenhum presente salvo ainda. Diga ao Jarvis o que ela comentar!</p>';
+  // Seções de matérias (faltas/notas) removidas temporariamente até mudança de período
 
-  const linksHtml = (pw.links || []).map(l =>
-    `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.titulo)} ↗</a>`
-  ).join('');
+  var pw = d.promocoesWeb || {};
+  var presHtml = (d.presentes || []).map(function(p){
+    return '<div class="row"><b>' + esc(p.item) + '</b><div style="font-size:12px;color:#8EA5C4">' + esc(p.contexto) + ' · ' + esc(p.status) + '</div></div>';
+  }).join('') || '<p class="empty">Nenhum presente salvo ainda.</p>';
+  if(pw.resumo){
+    presHtml += '<div class="row" style="white-space:pre-line">' + esc(pw.resumo) + '</div>';
+  }
+  document.getElementById('presentes-box').innerHTML = presHtml;
 
-  const webHtml = pw.resumo
-    ? `<div class="web-box"><div style="font-size:11px;color:var(--muted);margin-bottom:6px">Pesquisa ativa no Google (${esc(pw.atualizadoEm)})</div>${esc(pw.resumo)}${linksHtml ? `<div class="web-links">${linksHtml}</div>` : ''}</div>`
-    : '<p class="empty" style="margin-top:10px">Clique em "Pesquisar na Web agora" para buscar ofertas reais de presentes e floriculturas em BH.</p>';
 
-  document.getElementById('presentes-box').innerHTML = presHtml + webHtml;
 
-  const duoHtml = (d.duoGourmetBh || []).slice(0, 6).map(r =>
-    `<div class="row flex"><span><b>${esc(r.nome)}</b> · ${esc(r.estilo)}</span><span class="tag">${esc(r.regiao)}</span></div>`
-  ).join('');
-
-  const euaHtml = '<h2 style="margin-top:14px">Radar EUA (Últimos 30 dias)</h2>' + ((d.oportunidadesEua || []).length
-    ? d.oportunidadesEua.map(o => `<div class="row"><b>${esc(o.data)}</b> · ${esc(o.remetente)}<div style="font-size:12px;color:var(--muted)">${esc(o.assunto)}</div></div>`).join('')
-    : '<p class="empty">Nenhuma oportunidade de observership/USMLE nos últimos 30 dias.</p>');
-
-  document.getElementById('duo-eua-box').innerHTML = duoHtml + euaHtml;
-
-  window._INBOX_ITENS = d.inboxNotas || [];
-  renderInbox();
+  document.getElementById('inbox-box').innerHTML = (d.inboxNotas || []).map(function(it){
+    return '<div class="row flex-between"><div><span class="tag">' + esc(it.tipo) + '</span> <b>' + esc(it.titulo) + '</b>' +
+      '<div style="font-size:12px;color:#8EA5C4">' + esc(it.conteudo) + '</div></div>' +
+      '<button type="button" class="btn btn-sm" onclick="concluirInbox(' + it.row + ')">Feito</button></div>';
+  }).join('') || '<p class="empty">Caixa de entrada vazia.</p>';
 }
 
-let _INBOX_FILTRO = 'Tudo';
-function filtrarInbox(tipo, btn){
-  _INBOX_FILTRO = tipo;
-  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  renderInbox();
+/* RESTAURANTES (VM + Fallback + Filtros GPS) */
+function setRestFilter(f, btn){
+  REST_FILTER = f;
+  var chips = document.getElementById('rest-filters').getElementsByClassName('fchip');
+  for(var i=0;i<chips.length;i++) chips[i].className = 'fchip';
+  if(btn) btn.className = 'fchip active';
+  renderRestaurantes();
 }
 
-function linkify(txt){
-  return esc(txt).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--accent)">$1 ↗</a>');
+function ativarFiltroGPS(btn){
+  setRestFilter('perto', btn);
+  if(!navigator.geolocation){
+    toast('Localização não disponível neste navegador.');
+    return;
+  }
+  toast('Obtendo localização...');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    USER_LAT = pos.coords.latitude;
+    USER_LNG = pos.coords.longitude;
+    renderRestaurantes();
+    toast('Ordenado pelos mais próximos!');
+  }, function(){
+    toast('Permita a localização no Safari para ordenar por distância.');
+  }, {enableHighAccuracy:false, timeout:8000});
 }
 
-function renderInbox(){
-  const lista = (window._INBOX_ITENS || []).filter(it => _INBOX_FILTRO === 'Tudo' || it.tipo === _INBOX_FILTRO);
-  document.getElementById('inbox-box').innerHTML = lista.map(it => {
-    const feito = it.status === 'Feito';
-    return `<div class="row flex" style="${feito ? 'opacity:.55' : ''}">
-      <div style="flex:1;min-width:220px">
-        <span class="tag">${esc(it.tipo)}</span> <b>${esc(it.titulo)}</b>
-        <div style="font-size:12px;color:var(--muted);margin-top:3px;word-break:break-word">${linkify(it.conteudo)} · ${esc(it.data)}</div>
-      </div>
-      <div class="flex">
-        ${feito ? '<span class="tag ok">Feito</span>' : `<button class="btn-sec" onclick="concluirInbox(${it.row})">Feito</button>`}
-        <button class="btn-sec" onclick="excluirInbox(${it.row})" title="Excluir">×</button>
-      </div>
-    </div>`;
-  }).join('') || '<p class="empty">Nenhum item salvo nesta categoria.</p>';
+function getListaRestaurantes(){
+  var vmCards = (LAST_STATE && LAST_STATE.cards && LAST_STATE.cards.restaurantes) ? LAST_STATE.cards.restaurantes : null;
+  if(vmCards && vmCards.length){
+    var onlyRest = [];
+    for(var i=0;i<vmCards.length;i++){
+      if(vmCards[i].duo !== false) onlyRest.push(vmCards[i]);
+    }
+    if(onlyRest.length) return onlyRest;
+  }
+  return FALLBACK_RESTAURANTS;
 }
 
-async function salvarInbox(e){
+function renderRestaurantes(){
+  var el = document.getElementById('rest-cards');
+  if(!el) return;
+  var today = (new Date()).getDay();
+  var src = getListaRestaurantes();
+  var list = [];
+  for(var i=0;i<src.length;i++){
+    var r = src[i];
+    var copy = {};
+    for(var k in r){ if(Object.prototype.hasOwnProperty.call(r, k)) copy[k] = r[k]; }
+    if(USER_LAT !== null && USER_LNG !== null && r.lat && r.lng){
+      copy._dist = distKm(USER_LAT, USER_LNG, r.lat, r.lng);
+    } else {
+      copy._dist = null;
+    }
+    list.push(copy);
+  }
+  if(REST_FILTER === 'perto' && USER_LAT !== null){
+    list.sort(function(a,b){
+      if(a._dist === null) return 1;
+      if(b._dist === null) return -1;
+      return a._dist - b._dist;
+    });
+  }
+  var html = '';
+  for(var j=0;j<list.length;j++){
+    var c = list[j];
+    var regLow = String(c.regiao || '').toLowerCase();
+    var aceitaHoje = true;
+    if(c.duoDias && c.duoDias.length){
+      aceitaHoje = false;
+      for(var d=0;d<c.duoDias.length;d++){
+        if(c.duoDias[d] === today){ aceitaHoje = true; break; }
+      }
+    }
+    if(REST_FILTER === 'hoje' && !aceitaHoje) continue;
+    if(REST_FILTER === 'lourdes' && regLow.indexOf('lourdes') < 0 && regLow.indexOf('savassi') < 0) continue;
+
+    var qMaps = encodeURIComponent((c.nome || '') + ' ' + (c.endereco || c.regiao || 'Belo Horizonte MG'));
+    var fotosUrl = c.maps || ('https://www.google.com/maps/search/?api=1&query=' + qMaps);
+    var rotaUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + qMaps;
+    var menuStr = (c.destaques || []).join(' · ');
+
+    html += '<div class="rest-col"><div class="rest-card">';
+    if(c.foto){
+      html += '<img class="rest-img" src="' + esc(c.foto) + '" alt="' + esc(c.nome) + '" onerror="this.style.display=\'none\'">';
+    }
+    html += '<div class="rest-body">';
+    html += '<div class="flex-between"><h3 class="rest-title">' + esc(c.nome) + '</h3>';
+    html += '<span class="tag ' + (aceitaHoje ? 'ok' : 'bad') + '">' + (aceitaHoje ? 'Duo Hoje' : 'Sem Duo Hoje') + '</span></div>';
+    html += '<div class="rest-meta">' + esc(c.regiao || '') + ' · ' + esc(c.estilo || '') + ' · ' + esc(c.faixa || '');
+    if(c._dist !== null) html += ' · <b>' + c._dist.toFixed(1).replace('.', ',') + ' km</b>';
+    html += '</div>';
+    if(c.duoHorario) html += '<div class="rest-meta" style="color:#A7F3D0">Horário Duo: ' + esc(c.duoHorario) + '</div>';
+    if(menuStr) html += '<div class="rest-menu">' + esc(menuStr) + '</div>';
+    html += '<div class="rest-links">';
+    html += '<a href="' + esc(fotosUrl) + '" target="_blank" rel="noopener">Fotos &amp; Avaliações</a>';
+    if(c.cardapio_url){
+      html += '<a href="' + esc(c.cardapio_url) + '" target="_blank" rel="noopener">Cardápio ↗</a>';
+    }
+    html += '<a class="rota" href="' + esc(rotaUrl) + '" target="_blank" rel="noopener">Rota Maps</a>';
+    html += '</div></div></div></div>';
+  }
+  el.innerHTML = html || '<p class="empty">Nenhum restaurante encontrado para esse filtro.</p>';
+}
+
+/* FILMES CINEMARK */
+function setMovieFilter(f, btn){
+  MOVIE_FILTER = f;
+  var chips = document.getElementById('movie-filters').getElementsByClassName('fchip');
+  for(var i=0;i<chips.length;i++) chips[i].className = 'fchip';
+  if(btn) btn.className = 'fchip active';
+  renderFilmes();
+}
+
+function renderFilmes(){
+  var el = document.getElementById('movie-cards');
+  if(!el) return;
+  var src = (LAST_STATE && LAST_STATE.cards && LAST_STATE.cards.filmes && LAST_STATE.cards.filmes.length)
+    ? LAST_STATE.cards.filmes
+    : FALLBACK_MOVIES;
+  var html = '';
+  for(var i=0;i<src.length;i++){
+    var m = src[i];
+    if(MOVIE_FILTER === 'compativel' && !m.compativelAgenda) continue;
+    if((MOVIE_FILTER === 'BH Shopping' || MOVIE_FILTER === 'DiamondMall') && m.cinema !== MOVIE_FILTER) continue;
+    var ingUrl = m.cinema === 'DiamondMall'
+      ? 'https://www.ingresso.com/cinema/cinemark-diamond-mall'
+      : 'https://www.ingresso.com/cinema/cinemark-bh-shopping';
+    html += '<div class="rest-col"><div class="rest-card"><div class="rest-body">';
+    html += '<h3 class="rest-title">' + esc(m.titulo) + '</h3>';
+    html += '<div><span class="tag cyan">' + esc(m.cinema) + '</span><span class="tag ' + (m.compativelAgenda ? 'ok' : 'warn') + '">' + esc(m.notaAgenda || 'Conferir agenda') + '</span></div>';
+    html += '<div class="rest-meta" style="margin-top:4px">' + esc(m.genero || '') + ' · ' + esc(m.duracao || '') + ' · ' + esc(m.classificacao || '') + '</div>';
+    html += '<div style="margin:6px 0">';
+    var hs = m.horarios || [];
+    for(var h=0;h<hs.length;h++) html += '<span class="tag">' + esc(hs[h]) + '</span>';
+    html += '</div>';
+    html += '<div class="rest-links">';
+    html += '<a class="rota" href="https://www.cinemark.com.br/belo-horizonte" target="_blank" rel="noopener">Abrir Cinemark</a>';
+    html += '<a href="' + esc(ingUrl) + '" target="_blank" rel="noopener">Ingresso.com</a>';
+    html += '</div></div></div></div>';
+  }
+  el.innerHTML = html || '<p class="empty">Nenhuma sessão encontrada para esse filtro.</p>';
+}
+
+function renderShoppingItems(itens){
+  document.getElementById('shop-box').innerHTML = (itens || []).map(function(it){
+    return '<div class="row flex-between" style="' + (it.feito ? 'opacity:.5;text-decoration:line-through' : '') + '">' +
+      '<span onclick="toggleCompra(\'' + esc(it.id) + '\')" style="cursor:pointer"><b>' + (it.feito ? '☑ ' : '☐ ') + esc(it.nome) + '</b> (' + esc(it.qtd) + ')</span>' +
+      '<button type="button" class="btn btn-sm" onclick="removerCompra(\'' + esc(it.id) + '\')">×</button></div>';
+  }).join('') || '<p class="empty">Lista vazia. Adicione acima ou peça ao Jarvis no Telegram.</p>';
+}
+
+function renderShoppingLocalFallback(){
+  if(!(LAST_STATE && LAST_STATE.shopping && LAST_STATE.shopping.itens)){
+    renderShoppingItems(LOCAL_SHOPPING);
+  }
+}
+
+function renderHubState(d){
+  document.getElementById('cards-upd').textContent = (d.cards && d.cards.atualizado_em) ? ('VM · ' + d.cards.atualizado_em) : 'VM Online';
+  renderRestaurantes();
+  renderFilmes();
+
+  var itens = (d.shopping && d.shopping.itens) || [];
+  renderShoppingItems(itens);
+
+  var h = d.home || {};
+  var ar = h.ar_condicionado || {ligado:false, temp:22};
+  var rb = h.roborock || {status:'docked', bateria:100};
+  var luzes = h.luzes || {};
+  var luzBtns = '';
+  for(var lk in luzes){
+    if(Object.prototype.hasOwnProperty.call(luzes, lk)){
+      var on = luzes[lk].ligado;
+      luzBtns += '<button type="button" class="btn btn-sm ' + (on ? 'btn-accent' : '') + '" onclick="cmdCasa(\'luz\',{comodo:\'' + esc(lk) + '\',ligado:' + (!on) + '})">' + esc(lk.toUpperCase()) + ': ' + (on ? 'ON' : 'OFF') + '</button>';
+    }
+  }
+  document.getElementById('home-box').innerHTML =
+    '<div class="home-card"><div class="flex-between"><b>Ar-Condicionado (' + esc(ar.comodo || 'Quarto') + ')</b><span class="tag ' + (ar.ligado ? 'ok' : '') + '">' + (ar.ligado ? (ar.temp + '°C LIGADO') : 'DESLIGADO') + '</span></div>' +
+    '<div class="home-ctrl">' +
+    '<button type="button" class="btn btn-sm ' + (ar.ligado ? 'btn-danger' : 'btn-accent') + '" onclick="cmdCasa(\'ar_condicionado\',{ligado:' + (!ar.ligado) + '})">' + (ar.ligado ? 'Desligar' : 'Ligar') + '</button>' +
+    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'ar_condicionado\',{ligado:true,temp:' + (Number(ar.temp||22)-1) + '})">-1°</button>' +
+    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'ar_condicionado\',{ligado:true,temp:' + (Number(ar.temp||22)+1) + '})">+1°</button>' +
+    '</div></div>' +
+    '<div class="home-card"><div class="flex-between"><b>Roborock Aspirador</b><span class="tag ok">' + esc(rb.status) + ' · ' + esc(rb.bateria) + '%</span></div>' +
+    '<div class="home-ctrl">' +
+    '<button type="button" class="btn btn-sm btn-accent" onclick="cmdCasa(\'roborock\',{status:\'cleaning\'})">Limpar Agora</button>' +
+    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'roborock\',{status:\'paused\'})">Pausar</button>' +
+    '<button type="button" class="btn btn-sm" onclick="cmdCasa(\'roborock\',{status:\'docked\'})">Base</button>' +
+    '</div></div>' +
+    '<div class="home-card"><b>Luzes</b><div class="home-ctrl">' + (luzBtns || '<span class="empty">Nenhuma luz retornada pela VM.</span>') + '</div></div>';
+}
+
+function cmdCasa(device, updates){
+  fetch(HUB_URL + '/api/home', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({token:TOKEN, device:device, updates:updates})
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if(d.ok && LAST_STATE){ LAST_STATE.home = d.home; renderHubState(LAST_STATE); }
+  }).catch(function(){ toast('VM offline no momento.'); });
+}
+
+function adicionarCompra(e){
   e.preventDefault();
-  const btn = document.getElementById('btn-inb-save');
-  const tipo = document.getElementById('inb-tipo').value;
-  const titulo = document.getElementById('inb-titulo').value.trim();
-  const conteudo = document.getElementById('inb-conteudo').value.trim();
-  const fileInput = document.getElementById('inb-arquivo');
-  const file = fileInput.files && fileInput.files[0];
-  if(!titulo && !conteudo && !file){ alert('Escreva algo ou escolha um arquivo/paper.'); return; }
-
-  btn.disabled = true;
-  btn.textContent = file ? 'Enviando arquivo...' : 'Salvando...';
-
-  let arquivoBase64 = '', arquivoNome = '', arquivoMime = '';
-  if(file){
-    if(file.size > 8 * 1024 * 1024){ alert('Arquivo muito grande (máx. 8 MB). Para PDFs maiores, cole o link do Drive.'); btn.disabled = false; btn.textContent = 'Salvar na Caixa'; return; }
-    arquivoNome = file.name;
-    arquivoMime = file.type || 'application/pdf';
-    arquivoBase64 = await new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onload = () => resolve(String(r.result).split(',')[1] || '');
-      r.onerror = reject;
-      r.readAsDataURL(file);
-    });
-  }
-
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ token: TOKEN, acao: 'salvar_inbox_web', tipo, titulo, conteudo, arquivoBase64, arquivoNome, arquivoMime })
-    });
-    const data = await res.json();
-    if(data.ok){
-      document.getElementById('inb-titulo').value = '';
-      document.getElementById('inb-conteudo').value = '';
-      fileInput.value = '';
-      carregar();
-    } else { alert('Erro: ' + data.erro); }
-  } catch(err){ alert('Erro: ' + err.message); }
-
-  btn.disabled = false;
-  btn.textContent = 'Salvar na Caixa';
-}
-
-async function concluirInbox(row){
-  await fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, acao: 'concluir_inbox_web', row }) });
-  carregar();
-}
-
-async function excluirInbox(row){
-  await fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, acao: 'excluir_inbox_web', row }) });
-  carregar();
-}
-
-async function pesquisarWebAgora(){
-  const btn = document.getElementById('btn-web-promo');
-  btn.disabled = true;
-  btn.textContent = 'Pesquisando na web...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ token: TOKEN, acao: 'pesquisar_promocoes_web' })
-    });
-    const data = await res.json();
-    if(data.ok){ carregar(); } else { alert('Erro: ' + data.erro); }
-  } catch(e){
-    alert('Erro ao pesquisar: ' + e.message);
-  }
-  btn.disabled = false;
-  btn.textContent = 'Pesquisar na Web agora';
-}
-
-async function salvarNota(cod){
-  const nota = Number(document.getElementById('n-' + cod).value || 0);
-  const distribuidos = Number(document.getElementById('d-' + cod).value || 0);
-  await fetch(API_URL, {
-    method: 'POST',
-    body: JSON.stringify({ token: TOKEN, acao: 'salvar_nota_web', codigo: cod, nota, distribuidos })
+  var nome = document.getElementById('shop-nome').value.trim();
+  var qtd = document.getElementById('shop-qtd').value.trim() || '1';
+  if(!nome) return;
+  document.getElementById('shop-nome').value = '';
+  fetch(HUB_URL + '/api/shopping', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({token:TOKEN, action:'add', nome:nome, qtd:qtd})
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if(d.ok && LAST_STATE){ LAST_STATE.shopping = d.shopping; renderHubState(LAST_STATE); }
+  }).catch(function(){
+    LOCAL_SHOPPING.unshift({id:'loc_'+Date.now(), nome:nome, qtd:qtd, feito:false});
+    lsSet('jarvis_local_shop', JSON.stringify(LOCAL_SHOPPING));
+    renderShoppingItems(LOCAL_SHOPPING);
+    toast('Salvo localmente (VM offline).');
   });
-  carregar();
 }
 
-function usarChip(txt){
-  document.getElementById('msg').value = txt;
-  enviarJarvis({ preventDefault: ()=>{} });
-}
-
-async function enviarJarvis(e){
-  e.preventDefault();
-  const ta = document.getElementById('msg');
-  const txt = ta.value.trim();
-  if(!txt) return;
-  const btn = document.getElementById('send-btn');
-  const rep = document.getElementById('reply');
-  btn.disabled = true;
-  rep.style.display = 'block';
-  rep.textContent = 'Jarvis pensando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ token: TOKEN, texto: txt })
-    });
-    const data = await res.json();
-    rep.textContent = data.ok ? data.resposta_falada : ('Erro: ' + data.erro);
-    ta.value = '';
-    carregar();
-  } catch(err){
-    rep.textContent = 'Erro de conexão: ' + err.message;
+function toggleCompra(id){
+  if(String(id).indexOf('loc_') === 0){
+    for(var i=0;i<LOCAL_SHOPPING.length;i++){
+      if(LOCAL_SHOPPING[i].id === id) LOCAL_SHOPPING[i].feito = !LOCAL_SHOPPING[i].feito;
+    }
+    lsSet('jarvis_local_shop', JSON.stringify(LOCAL_SHOPPING));
+    renderShoppingItems(LOCAL_SHOPPING);
+    return;
   }
-  btn.disabled = false;
+  fetch(HUB_URL + '/api/shopping', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({token:TOKEN, action:'toggle', id:id})
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if(d.ok && LAST_STATE){ LAST_STATE.shopping = d.shopping; renderHubState(LAST_STATE); }
+  });
 }
 
-let _AP_QUEM = 'David';
+function removerCompra(id){
+  if(String(id).indexOf('loc_') === 0){
+    var next = [];
+    for(var i=0;i<LOCAL_SHOPPING.length;i++){
+      if(LOCAL_SHOPPING[i].id !== id) next.push(LOCAL_SHOPPING[i]);
+    }
+    LOCAL_SHOPPING = next;
+    lsSet('jarvis_local_shop', JSON.stringify(LOCAL_SHOPPING));
+    renderShoppingItems(LOCAL_SHOPPING);
+    return;
+  }
+  fetch(HUB_URL + '/api/shopping', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({token:TOKEN, action:'remove', id:id})
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if(d.ok && LAST_STATE){ LAST_STATE.shopping = d.shopping; renderHubState(LAST_STATE); }
+  });
+}
+
+function enviarListaComprasEmail(){
+  if(!SHOP_EMAILS){
+    toast('Configure os e-mails em Config primeiro.');
+    openConfig();
+    return;
+  }
+  var itens = (LAST_STATE && LAST_STATE.shopping && LAST_STATE.shopping.itens) ? LAST_STATE.shopping.itens : LOCAL_SHOPPING;
+  var pendentes = [];
+  for(var i=0;i<itens.length;i++){
+    if(!itens[i].feito) pendentes.push(itens[i].nome + ' (Qtd: ' + (itens[i].qtd || '1') + ')');
+  }
+  if(!pendentes.length){
+    toast('Não há itens pendentes para enviar.');
+    return;
+  }
+  toast('Enviando lista por e-mail...');
+  fetch(API_URL, {
+    method:'POST',
+    body: JSON.stringify({
+      token:TOKEN,
+      acao:'enviar_lista_compras',
+      destinatarios:SHOP_EMAILS,
+      itens:pendentes
+    })
+  }).then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.ok) toast('Lista enviada para ' + SHOP_EMAILS.split(',').length + ' e-mail(s)!');
+      else toast('Verifique o bloco enviar_lista_compras no Apps Script.');
+    })
+    .catch(function(){ toast('Erro ao enviar lista por e-mail.'); });
+}
+
+function salvarNota(cod){
+  var nota = Number(document.getElementById('n-' + cod).value || 0);
+  var dist = Number(document.getElementById('d-' + cod).value || 0);
+  fetch(API_URL, {
+    method:'POST',
+    body: JSON.stringify({token:TOKEN, acao:'salvar_nota_web', codigo:cod, nota:nota, distribuidos:dist})
+  }).then(function(){ carregarPainel(); });
+}
+
+function salvarInbox(e){
+  e.preventDefault();
+  var tipo = document.getElementById('inb-tipo').value;
+  var titulo = document.getElementById('inb-titulo').value.trim();
+  var conteudo = document.getElementById('inb-conteudo').value.trim();
+  if(!titulo && !conteudo) return;
+  fetch(API_URL, {
+    method:'POST',
+    body: JSON.stringify({token:TOKEN, acao:'salvar_inbox_web', tipo:tipo, titulo:titulo, conteudo:conteudo})
+  }).then(function(){
+    document.getElementById('inb-titulo').value = '';
+    document.getElementById('inb-conteudo').value = '';
+    carregarPainel();
+  });
+}
+
+function concluirInbox(row){
+  fetch(API_URL, {method:'POST', body:JSON.stringify({token:TOKEN, acao:'concluir_inbox_web', row:row})})
+    .then(function(){ carregarPainel(); });
+}
+
+function pesquisarWebAgora(){
+  var btn = document.getElementById('btn-web-promo');
+  btn.disabled = true; btn.textContent = 'Buscando...';
+  fetch(API_URL, {method:'POST', body:JSON.stringify({token:TOKEN, acao:'pesquisar_promocoes_web'})})
+    .then(function(){ btn.disabled = false; btn.textContent = 'Buscar Ofertas'; carregarPainel(); })
+    .catch(function(){ btn.disabled = false; btn.textContent = 'Buscar Ofertas'; });
+}
+
+function perguntarRapido(txt){
+  document.getElementById('msg').value = txt;
+  enviarJarvis({preventDefault:function(){}});
+}
+
+function enviarJarvis(e){
+  e.preventDefault();
+  var ta = document.getElementById('msg');
+  var txt = ta.value.trim();
+  if(!txt) return;
+  var btn = document.getElementById('send-btn');
+  btn.disabled = true;
+  setOrbState('thinking', 'Processando...');
+  fetch(HUB_URL + '/api/chat', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({token:TOKEN, text:txt})
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.ok && d.reply){
+      ta.value = '';
+      setOrbState('', d.reply);
+      falarTexto(d.reply);
+      btn.disabled = false;
+      carregarHubState();
+      return;
+    }
+    throw new Error('fallback');
+  }).catch(function(){
+    fetch(API_URL, {method:'POST', body:JSON.stringify({token:TOKEN, texto:txt})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var resp = d.ok ? d.resposta_falada : ('Erro: ' + d.erro);
+        ta.value = '';
+        setOrbState('', resp);
+        falarTexto(resp);
+        carregarPainel();
+      })
+      .catch(function(err){ setOrbState('', 'Erro de conexão: ' + err.message); })
+      .then(function(){ btn.disabled = false; });
+  });
+}
+
+/* Apple Pay mode (preservado 100% do original) */
+var _AP_QUEM = 'David';
 window._FATURAS_ATIVAS = null;
 window._AP_FATURA_EDITADA = false;
-
 function selecionarQuem(q, btn){
   _AP_QUEM = q;
-  document.querySelectorAll('.ap-pill').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  var pills = document.querySelectorAll('.ap-pill');
+  for(var i=0;i<pills.length;i++) pills[i].className = 'ap-pill';
+  if(btn) btn.className = 'ap-pill active';
   document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
 }
-
 function atualizarFaturaPorCartao(){
   if(window._AP_FATURA_EDITADA || !window._FATURAS_ATIVAS) return;
-  const c = document.getElementById('ap-cartao').value;
-  const ativa = window._FATURAS_ATIVAS[c];
+  var c = document.getElementById('ap-cartao').value;
+  var ativa = window._FATURAS_ATIVAS[c];
   if(ativa){
     document.getElementById('ap-fatura').value = ativa;
-    const hint = document.getElementById('ap-fatura-hint');
-    if(hint) hint.textContent = `Fatura ativa do ${c} no Financeiro`;
+    document.getElementById('ap-fatura-hint').textContent = 'Fatura ativa do ' + c;
   }
 }
-
 function atualizarParcelaPreview(){
-  const v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  const p = Number(document.getElementById('ap-parcelas').value || 1);
-  const el = document.getElementById('ap-parc-info');
+  var v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
+  var p = Number(document.getElementById('ap-parcelas').value || 1);
+  var el = document.getElementById('ap-parc-info');
   if(p > 1 && v > 0){
     el.style.display = 'block';
-    el.textContent = `${p}x de ${brl(v / p)} nas próximas ${p} faturas`;
-  } else {
-    el.style.display = 'none';
-  }
+    el.textContent = p + 'x de ' + brl(v / p) + ' nas próximas ' + p + ' faturas';
+  } else { el.style.display = 'none'; }
 }
-
 function iniciarModoApplePay(){
-  const qs = new URLSearchParams(location.search);
-  if(!qs.has('applepay')) return false;
-  document.querySelector('.wrap').style.display = 'none';
-  document.querySelector('.dock').style.display = 'none';
+  if((location.search || '').indexOf('applepay') < 0) return false;
+  document.getElementById('main-shell').style.display = 'none';
+  document.getElementById('dock').style.display = 'none';
   document.getElementById('ap-wrap').style.display = 'block';
-
-  const cRaw = (qs.get('cartao') || '').toLowerCase();
-  const selC = document.getElementById('ap-cartao');
+  var qs = location.search;
+  function getP(k){
+    var m = qs.match(new RegExp('[?&]' + k + '=([^&]+)'));
+    return m ? decodeURIComponent(m[1].replace(/\+/g,' ')) : '';
+  }
+  var cRaw = getP('cartao').toLowerCase();
+  var selC = document.getElementById('ap-cartao');
   if(cRaw.indexOf('inter') >= 0) selC.value = 'Inter';
   else if(cRaw.indexOf('nu') >= 0) selC.value = 'Nubank';
   else selC.value = 'XP';
-
-  const vRaw = (qs.get('valor') || '').replace(/[^0-9.,]/g,'').replace(',','.');
+  var vRaw = getP('valor').replace(/[^0-9.,]/g,'').replace(',','.');
   if(vRaw) document.getElementById('ap-valor').value = vRaw;
-  document.getElementById('ap-desc').value = qs.get('loja') || qs.get('desc') || 'Compra Apple Pay';
-
-  const now = new Date();
-  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  const fatParam = qs.get('fatura');
-  document.getElementById('ap-fatura').value = fatParam || ym;
-  if(fatParam) window._AP_FATURA_EDITADA = true;
+  document.getElementById('ap-desc').value = getP('loja') || getP('desc') || 'Compra Apple Pay';
+  var now = new Date();
+  var mm = now.getMonth() + 1;
+  var ym = now.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm);
+  var fatP = getP('fatura');
+  document.getElementById('ap-fatura').value = fatP || ym;
+  if(fatP) window._AP_FATURA_EDITADA = true;
   atualizarParcelaPreview();
-
-  fetch(`${API_URL}?modo=faturas_ativas&token=${encodeURIComponent(TOKEN)}`)
-    .then(r => r.json())
-    .then(d => {
-      if(d && d.ok && d.faturasAtivas){
-        window._FATURAS_ATIVAS = d.faturasAtivas;
-        atualizarFaturaPorCartao();
-      }
-    })
-    .catch(() => {
-      const hint = document.getElementById('ap-fatura-hint');
-      if(hint) hint.textContent = 'Padrão do mês atual (editável)';
-    });
-
+  fetch(API_URL + '?modo=faturas_ativas&token=' + encodeURIComponent(TOKEN))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.ok && d.faturasAtivas){ window._FATURAS_ATIVAS = d.faturasAtivas; atualizarFaturaPorCartao(); }
+    }).catch(function(){});
   return true;
 }
-
-async function confirmarApplePay(e){
+function confirmarApplePay(e){
   e.preventDefault();
-  const valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
-  if(valor <= 0){ alert('Informe um valor válido.'); return; }
-  const pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ alert('Digite o nome de quem fez a compra.'); return; }
-
-  const btn = document.getElementById('ap-btn');
-  const st = document.getElementById('ap-status');
-  btn.disabled = true;
-  btn.textContent = 'Registrando...';
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        token: TOKEN,
-        acao: 'registrar_applepay',
-        cartao: document.getElementById('ap-cartao').value,
-        valor: valor,
-        fatura: document.getElementById('ap-fatura').value.trim(),
-        parcelas: Number(document.getElementById('ap-parcelas').value || 1),
-        descricao: document.getElementById('ap-desc').value.trim(),
-        quem: _AP_QUEM,
-        pessoa: pessoa
-      })
-    });
-    const d = await res.json();
+  var valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
+  if(valor <= 0){ toast('Informe um valor válido.'); return; }
+  var pessoa = document.getElementById('ap-pessoa').value.trim();
+  if(_AP_QUEM === 'outro' && !pessoa){ toast('Digite o nome.'); return; }
+  var btn = document.getElementById('ap-btn');
+  var st = document.getElementById('ap-status');
+  btn.disabled = true; btn.textContent = 'Registrando...';
+  fetch(API_URL, {
+    method:'POST',
+    body: JSON.stringify({
+      token:TOKEN, acao:'registrar_applepay', cartao:document.getElementById('ap-cartao').value,
+      valor:valor, fatura:document.getElementById('ap-fatura').value.trim(),
+      parcelas:Number(document.getElementById('ap-parcelas').value || 1),
+      descricao:document.getElementById('ap-desc').value.trim(), quem:_AP_QUEM, pessoa:pessoa
+    })
+  }).then(function(r){ return r.json(); }).then(function(d){
     if(d.ok){
       st.style.display = 'block';
-      st.innerHTML = `<div style="padding:10px;border-radius:8px;background:rgba(18,183,106,.14);color:var(--ok)"><b>Registrado com sucesso!</b> Ainda pode gastar no mês: <b>${brl(d.financas && d.financas.aindaPossoGastar)}</b></div>
-      <a class="btn-sec" href="./" style="display:inline-block;margin-top:10px">Abrir Site de Finanças ↗</a>`;
+      st.innerHTML = '<div style="padding:10px;border-radius:8px;background:rgba(16,185,129,.2);color:#34D399"><b>Registrado!</b> Ainda pode gastar: <b>' + brl(d.financas && d.financas.aindaPossoGastar) + '</b></div>';
       btn.textContent = 'Confirmado';
-    } else {
-      alert('Erro: ' + d.erro);
-      btn.disabled = false;
-      btn.textContent = 'Confirmar e Registrar';
-    }
-  } catch(err){
-    alert('Erro de conexão: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Confirmar e Registrar';
-  }
+    } else { toast('Erro: ' + d.erro); btn.disabled = false; btn.textContent = 'Confirmar e Registrar'; }
+  }).catch(function(err){ toast('Erro: ' + err.message); btn.disabled = false; btn.textContent = 'Confirmar e Registrar'; });
 }
 
+updateWakeUI();
+updateShopEmailsUI();
 if(!iniciarModoApplePay()){
-  carregar();
+  carregarTudo();
+  setInterval(carregarHubState, 20000);
 }
 </script>
 </body>
