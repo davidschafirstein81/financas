@@ -428,7 +428,7 @@ var LAST_STATE = null;
 var WAKE_MODE = 'ambos';
 var WAKE_LISTENING = false;
 var WAKE_REC = null;
-var SHOP_EMAILS = '';
+var SHOP_EMAILS = 'dschafirstein@gmail.com, davidschafirstein@gmail.com, lilianmonteiro00@gmail.com, Ricardo.schafirstein@gmail.com';
 var REST_FILTER = 'todos';
 var MOVIE_FILTER = 'todos';
 var USER_LAT = null;
@@ -470,7 +470,7 @@ function toast(msg){
 
 (function initParams(){
   WAKE_MODE = lsGet('jarvis_wake_mode', 'ambos');
-  SHOP_EMAILS = lsGet('jarvis_shop_emails', '');
+  SHOP_EMAILS = lsGet('jarvis_shop_emails', 'dschafirstein@gmail.com, davidschafirstein@gmail.com, lilianmonteiro00@gmail.com, Ricardo.schafirstein@gmail.com');
   var savedHub = lsGet('jarvis_hub_url', '');
   if(savedHub) HUB_URL = savedHub.replace(/\/+$/, '');
   try {
