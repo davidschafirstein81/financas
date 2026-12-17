@@ -187,9 +187,52 @@ function normCartao(c){
   if(/nubank/i.test(cn)) return 'Nubank';
   return cn;
 }
+function mesesAbertosCartao(cartao, s){
+  var c = normCartao(cartao);
+  var faturas = s ? (s.faturas || {}) : null;
+  var meses = [];
+  if(faturas){
+    var prefix = c + ' · ';
+    Object.keys(faturas).forEach(function(k){
+      if(k.indexOf(prefix) === 0){
+        var m = k.slice(prefix.length).trim();
+        if(/^\d{4}-\d{2}$/.test(m) && meses.indexOf(m) < 0) meses.push(m);
+      }
+    });
+  } else {
+    (state.lancamentos || []).forEach(function(l){
+      if(l.tipo === 'gasto' && normCartao(l.cartao || '') === c && /^\d{4}-\d{2}$/.test(l.fatura || '')){
+        if(meses.indexOf(l.fatura) < 0) meses.push(l.fatura);
+      }
+    });
+  }
+  return meses.sort();
+}
 function mesCartao(cartao){
   var c = normCartao(cartao);
-  return (state.cartaoMesAtual && c && state.cartaoMesAtual[c]) ? state.cartaoMesAtual[c] : mesAtual();
+  var salvo = (state.cartaoMesAtual && c && state.cartaoMesAtual[c]) ? state.cartaoMesAtual[c] : '';
+  var abertos = mesesAbertosCartao(c, null);
+  if(abertos.length){
+    // Se não há mês salvo ou o mês salvo não tem nenhum gasto aberto mas já existe fatura futura aberta, usa a fatura aberta
+    var temNoSalvo = salvo && (state.lancamentos || []).some(function(l){
+      return l.tipo === 'gasto' && normCartao(l.cartao || '') === c && l.fatura === salvo;
+    });
+    if(!salvo || !temNoSalvo) return abertos[0];
+    return salvo;
+  }
+  return salvo || mesAtual();
+}
+function mesAtivoExibicao(card, s){
+  var c = normCartao(card);
+  var salvo = (state.cartaoMesAtual && c && state.cartaoMesAtual[c]) ? state.cartaoMesAtual[c] : '';
+  var abertos = mesesAbertosCartao(c, s);
+  if(abertos.length){
+    if(!salvo || !(s.faturas && s.faturas[c + ' · ' + salvo])){
+      return abertos[0];
+    }
+    return salvo;
+  }
+  return salvo || mesAtual();
 }
 function gerarParcelasDoMes(cartao, mes){
   var cNorm = normCartao(cartao);
@@ -614,6 +657,7 @@ async function fecharFaturaCore(cartao, fatura, baixarPdf){
   var proxMes = fAlvo;
   if(cAlvo !== 'Sem cartão' && /^\d{4}-\d{2}$/.test(fAlvo)){
     proxMes = nextMes(fAlvo);
+    if(!state.cartaoMesAtual) state.cartaoMesAtual = {};
     if(!state.cartaoMesAtual[cAlvo] || state.cartaoMesAtual[cAlvo] <= fAlvo){
       state.cartaoMesAtual[cAlvo] = proxMes;
     } else {
@@ -1130,8 +1174,8 @@ function renderApp(){
 
   // Tiles do topo
   var LIMITE_MES = Number(state.limiteMes != null ? state.limiteMes : 400);
-  function fatTot(card){ return s.faturas[card + ' · ' + mesCartao(card)] || 0; }
-  function fatLabel(card){ return mesCartao(card); }
+  function fatTot(card){ return s.faturas[card + ' · ' + mesAtivoExibicao(card, s)] || 0; }
+  function fatLabel(card){ return mesAtivoExibicao(card, s); }
   var ainda = LIMITE_MES - (s.categorias['David'] || 0) - ((s.categorias['amor'] || 0) / 2);
 
   var dotCls = syncStatus === 'ok' ? 'ok' : syncStatus === 'syncing' ? 'syncing' : syncStatus === 'err' ? 'err' : '';
