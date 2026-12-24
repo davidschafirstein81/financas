@@ -6,83 +6,108 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jarvis">
-<meta name="theme-color" content="#070B12">
+<meta name="theme-color" content="#0F0B0A">
 <title>JARVIS — Central Pessoal BH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap">
 <style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100%;background:#070B12;color:#E6F1FF;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45}
-body{padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px);padding-bottom:136px;overflow-x:hidden}
+html,body{margin:0;padding:0;min-height:100%;background:#070B12;color:#E6F1FF;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.4}
+body{padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px);padding-bottom:148px;overflow-x:hidden}
 a{color:#4CE0D2;text-decoration:none}
 
-/* Header & HUD bar */
-.topbar{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #162338;background:#0B111C}
-.brand-title{font-size:18px;font-weight:700;letter-spacing:.08em;color:#7DF9FF;margin:0}
-.brand-sub{font-size:12px;color:#8EA5C4;margin:2px 0 0}
+/* Header */
+.topbar{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #162338;background:#0B111C}
+.brand-title{font-size:17px;font-weight:700;letter-spacing:.08em;color:#7DF9FF;margin:0}
+.brand-sub{font-size:11px;color:#8EA5C4;margin:2px 0 0}
 .top-actions{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:6px}
-.top-actions>*{margin-left:6px;margin-bottom:4px}
-.btn{font:inherit;font-size:12px;font-weight:600;padding:7px 11px;border-radius:8px;border:1px solid #243A59;background:#111B2E;color:#E6F1FF;cursor:pointer;display:inline-block}
-.btn:active{opacity:.8}
+.top-actions>*{margin-right:6px;margin-bottom:4px}
+.top-actions>*:last-child{margin-right:0}
+
+/* Buttons */
+.btn{font:inherit;font-size:12px;font-weight:600;padding:8px 12px;min-height:36px;border-radius:10px;border:1px solid #243A59;background:#111B2E;color:#E6F1FF;cursor:pointer;display:inline-block;text-align:center}
+.btn:active{opacity:.78}
 .btn-accent{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
 .btn-blue{background:#0284C7;border-color:#38BDF8;color:#FFFFFF}
 .btn-warn{background:#92400E;border-color:#D97706;color:#FFFFFF}
 .btn-danger{background:#7F1D1D;border-color:#DC2626;color:#FFFFFF}
 .btn-listening{background:#065F46;border-color:#34D399;color:#A7F3D0}
-.btn-sm{padding:5px 9px;font-size:11px}
+.btn-sm{padding:6px 10px;min-height:32px;font-size:11px}
 
-.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 20px}
+/* Container */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 12px 20px}
 
-/* Jarvis Animated Rotating Orb Hero */
-.hero{background:-webkit-radial-gradient(50% 45%,circle,#10253D 0%,#09101B 70%);background:radial-gradient(circle at 50% 45%,#10253D 0%,#09101B 70%);border:1px solid #1B314E;border-radius:16px;padding:18px 16px;margin-bottom:16px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
-.orb-wrap{width:170px;height:170px;position:relative;margin:4px auto 10px;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
-.orb-ring{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;border:2px solid transparent}
-.orb-r1{border-top-color:#38BDF8;border-right-color:rgba(56,189,248,.35);-webkit-animation:spinCw 9s linear infinite;animation:spinCw 9s linear infinite}
-.orb-r2{top:14px;left:14px;right:14px;bottom:14px;border-bottom-color:#2DD4BF;border-left-color:rgba(45,212,191,.45);border-style:dashed;-webkit-animation:spinCcw 6s linear infinite;animation:spinCcw 6s linear infinite}
-.orb-r3{top:28px;left:28px;right:28px;bottom:28px;border-top-color:#7DF9FF;border-bottom-color:#0EA5E9;-webkit-animation:spinCw 3.5s linear infinite;animation:spinCw 3.5s linear infinite}
-.orb-core{position:absolute;top:44px;left:44px;right:44px;bottom:44px;border-radius:50%;background:-webkit-radial-gradient(center,circle,#7DF9FF 0%,#0EA5E9 45%,#082F49 100%);background:radial-gradient(circle,#7DF9FF 0%,#0EA5E9 45%,#082F49 100%);box-shadow:0 0 28px rgba(56,189,248,.65);display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;text-align:center;font-weight:700;font-size:12px;letter-spacing:.12em;color:#041320}
-.orb-wrap.speaking .orb-core{-webkit-animation:pulseCore .9s ease-in-out infinite;animation:pulseCore .9s ease-in-out infinite;box-shadow:0 0 42px rgba(45,212,191,.95)}
-.orb-wrap.awake .orb-core{background:-webkit-radial-gradient(center,circle,#A7F3D0 0%,#10B981 45%,#064E3B 100%);background:radial-gradient(circle,#A7F3D0 0%,#10B981 45%,#064E3B 100%);box-shadow:0 0 42px rgba(52,211,153,.9)}
-.orb-wrap.thinking .orb-r3{-webkit-animation:spinCw 1s linear infinite;animation:spinCw 1s linear infinite}
-@-webkit-keyframes spinCw{from{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(360deg)}}
-@keyframes spinCw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@-webkit-keyframes spinCcw{from{-webkit-transform:rotate(360deg)}to{-webkit-transform:rotate(0deg)}}
-@keyframes spinCcw{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
-@-webkit-keyframes pulseCore{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.09)}}
-@keyframes pulseCore{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+/* Dashboard Widget Row (Relogio + Status da Casa + Falar) */
+.widget-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px 12px}
+.w-col-clock{width:28%;padding:0 5px 10px}
+.w-col-status{width:26%;padding:0 5px 10px}
+.w-col-voice{width:46%;padding:0 5px 10px}
+@media (max-width:900px){
+  .w-col-clock{width:50%}
+  .w-col-status{width:50%}
+  .w-col-voice{width:100%}
+}
+@media (max-width:520px){
+  .w-col-clock,.w-col-status,.w-col-voice{width:100%}
+}
 
-.hero-info{-webkit-flex:1;flex:1;min-width:260px;padding-left:16px}
-@media (max-width:600px){.hero-info{padding-left:0;margin-top:8px}}
-.hero-status{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#2DD4BF;font-weight:700;margin-bottom:4px}
-.hero-reply{font-size:15px;color:#F0F7FF;background:rgba(15,28,46,.85);border:1px solid #223B5E;border-radius:12px;padding:12px 14px;min-height:66px;white-space:pre-line}
-.hero-bar{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px}
-.hero-bar>*{margin-right:8px;margin-bottom:6px}
+.w-card{background:#0D1524;border:1px solid #1C2E49;border-radius:14px;padding:14px;height:100%}
+.w-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7DF9FF;font-weight:700;margin:0 0 6px}
+
+/* Clock Widget */
+.clock-time{font-size:38px;font-weight:700;letter-spacing:-.02em;color:#FFFFFF;line-height:1.05;font-variant-numeric:tabular-nums}
+.clock-date{font-size:13px;color:#9FB4D0;margin-top:4px}
+.clock-greet{font-size:12px;color:#2DD4BF;font-weight:600;margin-top:8px}
+
+/* House Status Widget */
+.hs-big{font-size:26px;font-weight:700;color:#FFFFFF;line-height:1.15}
+.hs-big span{color:#2DD4BF}
+.hs-list{margin-top:8px}
+.hs-item{font-size:12px;color:#B9CBE3;margin-top:4px;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between}
+.hs-item b{color:#E6F1FF}
+.hs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748B;margin-right:6px;vertical-align:middle}
+.hs-dot.ok{background:#34D399}
+
+/* Voice / Assistant Widget */
+.orb-wrap{display:inline-block;cursor:pointer;vertical-align:middle;margin-right:8px}
+.orb-core{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #38BDF8;background:#0C223B;color:#7DF9FF;font-size:11px;font-weight:700;letter-spacing:.08em}
+.orb-wrap.awake .orb-core{background:#064E3B;border-color:#34D399;color:#A7F3D0}
+.orb-wrap.speaking .orb-core{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
+.orb-wrap.thinking .orb-core{background:#92400E;border-color:#FBBF24;color:#FEF3C7}
+.hero-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:8px}
+.hero-status{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#2DD4BF;font-weight:700}
+.hero-reply{font-size:13px;color:#F0F7FF;background:#09101B;border:1px solid #1E3250;border-radius:10px;padding:9px 11px;min-height:48px;max-height:110px;overflow-y:auto;-webkit-overflow-scrolling:touch;white-space:pre-line;margin-bottom:10px}
+.hero-bar{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.hero-bar>*{margin-right:6px;margin-bottom:6px}
+.btn-falar{background:#0284C7;border:2px solid #38BDF8;color:#FFFFFF;font-size:15px;font-weight:700;padding:10px 18px;min-height:46px;border-radius:12px;cursor:pointer;display:inline-block}
+.btn-falar:active{background:#0369A1}
 
 /* KPI Tiles */
-.tiles{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px 14px}
+.tiles{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px 10px}
 .tile-col{width:25%;padding:0 5px;margin-bottom:10px}
 @media (max-width:860px){.tile-col{width:50%}}
-.tile{background:#0E1624;border:1px solid #1C2D47;border-radius:12px;padding:12px;height:100%}
-.tile span{color:#8EA5C4;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-.tile b{display:block;font-size:20px;font-weight:700;margin-top:4px;color:#FFFFFF}
-.tile small{display:block;font-size:11px;color:#7C93B2;margin-top:2px}
+.tile{background:#0E1624;border:1px solid #1C2D47;border-radius:14px;padding:12px;height:100%}
+.tile span{color:#8EA5C4;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tile b{display:block;font-size:21px;font-weight:700;margin-top:4px;color:#FFFFFF}
+.tile small{display:block;font-size:11px;color:#7C93B2;margin-top:3px}
 
 /* Section tabs */
-.nav-tabs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:14px}
-.nav-tab{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid #1E324F;background:#0E1624;color:#9FB4D0;cursor:pointer;margin-right:8px;margin-bottom:8px}
+.nav-tabs{display:-webkit-flex;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:12px;padding-bottom:2px}
+.nav-tab{font:inherit;font-size:12px;font-weight:700;padding:9px 14px;min-height:38px;border-radius:10px;border:1px solid #1E324F;background:#0E1624;color:#9FB4D0;cursor:pointer;margin-right:7px;white-space:nowrap;-webkit-flex-shrink:0;flex-shrink:0}
 .nav-tab.active{background:#0EA5E9;border-color:#38BDF8;color:#041320}
 
-/* Filter chips inside panels */
-.filter-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:12px}
-.fchip{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid #253B5B;background:#121D30;color:#CBD5E1;cursor:pointer;margin-right:6px;margin-bottom:6px}
+/* Filter chips */
+.filter-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:10px}
+.fchip{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;min-height:34px;border-radius:999px;border:1px solid #253B5B;background:#121D30;color:#CBD5E1;cursor:pointer;margin-right:6px;margin-bottom:6px}
 .fchip.active{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
 
-/* Cards Grid (Flexbox compatible with iOS 12) */
-.grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -7px}
-.col-6{width:50%;padding:0 7px;margin-bottom:14px}
-.col-12{width:100%;padding:0 7px;margin-bottom:14px}
+/* Cards Grid (Flexbox iOS 12 safe) */
+.grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
+.col-6{width:50%;padding:0 6px;margin-bottom:12px}
+.col-12{width:100%;padding:0 6px;margin-bottom:12px}
 @media (max-width:820px){.col-6{width:100%}}
 
-.panel{background:#0E1624;border:1px solid #1C2D47;border-radius:14px;padding:14px}
-.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7DF9FF;margin:0 0 12px;font-weight:700}
+.panel{background:#0E1624;border:1px solid #1C2D47;border-radius:14px;padding:13px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7DF9FF;margin:0 0 10px;font-weight:700}
 .row{padding:9px 0;border-bottom:1px solid #1A2940;font-size:13px}
 .row:last-child{border-bottom:0}
 .flex-between{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
@@ -95,11 +120,11 @@ a{color:#4CE0D2;text-decoration:none}
 .tag.cyan{background:rgba(14,165,233,.2);color:#38BDF8}
 
 /* Restaurant & Movie Cards */
-.rest-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
-.rest-col{width:50%;padding:0 6px;margin-bottom:12px}
+.rest-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px}
+.rest-col{width:50%;padding:0 5px;margin-bottom:10px}
 @media (max-width:680px){.rest-col{width:100%}}
 .rest-card{background:#121E31;border:1px solid #223756;border-radius:12px;overflow:hidden;height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between}
-.rest-img{width:100%;height:130px;object-fit:cover;display:block;background:#0A111D}
+.rest-img{width:100%;height:120px;object-fit:cover;display:block;background:#0A111D}
 .rest-body{padding:11px 12px}
 .rest-title{font-size:15px;font-weight:700;color:#FFFFFF;margin:0 0 4px}
 .rest-meta{font-size:12px;color:#93AAC7;margin-bottom:6px;line-height:1.4}
@@ -108,43 +133,75 @@ a{color:#4CE0D2;text-decoration:none}
 .rest-links a{display:inline-block;margin-right:6px;margin-bottom:5px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;background:#1B2E4B;color:#7DF9FF;border:1px solid #2A436B}
 .rest-links a.rota{background:#0284C7;border-color:#38BDF8;color:#FFFFFF}
 
-/* Smart Home Cards */
-.home-card{background:#121E31;border:1px solid #223756;border-radius:12px;padding:12px;margin-bottom:10px}
-.home-card:last-child{margin-bottom:0}
-.home-ctrl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:8px}
-.home-ctrl>*{margin-right:8px;margin-bottom:4px}
+/* Smart Home Widgets (14 devices) */
+.sh-status{font-size:11px;color:#8EA5C4;margin:-2px 0 8px}
+.sh-status.ok{color:#34D399}
+.sh-group-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7DF9FF;margin:10px 0 6px}
+.sh-group-title:first-child{margin-top:2px}
+.sh-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
+.sh-col{width:50%;padding:0 4px 8px}
+@media (max-width:440px){.sh-col{width:100%}}
+.sh-card{background:#0D1526;border:1px solid #1E3250;border-radius:12px;padding:10px;min-height:76px;position:relative}
+.sh-card.clickable{cursor:pointer}
+.sh-card.on{background:#102736;border-color:#14B8A6}
+.sh-card-top{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-start;align-items:flex-start}
+.sh-name{font-size:13px;font-weight:700;color:#E6F1FF;padding-right:6px;line-height:1.25}
+.sh-meta{font-size:11px;color:#8EA5C4;margin-top:3px;min-height:15px}
+.sh-card.on .sh-meta{color:#A7F3D0}
+.sh-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid rgba(255,255,255,.35)}
+.sh-toggle{font:inherit;font-size:11px;font-weight:700;padding:7px 12px;min-height:34px;border-radius:999px;border:1px solid #2A4060;background:#162238;color:#C5D5EA;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
+.sh-toggle.on{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
+.sh-hint{font-size:10px;color:#667E9E;margin-top:4px}
+.sh-preview-bar{height:12px;border-radius:999px;margin:8px 0 12px;border:1px solid rgba(255,255,255,.15);background:#FFE4B5}
+.sh-slider-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:8px 0}
+.sh-slider-row input[type=range]{-webkit-flex:1;flex:1;margin:0 10px}
+.sh-temp-ctrl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:8px 0 10px}
+.sh-temp-btn{width:48px;height:48px;border-radius:50%;border:1px solid #2D476C;background:#132038;color:#E6F1FF;font-size:22px;font-weight:700;cursor:pointer}
+.sh-temp-num{font-size:38px;font-weight:700;color:#7DF9FF;min-width:110px;text-align:center}
+.sh-swatches{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:8px -4px}
+.sh-swatch{width:34px;height:34px;border-radius:50%;margin:4px;border:2px solid rgba(255,255,255,.22);cursor:pointer;padding:0}
+.sh-swatch.active{border-color:#FFFFFF;border-width:3px}
+.sh-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px -3px}
+.sh-pill{font:inherit;font-size:12px;font-weight:600;padding:8px 12px;margin:3px;border-radius:8px;border:1px solid #284062;background:#111C30;color:#D3E3F7;cursor:pointer}
+.sh-pill.active{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
+.sh-modal-title{margin:0 0 4px;font-size:17px;color:#7DF9FF}
+.sh-modal-sub{font-size:12px;color:#8EA5C4;margin:0 0 12px}
 
 /* Shopping footer */
 .shop-footer{margin-top:12px;padding-top:10px;border-top:1px solid #1A2940;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center}
-.shop-footer-info{font-size:11px;color:#8EA5C4;margin-bottom:6px}
+.shop-footer-info{font-size:11px;color:#8EA5C4;margin-bottom:6px;word-break:break-word}
 
 /* Inputs */
-input[type=text],input[type=number],select.inp,textarea{width:100%;padding:8px 10px;border:1px solid #273F61;border-radius:8px;background:#09101B;color:#FFFFFF;font:inherit;font-size:13px}
+input[type=text],input[type=number],select.inp,textarea{width:100%;padding:9px 10px;border:1px solid #273F61;border-radius:8px;background:#09101B;color:#FFFFFF;font:inherit;font-size:14px}
 input[type=number].num-sm{width:64px;padding:5px 6px}
 
-/* Car Mode Overlay */
+/* Car Mode */
 body.car-mode .wrap{max-width:780px}
-body.car-mode .btn,body.car-mode .chip{padding:12px 16px;font-size:15px}
-body.car-mode .hero-reply{font-size:18px;line-height:1.5}
+body.car-mode .btn,body.car-mode .chip,body.car-mode .sh-toggle{padding:12px 16px;font-size:15px}
+body.car-mode .hero-reply{font-size:17px;line-height:1.5}
+body.car-mode .btn-falar{font-size:18px;padding:14px 22px}
 
 /* Bottom Dock */
-.dock{position:fixed;left:0;right:0;bottom:0;background:#0B111C;border-top:1px solid #1B2E49;padding:10px 14px calc(10px + constant(safe-area-inset-bottom));padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:50}
-.chips{display:-webkit-flex;display:flex;overflow-x:auto;max-width:1180px;margin:0 auto 8px;-webkit-overflow-scrolling:touch}
-.chip{font-size:12px;font-weight:600;padding:6px 11px;background:#121D30;color:#D6E6FA;border:1px solid #253B5B;white-space:nowrap;border-radius:999px;cursor:pointer;margin-right:6px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#0B111C;border-top:1px solid #1B2E49;padding:8px 12px calc(10px + constant(safe-area-inset-bottom));padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:50}
+.chips{display:-webkit-flex;display:flex;overflow-x:auto;max-width:1180px;margin:0 auto 7px;-webkit-overflow-scrolling:touch}
+.chip{font-size:12px;font-weight:600;padding:6px 11px;background:#121D30;color:#D6E6FA;border:1px solid #253B5B;white-space:nowrap;border-radius:999px;cursor:pointer;margin-right:6px;-webkit-flex-shrink:0;flex-shrink:0}
 .composer{display:-webkit-flex;display:flex;max-width:1180px;margin:0 auto;-webkit-align-items:center;align-items:center}
-.composer textarea{-webkit-flex:1;flex:1;resize:none;height:40px;margin-right:8px}
+.composer textarea{-webkit-flex:1;flex:1;resize:none;height:44px;margin-right:6px}
+.dock-falar{height:44px;padding:0 14px;border-radius:10px;border:2px solid #38BDF8;background:#0284C7;color:#FFFFFF;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-right:6px;-webkit-flex-shrink:0;flex-shrink:0}
+.dock-falar:active{background:#0369A1}
+.dock-send{height:44px;padding:0 16px;font-size:14px;-webkit-flex-shrink:0;flex-shrink:0}
 .empty{color:#8EA5C4;font-size:13px;margin:0}
 
-/* Modal (substitui alert/prompt para iOS 12) */
-.modal-bg{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(3,7,18,.86);z-index:200;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:16px}
+/* Modal (iOS 12 compatible) */
+.modal-bg{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(3,7,18,.88);z-index:200;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:14px}
 .modal-bg.open{display:-webkit-flex;display:flex}
-.modal-box{width:100%;max-width:480px;max-height:90%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0E1624;border:1px solid #274469;border-radius:14px;padding:18px}
+.modal-box{width:100%;max-width:480px;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0E1624;border:1px solid #274469;border-radius:14px;padding:16px}
 .modal-box h3{margin:0 0 12px;font-size:16px;color:#7DF9FF}
 .m-field{margin-bottom:12px}
 .m-field label{display:block;font-size:12px;color:#8EA5C4;margin-bottom:4px;font-weight:600}
 
 /* Toast */
-.toast{display:none;position:fixed;bottom:118px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#0F1E33;border:1px solid #38BDF8;color:#F0F7FF;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:600;z-index:300;max-width:92%;text-align:center}
+.toast{display:none;position:fixed;bottom:128px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#0F1E33;border:1px solid #38BDF8;color:#F0F7FF;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:600;z-index:300;max-width:92%;text-align:center}
 
 /* Apple Pay mode */
 .ap-wrap{max-width:460px;margin:0 auto;padding:24px 14px 40px;display:none}
@@ -154,40 +211,194 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
 .ap-pill{-webkit-flex:1;flex:1;min-width:95px;padding:9px 10px;border-radius:8px;border:1px solid #273F61;background:#09101B;color:#E6F1FF;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:center;margin-right:6px;margin-bottom:6px}
 .ap-pill.active{background:#0D9488;border-color:#14B8A6;color:#FFFFFF}
 
-/* Casa Inteligente v2 (iOS 12 compatible) */
-.sh-status{font-size:11px;color:#8EA5C4;margin:-4px 0 10px}
-.sh-status.ok{color:#34D399}
-.sh-group-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7DF9FF;margin:12px 0 6px}
-.sh-group-title:first-child{margin-top:2px}
-.sh-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
-.sh-col{width:50%;padding:0 4px 8px}
-@media (max-width:420px){.sh-col{width:100%}}
-.sh-card{background:#0D1526;border:1px solid #1E3250;border-radius:12px;padding:10px 10px 9px;min-height:76px;position:relative;-webkit-transition:border-color .15s,background .15s;transition:border-color .15s,background .15s}
-.sh-card.clickable{cursor:pointer}
-.sh-card.on{background:#102235;border-color:#14B8A6}
-.sh-card-top{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-start;align-items:flex-start}
-.sh-name{font-size:13px;font-weight:700;color:#E6F1FF;padding-right:6px;line-height:1.25}
-.sh-meta{font-size:11px;color:#8EA5C4;margin-top:3px;min-height:15px}
-.sh-card.on .sh-meta{color:#A7F3D0}
-.sh-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid rgba(255,255,255,.35)}
-.sh-toggle{font:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #2A4060;background:#162238;color:#9FB3CC;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
-.sh-toggle.on{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
-.sh-hint{font-size:10px;color:#5D7494;margin-top:4px}
-.sh-preview-bar{height:12px;border-radius:999px;margin:8px 0 12px;border:1px solid rgba(255,255,255,.15);background:#FFE4B5}
-.sh-slider-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:8px 0}
-.sh-slider-row input[type=range]{-webkit-flex:1;flex:1;margin:0 10px}
-.sh-big-val{font-size:28px;font-weight:700;color:#7DF9FF;text-align:center;margin:6px 0}
-.sh-temp-ctrl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:8px 0 10px}
-.sh-temp-btn{width:46px;height:46px;border-radius:50%;border:1px solid #2D476C;background:#132038;color:#E6F1FF;font-size:22px;font-weight:700;cursor:pointer}
-.sh-temp-num{font-size:38px;font-weight:700;color:#7DF9FF;min-width:110px;text-align:center}
-.sh-swatches{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:8px -4px}
-.sh-swatch{width:32px;height:32px;border-radius:50%;margin:4px;border:2px solid rgba(255,255,255,.22);cursor:pointer;padding:0}
-.sh-swatch.active{border-color:#FFFFFF;box-shadow:0 0 0 2px #14B8A6}
-.sh-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px -3px}
-.sh-pill{font:inherit;font-size:12px;font-weight:600;padding:7px 11px;margin:3px;border-radius:8px;border:1px solid #284062;background:#111C30;color:#D3E3F7;cursor:pointer}
-.sh-pill.active{background:#0D9488;border-color:#2DD4BF;color:#FFFFFF}
-.sh-modal-title{margin:0 0 4px;font-size:17px;color:#7DF9FF}
-.sh-modal-sub{font-size:12px;color:#8EA5C4;margin:0 0 12px}
+/* Next Calendar Event in Clock Widget */
+.clock-event{margin-top:9px;padding-top:8px;border-top:1px solid #1C2E49;font-size:12px;color:#C8DCF5;line-height:1.35}
+.clock-event b{color:#7DF9FF}
+.clock-event.empty{color:#7C93B2}
+
+/* Clima Widget (Lourdes, BH) */
+.wx-card{cursor:pointer}
+.wx-top{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between}
+.wx-temp{font-size:36px;font-weight:700;color:#FFFFFF;line-height:1.05}
+.wx-cond{font-size:13px;font-weight:600;color:#7DF9FF;margin-top:4px}
+.wx-sub{font-size:12px;color:#9FB4D0;margin-top:4px;line-height:1.35}
+.wx-toggle-hint{font-size:11px;color:#2DD4BF;font-weight:600;margin-top:7px}
+.wx-drawer{display:none;margin-top:10px;padding-top:9px;border-top:1px solid #1C2E49}
+.wx-drawer.open{display:block}
+.wx-metrics{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px 8px}
+.wx-m{width:33.33%;padding:0 4px 6px}
+@media (max-width:420px){.wx-m{width:50%}}
+.wx-m-box{background:#09101B;border:1px solid #1A2B45;border-radius:8px;padding:6px 8px}
+.wx-m-box span{display:block;font-size:10px;color:#7C93B2;text-transform:uppercase}
+.wx-m-box b{display:block;font-size:12px;color:#E6F1FF;margin-top:2px}
+.wx-hours{display:-webkit-flex;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.wx-h{min-width:54px;background:#09101B;border:1px solid #1A2B45;border-radius:8px;padding:6px 5px;text-align:center;margin-right:6px;-webkit-flex-shrink:0;flex-shrink:0}
+.wx-h-t{font-size:10px;color:#8EA5C4}
+.wx-h-v{font-size:13px;font-weight:700;color:#FFFFFF;margin:2px 0}
+.wx-h-r{font-size:10px;color:#38BDF8}
+
+/* Split (Divisao Multipla) */
+.sp-box{background:#09101B;border:1px solid #1E3250;border-radius:12px;padding:11px;margin-bottom:12px}
+.sp-head{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:8px}
+.sp-rem{font-size:13px;font-weight:700}
+.sp-rem.ok{color:#34D399}
+.sp-rem.warn{color:#FBBF24}
+.sp-rem.bad{color:#F87171}
+.sp-row{background:#0D1524;border:1px solid #1C2E49;border-radius:10px;padding:8px;margin-bottom:8px}
+.sp-row-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.sp-row-top input.sp-pessoa{-webkit-flex:1;flex:1;margin-right:6px}
+.sp-row-top input.sp-valor{width:96px;margin-right:6px}
+.sp-sugs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:6px}
+.sp-sug{font:inherit;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid #253B5B;background:#121D30;color:#CBD5E1;cursor:pointer;margin-right:5px;margin-bottom:3px}
+.sp-sug:active{background:#0D9488;color:#FFFFFF}
+.sp-actions{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:6px}
+.sp-actions>*{margin-right:6px;margin-bottom:6px}
+.sp-preview-line{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1A2940;font-size:13px}
+.sp-preview-line:last-child{border-bottom:0}
+
+/* Ultra-lightweight overrides for iPad Air 1 / iOS 12 */
+body.low-power *{box-shadow:none!important;text-shadow:none!important}
+@media (max-width:600px){
+  .topbar{padding:9px 12px}
+  .clock-time{font-size:32px}
+  .tile b{font-size:18px}
+  .dock-falar{padding:0 10px;font-size:13px}
+  .dock-send{padding:0 12px;font-size:13px}
+}
+
+/* === BLOCO D: DIRECAO VISUAL FUTURISTA LEVE + MODO NOITE + MODO VISITA === */
+html,body{background:#05080F!important;color:#EAF2FF!important}
+.topbar,.dock{background:#080D17!important;border-color:#1F2E47!important}
+.brand-sub,.tile small,.sh-hint,.rest-meta,.wx-sub,.empty,.shop-footer-info{color:#8FA3C0!important;font-size:12px!important}
+.w-card,.panel,.tile,.modal-box{background:#0C1320!important;border-color:#1F2E47!important}
+.clock-time{font-size:56px!important;line-height:1!important}
+.wx-temp{font-size:40px!important;line-height:1.05!important}
+.btn,.sh-toggle,.nav-tab,.fchip,.ap-pill,.sh-pill,.dock-falar,.dock-send,.chip{min-height:44px!important;font-size:13px}
+.btn:active,.sh-toggle:active,.nav-tab:active,.fchip:active,.ap-pill:active,.sh-pill:active,.dock-falar:active,.dock-send:active,.chip:active,.btn-falar:active{-webkit-transform:scale(.96);transform:scale(.96)}
+
+/* Smart home 4 colunas no iPad / telas >= 800px */
+@media (min-width:800px){.sh-col{width:25%!important}}
+.sh-card{background:#0C1320!important;border:1px solid #1F2E47!important;border-left:5px solid #1F2E47!important;padding:12px!important}
+.sh-name{font-size:15px!important;color:#EAF2FF!important}
+.sh-meta{font-size:13px!important;color:#8FA3C0!important}
+.sh-card.on.sh-type-ac{border-left:5px solid #3DDCFF!important;border-color:#3DDCFF!important;background:#0D2A38!important}
+.sh-card.on.sh-type-ac .sh-meta{color:#A8EEFF!important}
+.sh-card.on.sh-type-light{border-left:5px solid #FFC266!important;border-color:#FFC266!important;background:#2E230F!important}
+.sh-card.on.sh-type-light .sh-meta{color:#FFE2B0!important}
+.sh-card.on.sh-type-other,.sh-card.on.sh-type-roborock,.sh-card.on.sh-type-switch{border-left:5px solid #5EE6A8!important;border-color:#5EE6A8!important;background:#0F2B22!important}
+.sh-card.on.sh-type-other .sh-meta,.sh-card.on.sh-type-roborock .sh-meta,.sh-card.on.sh-type-switch .sh-meta{color:#B8F7D9!important}
+.sh-on-dot{color:#5EE6A8;font-weight:700;margin-right:3px}
+.sh-card.on.sh-type-ac .sh-on-dot{color:#3DDCFF}
+.sh-card.on.sh-type-light .sh-on-dot{color:#FFC266}
+.sh-unconfirmed{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(255,107,107,.18);border:1px solid #FF6B6B;color:#FF6B6B;font-size:12px;font-weight:700}
+.tag.bad,.sp-rem.bad{color:#FF6B6B!important}
+.btn-danger{border-color:#FF6B6B!important}
+.tile small,.tag,.w-label,.panel h2,.sh-group-title,.sh-status,.wx-m-box span,.wx-h-t,.wx-h-r,.wx-toggle-hint,.clock-event,.ap-field label,.m-field label,.sp-sug{font-size:12px!important}
+
+/* Modo Noite (22h-7h) via classe no <html> */
+html.night::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:#000000;opacity:.4;pointer-events:none;z-index:999}
+
+/* Modo Visita via classe no <html> */
+html.visita .tiles,
+html.visita [data-sec="financas"],
+html.visita [data-sec="ufmg"],
+html.visita .chips{display:none!important}
+html.visita .btn-visita{background:#92400E!important;border-color:#FBBF24!important;color:#FFFFFF!important}
+
+@media (max-width:600px){
+  .clock-time{font-size:44px!important}
+  .wx-temp{font-size:34px!important}
+}
+
+/* === V5: TEMA LACA & FELTRO === */
+html,body{background:#0F0B0A!important;color:#F2E8D5!important}
+.topbar,.dock{background:#150F0D!important;border-color:#4A2F22!important}
+.w-card,.panel,.tile,.modal-box,.rest-card,.sp-box,.sp-row,.wx-m-box,.wx-h{background:#1C1412!important;border-color:#4A2F22!important;color:#F2E8D5!important}
+.brand-title,.panel h2,.w-label,.sh-group-title,.sh-modal-title,.clock-time,.sala-title,#porta-clock{font-family:"Playfair Display",Georgia,serif!important;font-weight:600!important}
+.brand-title,.panel h2,.w-label,.sh-group-title,.sh-modal-title,.hero-status,.clock-greet,.wx-cond,.wx-toggle-hint,.wx-h-r,.rest-links a{color:#C9A15A!important}
+.brand-sub,.tile small,.sh-hint,.rest-meta,.wx-sub,.empty,.shop-footer-info,.clock-date,.wx-m-box span,.wx-h-t,.ap-field label,.m-field label{color:#B9A58C!important}
+.clock-time,.wx-temp,.tile b,.rest-title,.sh-name,.wx-m-box b,.wx-h-v,.hero-reply{color:#F2E8D5!important}
+a{color:#C9A15A}
+.hero-reply,.wx-m-box,.wx-h,input[type=text],input[type=number],input[type=password],select.inp,textarea{background:#0F0B0A!important;border-color:#4A2F22!important;color:#F2E8D5!important}
+.btn,.chip,.fchip,.nav-tab,.ap-pill,.sh-pill,.sp-sug{background:#231815!important;border-color:#4A2F22!important;color:#F2E8D5!important}
+.btn-accent,.btn-falar,.dock-falar,.nav-tab.active,.fchip.active,.ap-pill.active,.sh-pill.active,.sh-toggle.on{background:#9E1B32!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.btn-blue,.rest-links a.rota{background:#3A261E!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.btn-warn{background:#5C3E18!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.btn-danger{background:#6E1423!important;border-color:#9E1B32!important;color:#F2E8D5!important}
+.btn-listening{background:#2F2312!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.orb-core{background:#1C1412!important;border-color:#C9A15A!important;color:#C9A15A!important}
+.orb-wrap.speaking .orb-core,.orb-wrap.awake .orb-core{background:#9E1B32!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.tag{background:#2A1D18!important;color:#F2E8D5!important;border:1px solid #4A2F22}
+.tag.ok{background:rgba(201,161,90,.18)!important;color:#F2E8D5!important;border-color:#C9A15A!important}
+.tag.cyan{background:rgba(201,161,90,.14)!important;color:#C9A15A!important;border-color:#4A2F22!important}
+.tag.warn{background:rgba(201,161,90,.22)!important;color:#F2E8D5!important;border-color:#C9A15A!important}
+.tag.bad{background:#9E1B32!important;color:#F2E8D5!important;border-color:#C9A15A!important}
+.sh-card{background:#1C1412!important;border-color:#4A2F22!important;border-left:5px solid #4A2F22!important}
+.sh-card.on.sh-type-ac{border-left:5px solid #C9A15A!important;border-color:#C9A15A!important;background:#2A1F18!important}
+.sh-card.on.sh-type-light{border-left:5px solid #C9A15A!important;border-color:#C9A15A!important;background:#302315!important}
+.sh-card.on.sh-type-other,.sh-card.on.sh-type-roborock,.sh-card.on.sh-type-switch{border-left:5px solid #9E1B32!important;border-color:#9E1B32!important;background:#2B1418!important}
+.sh-on-dot{color:#C9A15A!important}
+.sh-unconfirmed{background:#9E1B32!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.toast{background:#1C1412!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+.row,.clock-event,.wx-drawer,.shop-footer,.sp-preview-line{border-color:#4A2F22!important}
+.clock-event b{color:#C9A15A!important}
+#token-banner{background:#1C1412!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+
+/* Filete carmesim horizontal */
+.filete-carmesim{height:8px;width:100%;background:#9E1B32;border-top:1px solid #4A2F22;border-bottom:1px solid #4A2F22;margin:0 0 12px;border-radius:2px}
+
+/* Perfil Sala · Piano */
+#sala-panel{display:none;margin-bottom:14px}
+html.perfil-sala #sala-panel{display:block}
+html.perfil-sala .tiles,
+html.perfil-sala [data-sec="financas"],
+html.perfil-sala [data-sec="ufmg"],
+html.perfil-sala [data-tab="financas"],
+html.perfil-sala [data-tab="ufmg"]{display:none!important}
+html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!important;color:#F2E8D5!important}
+
+.sala-head{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:10px}
+.sala-title{font-size:18px;color:#C9A15A;margin:0}
+.sala-sub{font-size:12px;color:#B9A58C}
+
+/* 4 teclas de marfim (rotinas da sala) */
+.piano-keys{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px 10px}
+.piano-key-col{width:25%;padding:0 5px 8px}
+@media (max-width:700px){.piano-key-col{width:50%}}
+.piano-key{width:100%;min-height:76px;padding:14px 10px;border-radius:10px 10px 14px 14px;border:1px solid #B9A58C;border-bottom:6px solid #C9A15A;background:#F2E8D5;color:#1A1110;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:center}
+.piano-key small{display:block;font-size:12px;font-weight:400;color:#4A2F22;margin-top:4px}
+.piano-key:active{-webkit-transform:scale(.97);transform:scale(.97);background:#E6D7BE}
+
+/* Barra de atalhos rapidos da sala */
+.sala-shortcuts{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px 12px}
+.sala-sc-btn{-webkit-flex:1;flex:1;min-width:130px;margin:0 4px 6px}
+
+/* Metronomo (sem diapasao 440 Hz) */
+.metro-box{background:#150F0D;border:1px solid #4A2F22;border-radius:12px;padding:12px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+.metro-left{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:6px}
+.metro-dot{width:22px;height:22px;border-radius:50%;background:#2A1D18;border:2px solid #4A2F22;margin-right:10px;-webkit-transition:background .08s,border-color .08s;transition:background .08s,border-color .08s}
+.metro-dot.beat{background:#9E1B32;border-color:#F2E8D5}
+.metro-dot.accent{background:#C9A15A;border-color:#F2E8D5}
+.metro-bpm{font-size:28px;font-weight:700;color:#F2E8D5;min-width:62px;text-align:center}
+.metro-lbl{font-size:12px;color:#B9A58C;margin-right:8px}
+.metro-ctrl{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.metro-ctrl>*{margin-right:6px;margin-bottom:4px}
+.metro-ctrl>*:last-child{margin-right:0}
+.metro-sel{width:auto!important;min-height:44px;padding:6px 10px}
+
+/* Porta-Retrato (#porta) */
+#porta{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:#0F0B0A;z-index:1200;-webkit-flex-direction:column;flex-direction:column;padding:14px}
+#porta.open{display:-webkit-flex;display:flex}
+.porta-frame{-webkit-flex:1;flex:1;border:1px solid #C9A15A;border-radius:6px;position:relative;overflow:hidden;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:#0F0B0A;min-height:120px}
+#porta-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:0;-webkit-transition:opacity .7s ease;transition:opacity .7s ease}
+#porta-img.visible{opacity:1}
+#porta-empty{text-align:center;color:#B9A58C;font-size:15px;padding:20px;max-width:420px;line-height:1.5}
+#porta-empty b{display:block;color:#C9A15A;font-family:"Playfair Display",Georgia,serif;font-size:22px;margin-bottom:6px;font-weight:600}
+.porta-bar{margin-top:10px}
+.porta-info{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline;padding:6px 2px 0}
+#porta-clock{font-size:40px;color:#F2E8D5;line-height:1}
+#porta-wx{font-size:16px;color:#C9A15A;font-weight:600;text-align:right}
+#porta-date{font-size:12px;color:#B9A58C;margin-top:2px}
 
 </style>
 </head>
@@ -235,14 +446,26 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
       <div class="ap-field">
         <label>Quem fez a compra?</label>
         <div class="ap-pills">
-          <button type="button" class="ap-pill active" onclick="selecionarQuem('David',this)">Eu (100% limite)</button>
-          <button type="button" class="ap-pill" onclick="selecionarQuem('amor',this)">Amor (50%)</button>
-          <button type="button" class="ap-pill" onclick="selecionarQuem('outro',this)">Outra pessoa</button>
+          <button type="button" class="ap-pill active" data-quem="David" onclick="selecionarQuem('David',this)">Eu (100% limite)</button>
+          <button type="button" class="ap-pill" data-quem="amor" onclick="selecionarQuem('amor',this)">Amor (50%)</button>
+          <button type="button" class="ap-pill" data-quem="outro" onclick="selecionarQuem('outro',this)">Outra pessoa</button>
+          <button type="button" class="ap-pill" data-quem="dividir" onclick="selecionarQuem('dividir',this)">Dividir (várias)</button>
         </div>
       </div>
       <div class="ap-field" id="ap-pessoa-box" style="display:none">
         <label>Nome de quem vai te dever</label>
         <input type="text" id="ap-pessoa" placeholder="Digite o nome">
+      </div>
+      <div class="sp-box" id="ap-split-box" style="display:none">
+        <div class="sp-head">
+          <span style="font-size:12px;color:#9FB4D0">Total: <b id="sp-total-lbl">R$ 0,00</b></span>
+          <span class="sp-rem warn" id="sp-rem-lbl">Falta alocar: R$ 0,00</span>
+        </div>
+        <div id="sp-rows"></div>
+        <div class="sp-actions">
+          <button type="button" class="btn btn-blue btn-sm" onclick="spAdicionarLinha('','')">+ Adicionar pessoa</button>
+          <button type="button" class="btn btn-sm" id="sp-btn-restante" style="display:none" onclick="spJogarRestanteDavid()">Jogar restante para David</button>
+        </div>
       </div>
       <button class="btn btn-accent" id="ap-btn" type="submit" style="width:100%;padding:11px;font-size:14px">Confirmar e Registrar</button>
     </form>
@@ -257,8 +480,10 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
       <p class="brand-sub" id="sub">Sincronizando Apps Script e VM na nuvem...</p>
     </div>
     <div class="top-actions">
-      <button type="button" class="btn" id="btn-wake" onclick="toggleWakeListening()">Voz Contínua: OFF</button>
+      <button type="button" class="btn" id="btn-wake" onclick="toggleWakeListening()">Ditado: Teclado</button>
       <button type="button" class="btn" id="btn-car" onclick="toggleCarMode()">Modo Carro</button>
+      <button type="button" class="btn" id="btn-perfil" onclick="togglePerfil()">Perfil: Quarto</button>
+      <button type="button" class="btn btn-visita" id="btn-visita" onclick="toggleModoVisita()">Modo Visita</button>
       <button type="button" class="btn" id="btn-voice" onclick="toggleAutoVoice()">Voz: ON</button>
       <button type="button" class="btn" onclick="openConfig()">Config</button>
       <a class="btn" id="btn-triagem" target="_blank" rel="noopener" href="#">Triagem (<span id="tri-count">0</span>)</a>
@@ -267,38 +492,170 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
   </div>
 
   <div class="wrap">
-    <section class="hero">
-      <div class="orb-wrap" id="orb" onclick="lerBriefingVoz()" title="Toque para ouvir o resumo">
-        <div class="orb-ring orb-r1"></div>
-        <div class="orb-ring orb-r2"></div>
-        <div class="orb-ring orb-r3"></div>
-        <div class="orb-core" id="orb-label">JARVIS</div>
+    <div id="token-banner" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.14);border:1px solid #FBBF24;color:#FDE68A;font-size:13px;display:none;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap"><span>Token não configurado. Relógio e Clima seguem ativos — toque em <b>Config</b> para colar seu Token do Jarvis.</span><button type="button" class="btn btn-sm" style="margin-top:4px;border-color:#FBBF24;color:#FEF3C7" onclick="openConfig()">Abrir Config</button></div>
+    <!-- PAINEL DE WIDGETS: RELÓGIO + STATUS DA CASA + ASSISTENTE / FALAR -->
+    <section class="widget-row">
+      <div class="w-col-clock">
+        <div class="w-card">
+          <div class="w-label">Agora · BH</div>
+          <div class="clock-time" id="clock-time">--:--</div>
+          <div class="clock-date" id="clock-date">Carregando data...</div>
+          <div class="clock-greet" id="clock-greet">Central Pessoal</div>
+          <div class="clock-event empty" id="clock-next-event">Sem próximos eventos hoje</div>
+        </div>
       </div>
-      <div class="hero-info">
-        <div class="hero-status" id="hero-status">Sistema Online · Central BH · Ativação: Jarvis / Alexa</div>
-        <div class="hero-reply" id="hero-reply">Toque na esfera para ouvir seu resumo rápido ou digite um comando abaixo.</div>
-        <div class="hero-bar">
-          <button type="button" class="btn btn-accent btn-sm" onclick="lerBriefingVoz()">Ouvir Resumo</button>
-          <button type="button" class="btn btn-sm" onclick="perguntarRapido('Me dê meu resumo matinal: finanças, lista de compras e sugestão de date Duo Gourmet em BH')">Briefing Completo</button>
-          <button type="button" class="btn btn-sm" onclick="focarAba('restaurantes')">Restaurantes &amp; Cinema</button>
-          <button type="button" class="btn btn-sm" onclick="focarAba('financas')">Finanças</button>
-          <button type="button" class="btn btn-sm" onclick="focarAba('casa')">Casa &amp; Compras</button>
+
+      <div class="w-col-status">
+        <div class="w-card wx-card" id="wx-card" onclick="toggleClimaDrawer()">
+          <div class="w-label">Clima · Lourdes, BH</div>
+          <div class="wx-top">
+            <div class="wx-temp" id="wx-temp">--°C</div>
+            <span class="tag cyan" id="wx-rain">Chuva --%</span>
+          </div>
+          <div class="wx-cond" id="wx-cond">Carregando clima...</div>
+          <div class="wx-sub" id="wx-feel">Sensação: --°C</div>
+          <div class="wx-toggle-hint" id="wx-hint">Toque para detalhes (6h) ▾</div>
+          <div class="wx-drawer" id="wx-drawer" onclick="event.stopPropagation()">
+            <div class="wx-metrics">
+              <div class="wx-m"><div class="wx-m-box"><span>Umidade</span><b id="wx-hum">--%</b></div></div>
+              <div class="wx-m"><div class="wx-m-box"><span>Vento</span><b id="wx-wind">-- km/h</b></div></div>
+              <div class="wx-m"><div class="wx-m-box"><span>Mín / Máx</span><b id="wx-minmax">--° / --°</b></div></div>
+            </div>
+            <div style="font-size:10px;text-transform:uppercase;color:#8EA5C4;margin-bottom:5px;font-weight:700">Próximas 6 horas</div>
+            <div class="wx-hours" id="wx-hours"></div>
+            <button type="button" class="btn btn-sm" style="width:100%;margin-top:8px" onclick="toggleClimaDrawer(false)">Recolher</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-col-voice">
+        <div class="w-card">
+          <div class="hero-top">
+            <div class="hero-status" id="hero-status">Sistema Online · Central BH · Ativação: Jarvis / Alexa</div>
+            <span class="orb-wrap" id="orb" onclick="lerBriefingVoz()" title="Toque para ouvir o resumo">
+              <span class="orb-core" id="orb-label">JARVIS</span>
+            </span>
+          </div>
+          <div class="hero-reply" id="hero-reply">Toque em Falar para ditar pelo teclado ou escolha um atalho abaixo.</div>
+          <div class="hero-bar">
+            <button type="button" class="btn-falar" id="btn-falar-big" onclick="focarComandoFalar()">Falar</button>
+            <button type="button" class="btn btn-accent btn-sm" onclick="lerBriefingVoz()">Ouvir Resumo</button>
+            <button type="button" class="btn btn-sm" onclick="perguntarRapido('Me dê meu resumo matinal: finanças, lista de compras e sugestão de date Duo Gourmet em BH')">Briefing</button>
+            <button type="button" class="btn btn-sm" onclick="focarAba('casa')">Casa</button>
+            <button type="button" class="btn btn-sm" onclick="focarAba('financas')">Finanças</button>
+            <button type="button" class="btn btn-sm" onclick="focarAba('restaurantes')">Agenda</button>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- PAINEL SALA · PIANO (TECLAS DE MARFIM + ATALHOS + METRONOMO) -->
+    <section class="panel" id="sala-panel">
+      <div class="sala-head">
+        <div>
+          <h2 class="sala-title">Sala · Piano</h2>
+          <div class="sala-sub">Rotinas rápidas da sala, atalhos e metrônomo</div>
+        </div>
+        <span class="tag ok">Amazon Fire HD 6</span>
+      </div>
+      <div class="filete-carmesim"></div>
+      <div class="piano-keys">
+        <div class="piano-key-col">
+          <button type="button" class="piano-key" onclick="executarRotinaSala('jogar')">Vamos jogar<small>Xbox · TV · Ar da sala</small></button>
+        </div>
+        <div class="piano-key-col">
+          <button type="button" class="piano-key" onclick="executarRotinaSala('parar_jogar')">Parei de jogar<small>Desliga Xbox · TV · Ar</small></button>
+        </div>
+        <div class="piano-key-col">
+          <button type="button" class="piano-key" onclick="executarRotinaSala('tv')">Ver TV<small>TV · Ar da sala</small></button>
+        </div>
+        <div class="piano-key-col">
+          <button type="button" class="piano-key" onclick="executarRotinaSala('desligar_tudo')">Desligar tudo<small>Xbox · TV · Ar da sala</small></button>
+        </div>
+      </div>
+      <div class="sala-shortcuts">
+        <button type="button" class="btn sala-sc-btn" onclick="irParaSecao('restaurantes','rest-cards')">Ver Duo Gourmet</button>
+        <button type="button" class="btn sala-sc-btn" onclick="irParaSecao('restaurantes','movie-cards')">Cinema</button>
+        <button type="button" class="btn sala-sc-btn" onclick="irParaSecao('casa','home-box')">Casa inteligente</button>
+        <button type="button" class="btn btn-accent sala-sc-btn" onclick="abrirPortaRetrato()">Porta-Retrato</button>
+      </div>
+      <div class="metro-box">
+        <div class="metro-left">
+          <div class="metro-dot" id="metro-dot"></div>
+          <div class="metro-bpm" id="metro-bpm">90</div>
+          <div class="metro-lbl">BPM</div>
+        </div>
+        <div class="metro-ctrl">
+          <button type="button" class="btn" onclick="metroAjustarBpm(-5)">−5</button>
+          <button type="button" class="btn" onclick="metroAjustarBpm(-1)">−</button>
+          <button type="button" class="btn" onclick="metroAjustarBpm(1)">+</button>
+          <button type="button" class="btn" onclick="metroAjustarBpm(5)">+5</button>
+          <button type="button" class="btn" onclick="metroTap()">Tap</button>
+          <select class="inp metro-sel" id="metro-sig" onchange="metroMudarCompasso(this.value)">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="6">6/8</option>
+          </select>
+          <button type="button" class="btn btn-accent" id="metro-play" onclick="metroToggle()">Play</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI TILES: FINANÇAS / FATURA XP / COMPRAS -->
     <section class="tiles" id="tiles"></section>
 
+    <!-- ABAS -->
     <div class="nav-tabs" id="nav-tabs">
       <button type="button" class="nav-tab active" data-tab="tudo" onclick="focarAba('tudo',this)">Tudo (Painel)</button>
-      <button type="button" class="nav-tab" data-tab="restaurantes" onclick="focarAba('restaurantes',this)">Restaurantes &amp; Cinema</button>
-      <button type="button" class="nav-tab" data-tab="financas" onclick="focarAba('financas',this)">Finanças</button>
       <button type="button" class="nav-tab" data-tab="casa" onclick="focarAba('casa',this)">Casa &amp; Compras</button>
+      <button type="button" class="nav-tab" data-tab="financas" onclick="focarAba('financas',this)">Finanças</button>
+      <button type="button" class="nav-tab" data-tab="restaurantes" onclick="focarAba('restaurantes',this)">Restaurantes &amp; Cinema</button>
       <button type="button" class="nav-tab" data-tab="ufmg" onclick="focarAba('ufmg',this)">Caixa &amp; Presentes</button>
     </div>
 
     <div class="grid">
-      <!-- RESTAURANTES DUO GOURMET BH -->
+      <!-- CASA INTELIGENTE (14 DISPOSITIVOS) -->
+      <div class="col-12 sec-blk" data-sec="casa">
+        <section class="panel">
+          <h2>Casa Inteligente (14 dispositivos)</h2>
+          <div class="sh-status" id="sh-status">Toque no botão para ligar/desligar · toque no nome para ajustar</div>
+          <div id="home-box"></div>
+        </section>
+      </div>
+
+      <!-- LISTA DE COMPRAS -->
+      <div class="col-12 sec-blk" data-sec="casa">
+        <section class="panel">
+          <h2>Lista de Compras</h2>
+          <form onsubmit="adicionarCompra(event)" style="display:-webkit-flex;display:flex;margin-bottom:10px">
+            <input type="text" id="shop-nome" placeholder="Item (ex.: Café, Whey, Fruta)" style="-webkit-flex:1;flex:1;margin-right:6px">
+            <input type="text" id="shop-qtd" placeholder="Qtd" value="1" style="width:68px;margin-right:6px">
+            <button class="btn btn-accent" type="submit">+</button>
+          </form>
+          <div id="shop-box">Carregando lista...</div>
+          <div class="shop-footer">
+            <div class="shop-footer-info">E-mails: <span id="shop-emails-label">Não configurados</span></div>
+            <div>
+              <button type="button" class="btn btn-sm" onclick="openConfig()">Editar E-mails</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="enviarListaComprasEmail()">Enviar Lista por E-mail</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- FINANÇAS & FATURA XP -->
+      <div class="col-12 sec-blk" data-sec="financas">
+        <section class="panel">
+          <div class="flex-between" style="margin-bottom:10px">
+            <h2 style="margin:0">Finanças &amp; Cartões (Fatura XP)</h2>
+            <a class="btn btn-blue btn-sm" href="https://davidschafirstein81.github.io/financas/" target="_blank" rel="noopener">Abrir Site Financeiro Completo</a>
+          </div>
+          <div id="fin-box">Carregando finanças...</div>
+        </section>
+      </div>
+
+      <!-- RESTAURANTES DUO GOURMET BH (26) -->
       <div class="col-12 sec-blk" data-sec="restaurantes">
         <section class="panel">
           <div class="flex-between" style="margin-bottom:10px">
@@ -332,46 +689,6 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
         </section>
       </div>
 
-      <!-- CASA INTELIGENTE -->
-      <div class="col-6 sec-blk" data-sec="casa">
-        <section class="panel">
-          <h2>Casa Inteligente (Alexa · LG ThinQ · Positivo)</h2>
-          <div class="sh-status" id="sh-status">Toque no botão para ligar/desligar · toque no nome para ajustar</div>
-          <div id="home-box"></div>
-        </section>
-      </div>
-
-      <!-- LISTA DE COMPRAS -->
-      <div class="col-6 sec-blk" data-sec="casa">
-        <section class="panel">
-          <h2>Lista de Compras</h2>
-          <form onsubmit="adicionarCompra(event)" style="display:-webkit-flex;display:flex;margin-bottom:10px">
-            <input type="text" id="shop-nome" placeholder="Item (ex.: Café, Whey, Fruta)" style="-webkit-flex:1;flex:1;margin-right:6px">
-            <input type="text" id="shop-qtd" placeholder="Qtd" value="1" style="width:68px;margin-right:6px">
-            <button class="btn btn-accent" type="submit">+</button>
-          </form>
-          <div id="shop-box">Carregando lista...</div>
-          <div class="shop-footer">
-            <div class="shop-footer-info">E-mails: <span id="shop-emails-label">Não configurados</span></div>
-            <div>
-              <button type="button" class="btn btn-sm" onclick="openConfig()">Editar E-mails</button>
-              <button type="button" class="btn btn-accent btn-sm" onclick="enviarListaComprasEmail()">Enviar Lista por E-mail</button>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- FINANÇAS -->
-      <div class="col-12 sec-blk" data-sec="financas">
-        <section class="panel">
-          <div class="flex-between" style="margin-bottom:10px">
-            <h2 style="margin:0">Finanças &amp; Cartões</h2>
-            <a class="btn btn-blue btn-sm" href="./">Abrir Site Financeiro Completo</a>
-          </div>
-          <div id="fin-box">Carregando finanças...</div>
-        </section>
-      </div>
-
       <!-- PRESENTES & OFERTAS -->
       <div class="col-12 sec-blk" data-sec="ufmg">
         <section class="panel">
@@ -389,18 +706,18 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
           <h2>Caixa de Entrada (Anotações, Links &amp; Papers)</h2>
           <form onsubmit="salvarInbox(event)" style="margin-bottom:10px">
             <div class="flex-between" style="margin-bottom:8px">
-              <select class="inp" id="inb-tipo" style="width:170px;margin-right:8px">
+              <select class="inp" id="inb-tipo" style="width:170px;margin-right:8px;margin-bottom:6px">
                 <option value="Paper/Leitura">Paper / Leitura</option>
                 <option value="Tarefa">Fazer (Tarefa)</option>
                 <option value="Link">Link</option>
                 <option value="Telefone/Dado">Telefone / Dado</option>
                 <option value="Anotação">Anotação</option>
               </select>
-              <input type="text" id="inb-titulo" placeholder="Título curto" style="-webkit-flex:1;flex:1">
+              <input type="text" id="inb-titulo" placeholder="Título curto" style="-webkit-flex:1;flex:1;min-width:160px;margin-bottom:6px">
             </div>
             <div class="flex-between">
-              <input type="text" id="inb-conteudo" placeholder="Link, telefone ou anotação..." style="-webkit-flex:1;flex:1;margin-right:8px">
-              <button class="btn btn-accent" id="btn-inb-save" type="submit">Salvar</button>
+              <input type="text" id="inb-conteudo" placeholder="Link, telefone ou anotação..." style="-webkit-flex:1;flex:1;min-width:160px;margin-right:8px;margin-bottom:6px">
+              <button class="btn btn-accent" id="btn-inb-save" type="submit" style="margin-bottom:6px">Salvar</button>
             </div>
           </form>
           <div id="inbox-box"></div>
@@ -410,16 +727,39 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
   </div>
 </div>
 
-<!-- Modal de Configurações -->
+<!-- Modal da Casa Inteligente -->
 <div class="modal-bg" id="sh-modal" onclick="if(event.target===this)fecharModalCasa()">
   <div class="modal-box" id="sh-modal-box">
     <div id="sh-modal-content"></div>
   </div>
 </div>
 
+<!-- Modal de Prévia de Divisão Rápida (chat) -->
+<div class="modal-bg" id="split-preview-modal" onclick="if(event.target===this)fecharSplitPreview()">
+  <div class="modal-box">
+    <h3>Confirmar Divisão de Compra</h3>
+    <div id="sp-pv-meta" style="font-size:12px;color:#9FB4D0;margin-bottom:10px"></div>
+    <div id="sp-pv-lines" style="background:#09101B;border:1px solid #1E3250;border-radius:10px;padding:8px 10px;margin-bottom:12px"></div>
+    <div id="sp-pv-status" style="font-size:12px;margin-bottom:10px;display:none"></div>
+    <div style="display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap">
+      <button type="button" class="btn btn-accent" id="sp-pv-confirm" style="-webkit-flex:1;flex:1;margin-right:6px;margin-bottom:6px" onclick="confirmarSplitPreview()">Confirmar e Registrar</button>
+      <button type="button" class="btn btn-blue" style="margin-right:6px;margin-bottom:6px" onclick="editarSplitPreviewNoApplePay()">Editar na divisão</button>
+      <button type="button" class="btn" style="margin-bottom:6px" onclick="fecharSplitPreview()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Configurações -->
 <div class="modal-bg" id="cfg-modal">
   <div class="modal-box">
     <h3>Configurações do Painel</h3>
+    <div class="m-field">
+      <label for="cfg-perfil">Perfil da Tela</label>
+      <select class="inp" id="cfg-perfil">
+        <option value="quarto">Quarto (Completo)</option>
+        <option value="sala">Sala · Piano (Fire HD 6)</option>
+      </select>
+    </div>
     <div class="m-field">
       <label for="cfg-wake-mode">Nome / Palavra de Ativação (Wake Word)</label>
       <select class="inp" id="cfg-wake-mode">
@@ -431,6 +771,11 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
     <div class="m-field">
       <label for="cfg-shop-emails">E-mails da Lista de Compras (Dani, Pai, Mãe, Você — separados por vírgula)</label>
       <input type="text" id="cfg-shop-emails" placeholder="dani@..., pai@..., mae@..., david@...">
+    </div>
+    <div class="m-field">
+      <label for="cfg-token">Token do Jarvis</label>
+      <input type="password" id="cfg-token" autocomplete="off" placeholder="Cole seu token aqui (salvo só neste aparelho)">
+      <div id="cfg-token-hint" style="font-size:12px;color:#8FA3C0;margin-top:4px"></div>
     </div>
     <div class="m-field">
       <label for="cfg-hub-url">URL da VM (HUB_URL)</label>
@@ -449,12 +794,13 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
   <div class="chips">
     <button type="button" class="chip" onclick="perguntarRapido('Me sugira um restaurante Duo Gourmet em BH para hoje')">Date Duo Gourmet</button>
     <button type="button" class="chip" onclick="perguntarRapido('Quanto ainda posso gastar este mês?')">Saldo do mês</button>
-    <button type="button" class="chip" onclick="perguntarRapido('Ligar o ar-condicionado em 22 graus e iniciar Roborock')">Preparar casa</button>
+    <button type="button" class="chip" onclick="confirmarPrepararCasa()">Preparar casa</button>
     <button type="button" class="chip" onclick="focarAba('casa')">Lista de compras</button>
   </div>
   <form class="composer" onsubmit="enviarJarvis(event)">
-    <textarea id="msg" rows="1" placeholder="Fale ou escreva para o Jarvis..."></textarea>
-    <button class="btn btn-accent" id="send-btn" type="submit" style="height:40px;padding:0 16px">Enviar</button>
+    <button type="button" class="dock-falar" onclick="focarComandoFalar()">Falar</button>
+    <textarea id="msg" rows="1" placeholder="Toque em Falar ou digite aqui..."></textarea>
+    <button class="btn btn-accent dock-send" id="send-btn" type="submit">Enviar</button>
   </form>
 </div>
 
@@ -463,14 +809,14 @@ body.car-mode .hero-reply{font-size:18px;line-height:1.5}
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbzFV8KIGaULOzfRYiiqJ3YsoogujSI0gboZSHLHQfGDYbkQ53-9TJuZjNjooxpLij3T/exec';
 var HUB_URL = 'https://34.31.55.183.sslip.io';
-var TOKEN = '020123';
+var TOKEN = '';
 var AUTO_VOICE = true;
 var CAR_MODE = false;
+var LOW_POWER = false;
 var LAST_PAINEL = null;
 var LAST_STATE = null;
 var WAKE_MODE = 'ambos';
 var WAKE_LISTENING = false;
-var WAKE_REC = null;
 var SHOP_EMAILS = 'dschafirstein@gmail.com, davidschafirstein@gmail.com, lilianmonteiro00@gmail.com, Ricardo.schafirstein@gmail.com';
 var REST_FILTER = 'todos';
 var MOVIE_FILTER = 'todos';
@@ -478,14 +824,32 @@ var USER_LAT = null;
 var USER_LNG = null;
 
 var FALLBACK_RESTAURANTS = [
-  {nome:'Restaurante Benvindo',regiao:'Lourdes',estilo:'Contemporânea',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Todos os dias: 12h–17h e 18h–23h',destaques:['Bistro francês contemporâneo'],foto:'',cardapio_url:'https://restaurantebenvindo.com/',endereco:'Rua Espírito Santo, 2488 - Lourdes, Belo Horizonte - MG',lat:-19.9325,lng:-43.9438},
+  {nome:'Restaurante Benvindo',regiao:'Lourdes',estilo:'Contemporânea',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Todos os dias: 12h–17h e 18h–23h',destaques:['Bistrô francês contemporâneo'],foto:'',cardapio_url:'https://restaurantebenvindo.com/',endereco:'Rua Espírito Santo, 2488 - Lourdes, Belo Horizonte - MG',lat:-19.9325,lng:-43.9438},
   {nome:'Restaurante Ninita',regiao:'Lourdes',estilo:'Italiana / Contemporânea',faixa:'$$$',duo:true,duoDias:[1,2,3,4,5],duoHorario:'Seg 18h–23h; Ter–Sex 12h–17h e 18h–23h',destaques:['Massas artesanais — Grupo Glouton'],foto:'',cardapio_url:'https://www.grupoglouton.com.br/sobreninita',endereco:'Rua Bárbara Heliodora, 71 - Lourdes, Belo Horizonte - MG',lat:-19.9292,lng:-43.9442},
   {nome:'Gennaro',regiao:'Savassi',estilo:'Italiana / Massas',faixa:'$$',duo:true,duoDias:[2,3,4,5],duoHorario:'Ter–Qui 18h–00h; Sex 12h–16h e 18h–00h30',destaques:['Gnocchi, burrata e tiramisu'],foto:'',cardapio_url:'https://cardapio.menu/restaurants/belo-horizonte/gennaro-9',endereco:'Rua Alagoas, 642 - Savassi, Belo Horizonte - MG',lat:-19.9355,lng:-43.9367},
   {nome:'Zaika Tandoor',regiao:'Serra',estilo:'Indiana',faixa:'$$',duo:true,duoDias:[2,3,4,5],duoHorario:'Ter–Sex almoço e jantar',destaques:['Tandoor e pães naan'],foto:'',cardapio_url:'',endereco:'Rua Oriente, 246 - Serra, Belo Horizonte - MG',lat:-19.9410,lng:-43.9185},
   {nome:'Bar Ideal',regiao:'Buritis',estilo:'Gastrobar',faixa:'$$',duo:true,duoDias:[0,2,3,5],duoHorario:'Sex almoço; Dom, Ter e Qua jantar',destaques:['Porções e pratos executivos'],foto:'',cardapio_url:'',endereco:'Rua Eli Seabra Filho, 530 - Buritis, Belo Horizonte - MG',lat:-19.9746,lng:-43.9672},
   {nome:'Bendito Japa',regiao:'Estoril',estilo:'Japonesa / Rodízio',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Seg–Dom somente no almoço (50% no 2º rodízio)',destaques:['Rodízio japonês premium'],foto:'',cardapio_url:'',endereco:'Av. Professor Mário Werneck, 1550 - Estoril, Belo Horizonte - MG',lat:-19.9682,lng:-43.9635},
   {nome:'A2 Bistrô',regiao:'Palmares',estilo:'Europeia / Bistrô',faixa:'$$$',duo:true,duoDias:[2,3,4,5],duoHorario:'Ter–Sex 19h–23h30',destaques:['Cozinha europeia intimista'],foto:'',cardapio_url:'',endereco:'Rua Professor Antônio Márcio, 445 - Palmares, Belo Horizonte - MG',lat:-19.8825,lng:-43.9301},
-  {nome:'Anella Ristorante',regiao:'Santa Amélia',estilo:'Italiana',faixa:'$$',duo:true,duoDias:[0,1,2,3,4],duoHorario:'Seg–Qui 12h–15h e 18h–23h30; Dom 12h–22h',destaques:['Clássicos italianos'],foto:'',cardapio_url:'',endereco:'Av. Ministro Guilhermino de Oliveira, 325 - Santa Amélia, Belo Horizonte - MG',lat:-19.8390,lng:-43.9805}
+  {nome:'Anella Ristorante',regiao:'Santa Amélia',estilo:'Italiana',faixa:'$$',duo:true,duoDias:[0,1,2,3,4],duoHorario:'Seg–Qui 12h–15h e 18h–23h30; Dom 12h–22h',destaques:['Clássicos italianos'],foto:'',cardapio_url:'',endereco:'Av. Ministro Guilhermino de Oliveira, 325 - Santa Amélia, Belo Horizonte - MG',lat:-19.8390,lng:-43.9805},
+  {nome:'Glouton',regiao:'Lourdes',estilo:'Mineira / Francesa',faixa:'$$$',duo:true,duoDias:[1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Chef Leo Paixão'],foto:'',cardapio_url:'',endereco:'Rua Bárbara Heliodora, 71 - Lourdes, Belo Horizonte - MG'},
+  {nome:'Amado Lourdes',regiao:'Lourdes',estilo:'Contemporânea',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Parceiro Duo Gourmet'],foto:'',cardapio_url:'',endereco:'Rua Alvarenga Peixoto, 900 - Lourdes, Belo Horizonte - MG'},
+  {nome:'68 La Pizzeria (Lourdes)',regiao:'Lourdes',estilo:'Pizzaria',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Massa fina artesanal'],foto:'',cardapio_url:'',endereco:'Lourdes, Belo Horizonte - MG'},
+  {nome:'Cabaña Porteña Parrilla',regiao:'Lourdes',estilo:'Parrilla / Carnes',faixa:'$$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Diamond Mall'],foto:'',cardapio_url:'',endereco:'Diamond Mall - Lourdes, Belo Horizonte - MG'},
+  {nome:'Rullus Bistrô',regiao:'Lourdes',estilo:'Contemporânea',faixa:'$$$',duo:true,duoDias:[0,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Rolha grátis no Duo'],foto:'',cardapio_url:'',endereco:'Rua São Paulo, 2397 - Lourdes, Belo Horizonte - MG'},
+  {nome:'Bar e Restaurante Villa Agostine',regiao:'Lourdes',estilo:'Variada / Bar',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Parceiro Duo Gourmet'],foto:'',cardapio_url:'',endereco:'Lourdes, Belo Horizonte - MG'},
+  {nome:'Café com Letras',regiao:'Savassi',estilo:'Variada / Cafeteria',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Clássico da Savassi'],foto:'',cardapio_url:'',endereco:'Savassi, Belo Horizonte - MG'},
+  {nome:'Bar da Lora (Savassi)',regiao:'Savassi',estilo:'Brasileira / Bar',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Culinária brasileira'],foto:'',cardapio_url:'',endereco:'Savassi, Belo Horizonte - MG'},
+  {nome:'Domenico Pizzeria & Trattoria',regiao:'Savassi',estilo:'Italiana / Pizzaria',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Pizzas e massas'],foto:'',cardapio_url:'',endereco:'Rua Cláudio Manoel, 583 - Savassi, Belo Horizonte - MG'},
+  {nome:'Yokai Izakaya',regiao:'Funcionários',estilo:'Asiática / Izakaya',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Novo no Duo BH'],foto:'',cardapio_url:'',endereco:'Rua Ceará, 1599 - Funcionários, Belo Horizonte - MG'},
+  {nome:'Azougue Parrilla',regiao:'Serra',estilo:'Parrilla / Carnes',faixa:'$$$',duo:true,duoDias:[0,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Cortes na brasa'],foto:'',cardapio_url:'',endereco:'Rua do Ouro, 835 - Serra, Belo Horizonte - MG'},
+  {nome:'477 Pizzeria',regiao:'Santa Lúcia',estilo:'Pizzaria',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Alta avaliação no Duo'],foto:'',cardapio_url:'',endereco:'Santa Lúcia, Belo Horizonte - MG'},
+  {nome:'Nicolau Bar da Esquina',regiao:'Horto',estilo:'Mineira Contemporânea',faixa:'$$',duo:true,duoDias:[0,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Chef Leo Paixão'],foto:'',cardapio_url:'',endereco:'Rua Pouso Alegre, 2217 - Horto, Belo Horizonte - MG'},
+  {nome:'Amadís Gastrobar',regiao:'Ouro Preto',estilo:'Contemporânea / Bar',faixa:'$$',duo:true,duoDias:[0,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Av. Fleming'],foto:'',cardapio_url:'',endereco:'Av. Fleming, 480 - Ouro Preto, Belo Horizonte - MG'},
+  {nome:'Bebedouro - Bar & Fogo',regiao:'São Luiz',estilo:'Bar / Carnes',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Pampulha'],foto:'',cardapio_url:'',endereco:'São Luiz, Belo Horizonte - MG'},
+  {nome:'Carmnella Pizza e Pasta',regiao:'Castelo',estilo:'Pizzaria / Italiana',faixa:'$$',duo:true,duoDias:[0,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Fermentação longa'],foto:'',cardapio_url:'',endereco:'Rua Romualdo Lopes Cançado, 330 - Castelo, Belo Horizonte - MG'},
+  {nome:'Dorival Bar & Parrilla',regiao:'Vila da Serra',estilo:'Parrilla / Carnes',faixa:'$$$',duo:true,duoDias:[0,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Alameda Oscar Niemeyer'],foto:'',cardapio_url:'',endereco:'Alameda Oscar Niemeyer, 841 - Vila da Serra, Nova Lima - MG'},
+  {nome:'68 La Pizzeria (Vila da Serra)',regiao:'Vila da Serra',estilo:'Pizzaria',faixa:'$$',duo:true,duoDias:[0,1,2,3,4,5,6],duoHorario:'Confirme dias Duo no app',destaques:['Vila da Serra'],foto:'',cardapio_url:'',endereco:'Rua do Vale, 424 - Vila da Serra, Nova Lima - MG'}
 ];
 
 var FALLBACK_MOVIES = [
@@ -511,6 +875,192 @@ function toast(msg){
   window._toastT = setTimeout(function(){ el.style.display = 'none'; }, 3200);
 }
 
+function updateClock(){
+  var tEl = document.getElementById('clock-time');
+  var dEl = document.getElementById('clock-date');
+  var gEl = document.getElementById('clock-greet');
+  if(!tEl || !dEl) return;
+  var now = new Date();
+  var hh = now.getHours();
+  var mm = now.getMinutes();
+  var hStr = (hh < 10 ? '0' : '') + hh;
+  var mStr = (mm < 10 ? '0' : '') + mm;
+  tEl.textContent = hStr + ':' + mStr;
+  var dias = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  dEl.textContent = dias[now.getDay()] + ', ' + now.getDate() + ' de ' + meses[now.getMonth()];
+  if(gEl){
+    var g = hh < 12 ? 'Bom dia, David' : (hh < 18 ? 'Boa tarde, David' : 'Boa noite, David');
+    gEl.textContent = g;
+  }
+  var pClk = document.getElementById('porta-clock');
+  var pDt = document.getElementById('porta-date');
+  if(pClk) pClk.textContent = hStr + ':' + mStr;
+  if(pDt) pDt.textContent = dEl.textContent;
+}
+
+var LAST_UPDATED_HHMM = '';
+var WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-19.9317&longitude=-43.9419&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo';
+var WX_OPEN = false;
+
+function horaAgoraHHMM(){
+  var now = new Date();
+  var h = now.getHours();
+  var m = now.getMinutes();
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+}
+
+function marcarAtualizado(extra){
+  LAST_UPDATED_HHMM = horaAgoraHHMM();
+  var sub = document.getElementById('sub');
+  if(!sub) return;
+  var base = 'Atualizado às ' + LAST_UPDATED_HHMM;
+  if(extra) base += ' · ' + extra;
+  sub.textContent = base;
+}
+
+function updateHouseSummary(){
+  /* Widget Status da Casa substituido pelo widget de Clima - Lourdes, BH */
+}
+
+function setVmBadge(online){
+  var st = document.getElementById('sh-status');
+  if(!st) return;
+  if(online){
+    st.className = 'sh-status ok';
+  }
+}
+
+function wmoToPt(code){
+  var c = Number(code);
+  if(c === 0) return 'Céu limpo';
+  if(c === 1) return 'Quase limpo';
+  if(c === 2) return 'Parcialmente nublado';
+  if(c === 3) return 'Nublado';
+  if(c === 45 || c === 48) return 'Neblina';
+  if(c >= 51 && c <= 57) return 'Garoa';
+  if(c >= 61 && c <= 65) return 'Chuva';
+  if(c === 66 || c === 67) return 'Chuva congelante';
+  if(c >= 80 && c <= 82) return 'Pancadas de chuva';
+  if(c >= 95 && c <= 99) return 'Tempestade';
+  return 'Tempo variável';
+}
+
+function toggleClimaDrawer(force){
+  WX_OPEN = (typeof force === 'boolean') ? force : !WX_OPEN;
+  var dr = document.getElementById('wx-drawer');
+  var ht = document.getElementById('wx-hint');
+  if(dr) dr.className = WX_OPEN ? 'wx-drawer open' : 'wx-drawer';
+  if(ht) ht.textContent = WX_OPEN ? 'Toque para recolher ▴' : 'Toque para detalhes (6h) ▾';
+}
+
+function carregarClima(){
+  fetch(WX_URL)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d || !d.current) return;
+      renderClima(d);
+      marcarAtualizado('Clima + VM + Apps Script');
+    })
+    .catch(function(){
+      var cond = document.getElementById('wx-cond');
+      if(cond && cond.textContent === 'Carregando clima...'){
+        cond.textContent = 'Clima indisponível agora';
+      }
+    });
+}
+
+function renderClima(d){
+  var cur = d.current || {};
+  var daily = d.daily || {};
+  var hourly = d.hourly || {};
+  var tEl = document.getElementById('wx-temp');
+  var rEl = document.getElementById('wx-rain');
+  var cEl = document.getElementById('wx-cond');
+  var fEl = document.getElementById('wx-feel');
+  var hEl = document.getElementById('wx-hum');
+  var wEl = document.getElementById('wx-wind');
+  var mmEl = document.getElementById('wx-minmax');
+  var hrsEl = document.getElementById('wx-hours');
+
+  if(tEl && typeof cur.temperature_2m === 'number'){
+    var tStr = Math.round(cur.temperature_2m) + '°C';
+    tEl.textContent = tStr;
+    var pWx = document.getElementById('porta-wx');
+    if(pWx) pWx.textContent = 'Lourdes · ' + tStr + ' · ' + wmoToPt(cur.weather_code);
+  }
+  if(cEl) cEl.textContent = wmoToPt(cur.weather_code);
+  if(fEl && typeof cur.apparent_temperature === 'number') fEl.textContent = 'Sensação: ' + Math.round(cur.apparent_temperature) + '°C';
+  if(hEl && typeof cur.relative_humidity_2m === 'number') hEl.textContent = Math.round(cur.relative_humidity_2m) + '%';
+  if(wEl && typeof cur.wind_speed_10m === 'number') wEl.textContent = Math.round(cur.wind_speed_10m) + ' km/h';
+
+  var dMin = (daily.temperature_2m_min && daily.temperature_2m_min.length) ? Math.round(daily.temperature_2m_min[0]) : '--';
+  var dMax = (daily.temperature_2m_max && daily.temperature_2m_max.length) ? Math.round(daily.temperature_2m_max[0]) : '--';
+  if(mmEl) mmEl.textContent = dMin + '° / ' + dMax + '°';
+
+  var rainProb = (daily.precipitation_probability_max && daily.precipitation_probability_max.length) ? Math.round(daily.precipitation_probability_max[0]) : null;
+  var times = hourly.time || [];
+  var temps = hourly.temperature_2m || [];
+  var probs = hourly.precipitation_probability || [];
+
+  var curIso = String(cur.time || '').slice(0, 13);
+  var startIdx = 0;
+  if(curIso){
+    for(var i=0;i<times.length;i++){
+      if(String(times[i]).slice(0, 13) >= curIso){ startIdx = i; break; }
+    }
+  }
+  if(probs.length > startIdx && typeof probs[startIdx] === 'number'){
+    rainProb = Math.round(probs[startIdx]);
+  }
+  if(rEl) rEl.textContent = 'Chuva ' + (rainProb !== null ? (rainProb + '%') : '--%');
+
+  if(hrsEl){
+    var hHtml = '';
+    var lim = Math.min(times.length, startIdx + 6);
+    for(var j=startIdx;j<lim;j++){
+      var hh = String(times[j]).slice(11, 16) || '--:--';
+      var tv = typeof temps[j] === 'number' ? (Math.round(temps[j]) + '°') : '--°';
+      var pv = typeof probs[j] === 'number' ? (Math.round(probs[j]) + '%') : '--%';
+      hHtml += '<div class="wx-h"><div class="wx-h-t">' + esc(hh) + '</div><div class="wx-h-v">' + esc(tv) + '</div><div class="wx-h-r">' + esc(pv) + '</div></div>';
+    }
+    hrsEl.innerHTML = hHtml || '<div style="font-size:11px;color:#8EA5C4">Sem previsão horária</div>';
+  }
+}
+
+function renderProximoEvento(d){
+  var el = document.getElementById('clock-next-event');
+  if(!el) return;
+  var ev = null;
+  if(d){
+    if(d.proximoEvento) ev = d.proximoEvento;
+    else if(d.nextEvent) ev = d.nextEvent;
+    else if(d.agenda && d.agenda.length) ev = d.agenda[0];
+    else if(d.eventos && d.eventos.length) ev = d.eventos[0];
+    else if(d.calendario && d.calendario.proximoEvento) ev = d.calendario.proximoEvento;
+    else if(d.calendario && d.calendario.eventos && d.calendario.eventos.length) ev = d.calendario.eventos[0];
+  }
+  if(!ev){
+    el.className = 'clock-event empty';
+    el.textContent = 'Sem próximos eventos hoje';
+    return;
+  }
+  if(typeof ev === 'string'){
+    el.className = 'clock-event';
+    el.innerHTML = 'Próximo: <b>' + esc(ev) + '</b>';
+    return;
+  }
+  var titulo = ev.titulo || ev.title || ev.nome || ev.summary || ev.evento || '';
+  var hora = ev.hora || ev.horario || ev.time || ev.inicio || ev.start || '';
+  if(!titulo){
+    el.className = 'clock-event empty';
+    el.textContent = 'Sem próximos eventos hoje';
+    return;
+  }
+  el.className = 'clock-event';
+  el.innerHTML = 'Próximo: <b>' + esc(titulo) + '</b>' + (hora ? (' · ' + esc(String(hora).slice(0, 5))) : '');
+}
+
 (function initParams(){
   WAKE_MODE = lsGet('jarvis_wake_mode', 'ambos');
   SHOP_EMAILS = lsGet('jarvis_shop_emails', 'dschafirstein@gmail.com, davidschafirstein@gmail.com, lilianmonteiro00@gmail.com, Ricardo.schafirstein@gmail.com');
@@ -521,9 +1071,18 @@ function toast(msg){
     if(lsShop) LOCAL_SHOPPING = JSON.parse(lsShop) || [];
   } catch(e){}
 
+  TOKEN = lsGet('jarvis_token', '');
   var q = location.search || '';
   var mTok = q.match(/[?&]token=([^&]+)/);
-  if(mTok) TOKEN = decodeURIComponent(mTok[1]);
+  if(mTok){
+    TOKEN = decodeURIComponent(mTok[1]);
+    lsSet('jarvis_token', TOKEN);
+    if(window.history && typeof window.history.replaceState === 'function'){
+      var cleanSearch = q.replace(/([?&])token=[^&]*&?/g, '$1').replace(/[?&]$/, '');
+      if(cleanSearch === '?') cleanSearch = '';
+      try { window.history.replaceState(null, document.title, location.pathname + cleanSearch + (location.hash || '')); } catch(e){}
+    }
+  }
   var mHub = q.match(/[?&]hub=([^&]+)/);
   if(mHub) HUB_URL = decodeURIComponent(mHub[1]).replace(/\/+$/, '');
 })();
@@ -548,6 +1107,13 @@ function distKm(lat1, lon1, lat2, lon2){
   return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
+function updateBodyClasses(){
+  var cls = [];
+  if(CAR_MODE) cls.push('car-mode');
+  if(LOW_POWER) cls.push('low-power');
+  document.body.className = cls.join(' ');
+}
+
 function updateWakeUI(){
   var title = document.getElementById('brand-title');
   var orbL = document.getElementById('orb-label');
@@ -558,73 +1124,42 @@ function updateWakeUI(){
   if(st) st.textContent = 'Sistema Online · Central BH · Ativação: ' + wLbl;
   var btn = document.getElementById('btn-wake');
   if(btn){
-    btn.textContent = 'Voz Contínua: ' + (WAKE_LISTENING ? 'ON' : 'OFF');
-    btn.className = WAKE_LISTENING ? 'btn btn-listening' : 'btn';
+    btn.textContent = 'Ditado: Teclado';
+    btn.className = 'btn';
   }
+}
+
+function focarComandoFalar(){
+  var ta = document.getElementById('msg');
+  if(!ta) return;
+  try { ta.focus(); } catch(e){}
+  try { ta.scrollIntoView(false); } catch(e){}
+  setOrbState('awake', 'Toque no microfone do teclado para ditar seu comando e depois toque em Enviar.');
+  toast('Toque no microfone do teclado e envie com 1 toque');
 }
 
 function toggleWakeListening(){
-  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!Rec){
-    toast('O Safari do iOS 12 bloqueia microfone contínuo; use o microfone do teclado ou o Telegram.');
-    return;
-  }
-  WAKE_LISTENING = !WAKE_LISTENING;
-  updateWakeUI();
-  var orb = document.getElementById('orb');
-  if(WAKE_LISTENING){
-    if(orb) orb.className = 'orb-wrap awake';
-    startWakeLoop();
-  } else {
-    if(orb) orb.className = 'orb-wrap';
-    if(WAKE_REC){ try{ WAKE_REC.stop(); }catch(e){} WAKE_REC = null; }
-  }
+  focarComandoFalar();
 }
 
-function startWakeLoop(){
-  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!Rec || !WAKE_LISTENING) return;
-  try {
-    var rec = new Rec();
-    rec.lang = 'pt-BR';
-    rec.continuous = true;
-    rec.interimResults = false;
-    rec.onresult = function(e){
-      var triggers = WAKE_MODE === 'alexa' ? ['alexa'] : (WAKE_MODE === 'jarvis' ? ['jarvis'] : ['jarvis', 'alexa']);
-      for(var i = e.resultIndex; i < e.results.length; i++){
-        if(e.results[i].isFinal){
-          var txt = e.results[i][0].transcript || '';
-          var low = txt.toLowerCase();
-          for(var t = 0; t < triggers.length; t++){
-            var idx = low.indexOf(triggers[t]);
-            if(idx > -1){
-              var cmd = txt.substring(idx + triggers[t].length).replace(/^[\s,.:;]+/, '');
-              if(cmd){
-                document.getElementById('msg').value = cmd;
-                enviarJarvis({preventDefault:function(){}});
-              } else {
-                toast('Estou ouvindo...');
-              }
-              break;
-            }
-          }
-        }
-      }
-    };
-    rec.onend = function(){ if(WAKE_LISTENING) setTimeout(startWakeLoop, 400); };
-    WAKE_REC = rec;
-    rec.start();
-    toast('Escutando palavra de ativação...');
-  } catch(err){
-    WAKE_LISTENING = false;
-    updateWakeUI();
+function updateTokenBannerUI(){
+  var b = document.getElementById('token-banner');
+  if(!b) return;
+  b.style.display = TOKEN ? 'none' : '-webkit-flex';
+  if(!TOKEN){
+    b.style.display = 'flex';
   }
 }
-
 function openConfig(){
+  var pSel = document.getElementById('cfg-perfil');
+  if(pSel) pSel.value = PERFIL_ATUAL;
   document.getElementById('cfg-wake-mode').value = WAKE_MODE;
   document.getElementById('cfg-shop-emails').value = SHOP_EMAILS;
   document.getElementById('cfg-hub-url').value = HUB_URL;
+  var tEl = document.getElementById('cfg-token');
+  var tHint = document.getElementById('cfg-token-hint');
+  if(tEl) tEl.value = TOKEN || '';
+  if(tHint) tHint.textContent = TOKEN ? 'Token salvo neste aparelho.' : 'Nenhum token configurado ainda.';
   document.getElementById('cfg-modal').className = 'modal-bg open';
 }
 function closeConfig(){
@@ -635,13 +1170,27 @@ function saveConfig(){
   SHOP_EMAILS = (document.getElementById('cfg-shop-emails').value || '').replace(/^\s+|\s+$/g, '');
   var newHub = (document.getElementById('cfg-hub-url').value || '').replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
   if(newHub) HUB_URL = newHub;
+  var tEl = document.getElementById('cfg-token');
+  var prevTok = TOKEN;
+  if(tEl){
+    TOKEN = (tEl.value || '').replace(/^\s+|\s+$/g, '');
+    lsSet('jarvis_token', TOKEN);
+  }
   lsSet('jarvis_wake_mode', WAKE_MODE);
   lsSet('jarvis_shop_emails', SHOP_EMAILS);
   lsSet('jarvis_hub_url', HUB_URL);
+  var pSel = document.getElementById('cfg-perfil');
+  if(pSel) aplicarPerfil(pSel.value || 'quarto', true);
   updateWakeUI();
   updateShopEmailsUI();
+  updateTokenBannerUI();
   closeConfig();
-  toast('Configurações salvas!');
+  if(TOKEN && TOKEN !== prevTok){
+    toast('Token salvo! Sincronizando...');
+    carregarTudo();
+  } else {
+    toast('Configurações salvas!');
+  }
 }
 function updateShopEmailsUI(){
   var el = document.getElementById('shop-emails-label');
@@ -689,7 +1238,7 @@ function toggleAutoVoice(){
 
 function toggleCarMode(){
   CAR_MODE = !CAR_MODE;
-  document.body.className = CAR_MODE ? 'car-mode' : '';
+  updateBodyClasses();
   document.getElementById('btn-car').className = CAR_MODE ? 'btn btn-warn' : 'btn';
 }
 
@@ -707,8 +1256,9 @@ function focarAba(sec, btn){
 }
 
 function lerBriefingVoz(){
-  var txt = 'Olá David. ';
-  if(LAST_PAINEL && LAST_PAINEL.financas){
+  var isVisita = (document.documentElement.className || '').indexOf('visita') > -1;
+  var txt = isVisita ? 'Olá. ' : 'Olá David. ';
+  if(!isVisita && LAST_PAINEL && LAST_PAINEL.financas){
     txt += 'Você ainda pode gastar ' + brl(LAST_PAINEL.financas.aindaPossoGastar) + ' este mês. ';
   }
   var itens = (LAST_STATE && LAST_STATE.shopping && LAST_STATE.shopping.itens) ? LAST_STATE.shopping.itens : LOCAL_SHOPPING;
@@ -729,9 +1279,16 @@ function carregarTudo(){
   renderShoppingLocalFallback();
   carregarPainel();
   carregarHubState();
+  carregarClima();
 }
 
 function carregarPainel(){
+  updateTokenBannerUI();
+  if(!TOKEN){
+    var subEl = document.getElementById('sub');
+    if(subEl) subEl.textContent = 'Configure o Token em Config para sincronizar Finanças e Casa';
+    return;
+  }
   document.getElementById('btn-triagem').href = API_URL + '?modo=triagem&token=' + encodeURIComponent(TOKEN);
   fetch(API_URL + '?modo=painel_json&token=' + encodeURIComponent(TOKEN))
     .then(function(r){ return r.json(); })
@@ -746,14 +1303,25 @@ function carregarPainel(){
 }
 
 function carregarHubState(){
+  if(!TOKEN){
+    var st = document.getElementById('sh-status');
+    if(st){ st.className = 'sh-status'; st.textContent = 'Configure o Token em Config para controlar os 14 dispositivos'; }
+    renderSmartHome();
+    renderRestaurantes();
+    renderFilmes();
+    return;
+  }
   fetch(HUB_URL + '/api/state?token=' + encodeURIComponent(TOKEN))
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(!d.ok) return;
       LAST_STATE = d;
+      setVmBadge(true);
       renderHubState(d);
+      marcarAtualizado('VM Online + Apps Script');
     })
     .catch(function(){
+      setVmBadge(false);
       var st = document.getElementById('sh-status');
       if(st){ st.className = 'sh-status'; st.textContent = 'Modo local (VM indisponível agora) · toque no botão ou no nome do aparelho'; }
       renderSmartHome();
@@ -762,35 +1330,119 @@ function carregarHubState(){
     });
 }
 
+function parseYMKey(str){
+  var m = String(str || '').match(/(\d{4})-(\d{1,2})/);
+  if(!m) return null;
+  var yr = parseInt(m[1], 10);
+  var mo = parseInt(m[2], 10);
+  if(mo < 1 || mo > 12) return null;
+  return { yr: yr, mo: mo, idx: yr * 12 + mo, label: yr + '-' + mo };
+}
+
+function cicloAtualYM(now){
+  var dt = now || new Date();
+  var yr = dt.getFullYear();
+  var mo = dt.getMonth() + 1;
+  var curIdx = yr * 12 + mo;
+  /* A partir do dia 15 o ciclo aberto passa para o proximo mes (ex: 24/12/2026 -> 2027-1) */
+  if(dt.getDate() >= 15){
+    mo += 1;
+    if(mo > 12){ mo = 1; yr += 1; }
+  }
+  return { yr: yr, mo: mo, idx: yr * 12 + mo, curIdx: curIdx, label: yr + '-' + mo };
+}
+
+function selecionarFaturaCiclo(fMap, cartaoPrefix, faturasAtivas){
+  var pref = String(cartaoPrefix || 'xp').toLowerCase();
+  var cands = [];
+  for(var k in fMap){
+    if(!Object.prototype.hasOwnProperty.call(fMap, k)) continue;
+    var kLow = k.toLowerCase();
+    var obj = fMap[k];
+    if(kLow.indexOf(pref) > -1){
+      var ym = parseYMKey(k) || (obj && typeof obj === 'object' ? parseYMKey(obj.fatura || obj.mes || obj.ciclo || '') : null);
+      cands.push({ key: k, obj: obj, ym: ym });
+    }
+  }
+  if(!cands.length) return { key: '', obj: null, val: 0, label: '' };
+
+  var ciclo = cicloAtualYM(new Date());
+  var ativaStr = '';
+  if(faturasAtivas){
+    for(var ak in faturasAtivas){
+      if(Object.prototype.hasOwnProperty.call(faturasAtivas, ak) && ak.toLowerCase().indexOf(pref) > -1){
+        ativaStr = String(faturasAtivas[ak] || '');
+        break;
+      }
+    }
+  }
+  var ativaYM = parseYMKey(ativaStr);
+  var escolhida = null;
+
+  /* 1) Ciclo alvo corrente (ex: 24/12/2026 -> 2027-1) */
+  for(var i=0;i<cands.length;i++){
+    if(cands[i].ym && cands[i].ym.idx === ciclo.idx){ escolhida = cands[i]; break; }
+  }
+  /* 2) Fatura ativa informada pelo Apps Script */
+  if(!escolhida && ativaYM){
+    for(var j=0;j<cands.length;j++){
+      if(cands[j].ym && cands[j].ym.idx === ativaYM.idx){ escolhida = cands[j]; break; }
+    }
+  }
+  /* 3) Menor ciclo aberto >= mes atual (garante 2027-1 antes de 2027-2) */
+  if(!escolhida){
+    var abertas = [];
+    for(var a=0;a<cands.length;a++){
+      if(cands[a].ym && cands[a].ym.idx >= ciclo.curIdx) abertas.push(cands[a]);
+    }
+    if(abertas.length){
+      abertas.sort(function(x, y){ return x.ym.idx - y.ym.idx; });
+      escolhida = abertas[0];
+    }
+  }
+  /* 4) Fallback: mais recente anterior ao mes atual ou primeiro candidato */
+  if(!escolhida){
+    var comYm = [];
+    for(var b=0;b<cands.length;b++){ if(cands[b].ym) comYm.push(cands[b]); }
+    if(comYm.length){
+      comYm.sort(function(x, y){ return y.ym.idx - x.ym.idx; });
+      escolhida = comYm[0];
+    } else {
+      escolhida = cands[0];
+    }
+  }
+
+  var o = escolhida.obj;
+  var val = 0;
+  if(o && typeof o === 'object'){
+    val = (o.total !== undefined) ? o.total : ((o.valor !== undefined) ? o.valor : ((o.gasto !== undefined) ? o.gasto : (o.restante || 0)));
+  } else if(o !== null && !isNaN(Number(o))){
+    val = Number(o);
+  }
+  var lbl = escolhida.ym ? escolhida.ym.label : (ativaYM ? ativaYM.label : ciclo.label);
+  return { key: escolhida.key, obj: o, val: Number(val || 0), label: lbl };
+}
+
 function renderPainel(d){
-  document.getElementById('sub').textContent = 'Atualizado em ' + esc(d.hoje) + ' · Apps Script + VM Nuvem';
+  marcarAtualizado('Apps Script + VM Nuvem');
   document.getElementById('tri-count').textContent = d.triagemPendente || 0;
+  renderProximoEvento(d);
 
   var fin = d.financas || {};
   var shopItens = (LAST_STATE && LAST_STATE.shopping && LAST_STATE.shopping.itens) ? LAST_STATE.shopping.itens : LOCAL_SHOPPING;
   var shopPend = 0;
   for(var si=0;si<shopItens.length;si++){ if(!shopItens[si].feito) shopPend++; }
   var devCount = Object.keys(fin.devedores || {}).length;
-  var xpObj = null;
   var fMap = fin.faturas || {};
-  for(var fkXp in fMap){
-    if(Object.prototype.hasOwnProperty.call(fMap, fkXp) && fkXp.toLowerCase().indexOf('xp') > -1){
-      xpObj = fMap[fkXp];
-      break;
-    }
-  }
-  var xpVal = 0;
-  if(xpObj && typeof xpObj === 'object'){
-    xpVal = (xpObj.total !== undefined) ? xpObj.total : ((xpObj.valor !== undefined) ? xpObj.valor : ((xpObj.gasto !== undefined) ? xpObj.gasto : (xpObj.restante || 0)));
-  } else if(xpObj !== null && !isNaN(Number(xpObj))){
-    xpVal = Number(xpObj);
-  }
-
+  var fAtivas = fin.faturasAtivas || window._FATURAS_ATIVAS || null;
+  var xpSel = selecionarFaturaCiclo(fMap, 'xp', fAtivas);
+  var xpVal = xpSel.val;
+  var xpSub = 'Fatura ' + (xpSel.label || cicloAtualYM(new Date()).label) + (devCount ? (' · ' + devCount + ' devedor(es)') : '');
 
   document.getElementById('tiles').innerHTML =
     '<div class="tile-col"><div class="tile"><span>Ainda posso gastar</span><b>' + brl(fin.aindaPossoGastar) + '</b><small>Limite: ' + brl(fin.limiteMes) + ' (amor 50%)</small></div></div>' +
     '<div class="tile-col"><div class="tile"><span>CDB / Reserva</span><b>' + brl(fin.cdbSaldo) + '</b><small>Saldo guardado</small></div></div>' +
-    '<div class="tile-col"><div class="tile"><span>Fatura XP</span><b style="color:#38BDF8">' + brl(xpVal) + '</b><small>' + (devCount ? (devCount + ' devedor(es)') : 'Cartão XP') + '</small></div></div>' +
+    '<div class="tile-col"><div class="tile"><span>Fatura XP</span><b style="color:#38BDF8">' + brl(xpVal) + '</b><small>' + esc(xpSub) + '</small><a href="https://davidschafirstein81.github.io/financas/" target="_blank" rel="noopener" style="display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#4CE0D2">Abrir site completo ↗</a></div></div>' +
     '<div class="tile-col"><div class="tile"><span>Lista de Compras</span><b>' + shopPend + '</b><small>Itens pendentes</small></div></div>';
 
   var fatHtml = '';
@@ -812,8 +1464,6 @@ function renderPainel(d){
     fatHtml +
     (devHtml ? '<div class="row"><div style="font-size:12px;color:#8EA5C4;margin-bottom:4px">Devedores</div>' + devHtml + '</div>' : '');
 
-  // Seções de matérias (faltas/notas) removidas temporariamente até mudança de período
-
   var pw = d.promocoesWeb || {};
   var presHtml = (d.presentes || []).map(function(p){
     return '<div class="row"><b>' + esc(p.item) + '</b><div style="font-size:12px;color:#8EA5C4">' + esc(p.contexto) + ' · ' + esc(p.status) + '</div></div>';
@@ -822,8 +1472,6 @@ function renderPainel(d){
     presHtml += '<div class="row" style="white-space:pre-line">' + esc(pw.resumo) + '</div>';
   }
   document.getElementById('presentes-box').innerHTML = presHtml;
-
-
 
   document.getElementById('inbox-box').innerHTML = (d.inboxNotas || []).map(function(it){
     return '<div class="row flex-between"><div><span class="tag">' + esc(it.tipo) + '</span> <b>' + esc(it.titulo) + '</b>' +
@@ -961,7 +1609,10 @@ function renderFilmes(){
       : 'https://www.ingresso.com/cinema/cinemark-bh-shopping';
     html += '<div class="rest-col"><div class="rest-card"><div class="rest-body">';
     html += '<h3 class="rest-title">' + esc(m.titulo) + '</h3>';
-    html += '<div><span class="tag cyan">' + esc(m.cinema) + '</span><span class="tag ' + (m.compativelAgenda ? 'ok' : 'warn') + '">' + esc(m.notaAgenda || 'Conferir agenda') + '</span></div>';
+    var hasLiveFilmes = !!(LAST_STATE && LAST_STATE.cards && LAST_STATE.cards.filmes && LAST_STATE.cards.filmes.length);
+    var agendaTxt = hasLiveFilmes ? (m.notaAgenda || 'Conferir agenda') : 'Agenda não verificada';
+    var agendaCls = hasLiveFilmes ? (m.compativelAgenda ? 'ok' : 'warn') : 'warn';
+    html += '<div><span class="tag cyan">' + esc(m.cinema) + '</span><span class="tag ' + agendaCls + '">' + esc(agendaTxt) + '</span></div>';
     html += '<div class="rest-meta" style="margin-top:4px">' + esc(m.genero || '') + ' · ' + esc(m.duracao || '') + ' · ' + esc(m.classificacao || '') + '</div>';
     html += '<div style="margin:6px 0">';
     var hs = m.horarios || [];
@@ -1139,16 +1790,20 @@ function shDeviceMeta(d){
 
 function shCardHtml(d){
   var clickable = (d.tipo !== 'switch');
-  var cls = 'sh-card' + (d.ligado ? ' on' : '') + (clickable ? ' clickable' : '');
+  var tCls = (d.tipo === 'ac' ? ' sh-type-ac' : (d.tipo === 'light' ? ' sh-type-light' : ' sh-type-other'));
+  var cls = 'sh-card' + tCls + (d.ligado ? ' on' : '') + (clickable ? ' clickable' : '');
   var openAttr = clickable ? (' onclick="abrirModalCasa(\'' + esc(d.id) + '\')"') : '';
-  var hint = d.tipo === 'ac' ? 'Toque para temp. e timer' : (d.tipo === 'light' ? 'Toque para brilho e cor' : (d.tipo === 'roborock' ? 'Toque para escolher cômodo' : ''));
+  var hint = d.tipo === 'ac' ? 'Temp. e timer' : (d.tipo === 'light' ? 'Brilho e cor' : (d.tipo === 'roborock' ? 'Escolher cômodo' : ''));
+  var onDot = d.ligado ? '<span class="sh-on-dot">●</span>' : '';
+  var badge = d._unconfirmed ? '<div class="sh-unconfirmed">Sem confirmação</div>' : '';
   return '<div class="sh-col">' +
     '<div class="' + cls + '"' + openAttr + '>' +
       '<div class="sh-card-top">' +
         '<div><div class="sh-name">' + esc(d.nome) + '</div>' +
-        '<div class="sh-meta">' + shDeviceMeta(d) + '</div></div>' +
+        '<div class="sh-meta">' + onDot + shDeviceMeta(d) + '</div></div>' +
         '<button type="button" class="sh-toggle' + (d.ligado ? ' on' : '') + '" onclick="event.stopPropagation();shToggle(\'' + esc(d.id) + '\')">' + (d.ligado ? 'Desligar' : 'Ligar') + '</button>' +
       '</div>' +
+      badge +
       (hint ? ('<div class="sh-hint">' + hint + '</div>') : '') +
     '</div>' +
   '</div>';
@@ -1156,24 +1811,42 @@ function shCardHtml(d){
 
 function renderSmartHome(){
   var box = document.getElementById('home-box');
-  if(!box) return;
-  var acs = [], lights = [], others = [];
-  for(var i=0;i<SH_DEVICES.length;i++){
-    var d = SH_DEVICES[i];
-    if(d.tipo === 'ac') acs.push(shCardHtml(d));
-    else if(d.tipo === 'light') lights.push(shCardHtml(d));
-    else others.push(shCardHtml(d));
+  if(box){
+    var acs = [], lights = [], others = [];
+    for(var i=0;i<SH_DEVICES.length;i++){
+      var d = SH_DEVICES[i];
+      if(d.tipo === 'ac') acs.push(shCardHtml(d));
+      else if(d.tipo === 'light') lights.push(shCardHtml(d));
+      else others.push(shCardHtml(d));
+    }
+    box.innerHTML =
+      '<div class="sh-group-title">Ar-condicionados</div><div class="sh-grid">' + acs.join('') + '</div>' +
+      '<div class="sh-group-title">Luzes</div><div class="sh-grid">' + lights.join('') + '</div>' +
+      '<div class="sh-group-title">Roborock, TV &amp; Xbox</div><div class="sh-grid">' + others.join('') + '</div>';
   }
-  box.innerHTML =
-    '<div class="sh-group-title">Ar-condicionados</div><div class="sh-grid">' + acs.join('') + '</div>' +
-    '<div class="sh-group-title">Luzes</div><div class="sh-grid">' + lights.join('') + '</div>' +
-    '<div class="sh-group-title">Roborock, TV &amp; Xbox</div><div class="sh-grid">' + others.join('') + '</div>';
+  updateHouseSummary();
+}
+
+var SH_DRAFT = null;
+
+function shCloneObj(o){
+  var c = {};
+  if(!o) return c;
+  for(var k in o){ if(Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; }
+  return c;
+}
+
+function shRestoreObj(target, snap){
+  if(!target || !snap) return;
+  for(var k in snap){ if(Object.prototype.hasOwnProperty.call(snap, k)) target[k] = snap[k]; }
 }
 
 function shToggle(id){
   var d = shGetDevice(id);
   if(!d) return;
+  var prev = shCloneObj(d);
   d.ligado = !d.ligado;
+  d._unconfirmed = false;
   var updates = {ligado: d.ligado};
   if(d.tipo === 'roborock'){
     d.status = d.ligado ? 'cleaning' : 'docked';
@@ -1185,27 +1858,28 @@ function shToggle(id){
     d.timerFim = 0;
     updates.timer_min = 0;
   }
-  shSaveDevices();
   renderSmartHome();
-  toast(d.nome + ': ' + (d.ligado ? 'ligado' : 'desligado'));
-  cmdCasa(d.id, updates, d.nome, d.ligado ? 'ligar' : 'desligar');
+  toast(d.nome + ': enviando...');
+  cmdCasa(d.id, updates, d.nome, d.ligado ? 'ligar' : 'desligar', prev);
 }
 
 function abrirModalCasa(id){
   var d = shGetDevice(id);
   if(!d || d.tipo === 'switch') return;
   SH_ACTIVE_ID = id;
+  SH_DRAFT = shCloneObj(d);
   renderModalCasa();
   document.getElementById('sh-modal').className = 'modal-bg open';
 }
 
 function fecharModalCasa(){
   SH_ACTIVE_ID = null;
+  SH_DRAFT = null;
   document.getElementById('sh-modal').className = 'modal-bg';
 }
 
 function renderModalCasa(){
-  var d = shGetDevice(SH_ACTIVE_ID);
+  var d = SH_DRAFT || shGetDevice(SH_ACTIVE_ID);
   if(!d) return;
   var box = document.getElementById('sh-modal-content');
   var h = '';
@@ -1223,15 +1897,15 @@ function renderModalCasa(){
       bPresets += '<button type="button" class="sh-pill' + (Number(d.brilho) === pv ? ' active' : '') + '" onclick="shSetLightBright(' + pv + ')">' + pv + '%</button>';
     }
     h = '<h3 class="sh-modal-title">' + esc(d.nome) + '</h3>' +
-        '<p class="sh-modal-sub">Painel estilo Positivo · intensidade e cor</p>' +
+        '<p class="sh-modal-sub">Ajuste o rascunho e toque em Aplicar para enviar</p>' +
         '<div class="sh-preview-bar" id="sh-light-preview" style="background:' + esc(d.cor || '#FFD08A') + ';opacity:' + (Math.max(15, Number(d.brilho||100))/100) + '"></div>' +
-        '<button type="button" class="btn ' + (d.ligado ? 'btn-danger' : 'btn-accent') + '" style="width:100%;margin-bottom:12px" onclick="shToggle(\'' + esc(d.id) + '\');renderModalCasa();">' + (d.ligado ? 'Desligar luz' : 'Ligar luz') + '</button>' +
+        '<button type="button" class="btn ' + (d.ligado ? 'btn-danger' : 'btn-accent') + '" style="width:100%;margin-bottom:12px" onclick="shDraftToggle()">' + (d.ligado ? 'Desligar luz' : 'Ligar luz') + '</button>' +
         '<div class="sh-group-title">Intensidade: <span id="sh-bright-lbl">' + esc(d.brilho) + '%</span></div>' +
-        '<div class="sh-slider-row"><span style="font-size:11px;color:#8EA5C4">1%</span><input type="range" min="1" max="100" value="' + esc(d.brilho) + '" id="sh-bright-range" oninput="shPreviewBright(this.value)" onchange="shSetLightBright(this.value)"><span style="font-size:11px;color:#8EA5C4">100%</span></div>' +
+        '<div class="sh-slider-row"><span style="font-size:12px;color:#8FA3C0">1%</span><input type="range" min="1" max="100" value="' + esc(d.brilho) + '" id="sh-bright-range" oninput="shPreviewBright(this.value)" onchange="shSetLightBright(this.value)"><span style="font-size:12px;color:#8FA3C0">100%</span></div>' +
         '<div class="sh-pills">' + bPresets + '</div>' +
         '<div class="sh-group-title">Cor</div>' +
         '<div class="sh-swatches">' + sw + '</div>' +
-        '<div class="sh-slider-row" style="margin-top:8px"><label style="font-size:12px;color:#8EA5C4;margin-right:8px">Cor personalizada:</label><input type="color" value="' + esc(d.cor || '#FFD08A') + '" onchange="shSetLightColor(this.value,\'Personalizada\')" style="width:46px;height:32px;background:transparent;border:none;cursor:pointer"></div>' +
+        '<div class="sh-slider-row" style="margin-top:8px"><label style="font-size:12px;color:#8FA3C0;margin-right:8px">Cor personalizada:</label><input type="color" value="' + esc(d.cor || '#FFD08A') + '" onchange="shSetLightColor(this.value,\'Personalizada\')" style="width:46px;height:32px;background:transparent;border:none;cursor:pointer"></div>' +
         '<div style="display:-webkit-flex;display:flex;margin-top:14px">' +
           '<button type="button" class="btn btn-accent" style="-webkit-flex:1;flex:1;margin-right:6px" onclick="shAplicarLuz()">Aplicar</button>' +
           '<button type="button" class="btn" onclick="fecharModalCasa()">Fechar</button>' +
@@ -1248,14 +1922,14 @@ function renderModalCasa(){
     }
     var tmTxt = shFormatTimer(d) || 'Nenhum timer ativo';
     h = '<h3 class="sh-modal-title">' + esc(d.nome) + '</h3>' +
-        '<p class="sh-modal-sub">Temperatura e timer para desligar</p>' +
-        '<button type="button" class="btn ' + (d.ligado ? 'btn-danger' : 'btn-accent') + '" style="width:100%;margin-bottom:10px" onclick="shToggle(\'' + esc(d.id) + '\');renderModalCasa();">' + (d.ligado ? 'Desligar ar' : 'Ligar ar') + '</button>' +
+        '<p class="sh-modal-sub">Ajuste o rascunho e toque em Aplicar para enviar</p>' +
+        '<button type="button" class="btn ' + (d.ligado ? 'btn-danger' : 'btn-accent') + '" style="width:100%;margin-bottom:10px" onclick="shDraftToggle()">' + (d.ligado ? 'Desligar ar' : 'Ligar ar') + '</button>' +
         '<div class="sh-temp-ctrl">' +
           '<button type="button" class="sh-temp-btn" onclick="shSetAcTemp(' + (Number(d.temp||22)-1) + ')">−</button>' +
           '<div class="sh-temp-num" id="sh-ac-temp-num">' + esc(d.temp) + '°C</div>' +
           '<button type="button" class="sh-temp-btn" onclick="shSetAcTemp(' + (Number(d.temp||22)+1) + ')">+</button>' +
         '</div>' +
-        '<div class="sh-slider-row"><span style="font-size:11px;color:#8EA5C4">16°</span><input type="range" min="16" max="30" value="' + esc(d.temp) + '" oninput="document.getElementById(\'sh-ac-temp-num\').textContent=this.value+\'°C\'" onchange="shSetAcTemp(this.value)"><span style="font-size:11px;color:#8EA5C4">30°</span></div>' +
+        '<div class="sh-slider-row"><span style="font-size:12px;color:#8FA3C0">16°</span><input type="range" min="16" max="30" value="' + esc(d.temp) + '" oninput="shPreviewTemp(this.value)" onchange="shSetAcTemp(this.value)"><span style="font-size:12px;color:#8FA3C0">30°</span></div>' +
         '<div class="sh-group-title">Desligar em quanto tempo?</div>' +
         '<div class="sh-pills">' + tmHtml + '</div>' +
         '<div class="sh-slider-row"><input type="number" id="sh-ac-min-custom" min="1" max="720" placeholder="Minutos (ex.: 45)" style="width:150px;margin-right:8px"><button type="button" class="btn btn-blue btn-sm" onclick="shSetAcTimerCustom()">Definir timer</button></div>' +
@@ -1284,60 +1958,67 @@ function renderModalCasa(){
   box.innerHTML = h;
 }
 
+function shDraftToggle(){
+  if(!SH_DRAFT) return;
+  SH_DRAFT.ligado = !SH_DRAFT.ligado;
+  renderModalCasa();
+}
+
 function shPreviewBright(v){
+  if(SH_DRAFT) SH_DRAFT.brilho = Math.max(1, Math.min(100, Number(v)||100));
   var lbl = document.getElementById('sh-bright-lbl');
   if(lbl) lbl.textContent = v + '%';
   var pv = document.getElementById('sh-light-preview');
   if(pv) pv.style.opacity = String(Math.max(15, Number(v||100))/100);
 }
 
+function shPreviewTemp(v){
+  if(SH_DRAFT) SH_DRAFT.temp = Math.max(16, Math.min(30, Number(v)||22));
+  var el = document.getElementById('sh-ac-temp-num');
+  if(el) el.textContent = v + '°C';
+}
+
 function shSetLightBright(v){
-  var d = shGetDevice(SH_ACTIVE_ID);
-  if(!d) return;
-  d.brilho = Math.max(1, Math.min(100, Number(v)||100));
-  d.ligado = true;
-  shSaveDevices();
-  renderSmartHome();
+  if(!SH_DRAFT) return;
+  SH_DRAFT.brilho = Math.max(1, Math.min(100, Number(v)||100));
+  SH_DRAFT.ligado = true;
   renderModalCasa();
 }
 
 function shSetLightColor(hex){
-  var d = shGetDevice(SH_ACTIVE_ID);
-  if(!d) return;
-  d.cor = hex;
-  d.ligado = true;
-  shSaveDevices();
-  renderSmartHome();
+  if(!SH_DRAFT) return;
+  SH_DRAFT.cor = hex;
+  SH_DRAFT.ligado = true;
   renderModalCasa();
 }
 
 function shAplicarLuz(){
   var d = shGetDevice(SH_ACTIVE_ID);
-  if(!d) return;
-  cmdCasa(d.id, {ligado:d.ligado, brilho:d.brilho, cor:d.cor}, d.nome, 'ajustar_luz');
-  toast(d.nome + ' ajustada (' + d.brilho + '%)');
+  if(!d || !SH_DRAFT) return;
+  var prev = shCloneObj(d);
+  d.ligado = SH_DRAFT.ligado;
+  d.brilho = SH_DRAFT.brilho;
+  d.cor = SH_DRAFT.cor;
+  d._unconfirmed = false;
+  renderSmartHome();
+  cmdCasa(d.id, {ligado:d.ligado, brilho:d.brilho, cor:d.cor}, d.nome, 'ajustar_luz', prev);
+  toast(d.nome + ': aplicando ' + d.brilho + '%...');
   fecharModalCasa();
 }
 
 function shSetAcTemp(t){
-  var d = shGetDevice(SH_ACTIVE_ID);
-  if(!d) return;
-  d.temp = Math.max(16, Math.min(30, Number(t)||22));
-  d.ligado = true;
-  shSaveDevices();
-  renderSmartHome();
+  if(!SH_DRAFT) return;
+  SH_DRAFT.temp = Math.max(16, Math.min(30, Number(t)||22));
+  SH_DRAFT.ligado = true;
   renderModalCasa();
 }
 
 function shSetAcTimer(mins){
-  var d = shGetDevice(SH_ACTIVE_ID);
-  if(!d) return;
+  if(!SH_DRAFT) return;
   mins = Math.max(0, Math.min(720, Number(mins)||0));
-  d.timerMin = mins;
-  d.timerFim = mins > 0 ? (Date.now() + mins * 60000) : 0;
-  if(mins > 0) d.ligado = true;
-  shSaveDevices();
-  renderSmartHome();
+  SH_DRAFT.timerMin = mins;
+  SH_DRAFT.timerFim = mins > 0 ? (Date.now() + mins * 60000) : 0;
+  if(mins > 0) SH_DRAFT.ligado = true;
   renderModalCasa();
 }
 
@@ -1349,28 +2030,36 @@ function shSetAcTimerCustom(){
 
 function shAplicarAc(){
   var d = shGetDevice(SH_ACTIVE_ID);
-  if(!d) return;
-  cmdCasa(d.id, {ligado:d.ligado, temp:d.temp, timer_min:d.timerMin || 0}, d.nome, 'ajustar_ar');
-  toast(d.nome + ': ' + d.temp + '°C' + (d.timerMin ? (' · timer ' + d.timerMin + ' min') : ''));
+  if(!d || !SH_DRAFT) return;
+  var prev = shCloneObj(d);
+  d.ligado = SH_DRAFT.ligado;
+  d.temp = SH_DRAFT.temp;
+  d.timerMin = SH_DRAFT.timerMin || 0;
+  d.timerFim = SH_DRAFT.timerFim || 0;
+  d._unconfirmed = false;
+  renderSmartHome();
+  cmdCasa(d.id, {ligado:d.ligado, temp:d.temp, timer_min:d.timerMin || 0}, d.nome, 'ajustar_ar', prev);
+  toast(d.nome + ': aplicando ' + d.temp + '°C...');
   fecharModalCasa();
 }
 
 function shRoborockLimpar(lugar){
   var d = shGetDevice('aspirador');
   if(!d) return;
+  var prev = shCloneObj(d);
   d.lugar = lugar;
   d.status = 'cleaning';
   d.ligado = true;
-  shSaveDevices();
+  d._unconfirmed = false;
   renderSmartHome();
-  cmdCasa('aspirador', {ligado:true, status:'cleaning', lugar:lugar}, 'Aspirador', 'limpar_lugar');
+  cmdCasa('aspirador', {ligado:true, status:'cleaning', lugar:lugar}, 'Aspirador', 'limpar_lugar', prev);
   toast('Roborock: limpar ' + lugar);
   fecharModalCasa();
 }
 
 function shRoborockCustom(){
   var el = document.getElementById('sh-robo-custom');
-  var val = el ? el.value.trim() : '';
+  var val = el ? el.value.replace(/^\s+|\s+$/g, '') : '';
   if(!val) return;
   shRoborockLimpar(val);
 }
@@ -1378,32 +2067,50 @@ function shRoborockCustom(){
 function shRoborockStatus(status){
   var d = shGetDevice('aspirador');
   if(!d) return;
+  var prev = shCloneObj(d);
   d.status = status;
   d.ligado = (status === 'cleaning');
-  shSaveDevices();
+  d._unconfirmed = false;
   renderSmartHome();
-  cmdCasa('aspirador', {ligado:d.ligado, status:status, lugar:d.lugar || 'Casa toda'}, 'Aspirador', status);
+  cmdCasa('aspirador', {ligado:d.ligado, status:status, lugar:d.lugar || 'Casa toda'}, 'Aspirador', status, prev);
   toast(status === 'paused' ? 'Roborock pausado' : 'Roborock voltando para a base');
   fecharModalCasa();
 }
 
-function cmdCasa(device, updates, name, action){
+function cmdCasa(device, updates, name, action, prevSnap){
+  var dev = shGetDevice(device);
   fetch(HUB_URL + '/api/home', {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({token:TOKEN, device:device, name:name || device, action:action || 'update', updates:updates})
-  }).then(function(r){ return r.json(); }).then(function(d){
-    if(d && d.ok && d.home){
-      if(LAST_STATE) LAST_STATE.home = d.home;
-      syncSmartHomeFromHub(d.home);
+  }).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){
+    if(d && d.ok){
+      if(dev) dev._unconfirmed = false;
+      if(d.home){
+        if(LAST_STATE) LAST_STATE.home = d.home;
+        setVmBadge(true);
+        syncSmartHomeFromHub(d.home);
+      }
+      shSaveDevices();
       renderSmartHome();
+    } else {
+      throw new Error((d && d.erro) ? d.erro : 'resposta invalida');
     }
   }).catch(function(){
+    if(dev && prevSnap){
+      shRestoreObj(dev, prevSnap);
+      dev._unconfirmed = true;
+      shSaveDevices();
+      renderSmartHome();
+    }
     var st = document.getElementById('sh-status');
-    if(st){ st.className = 'sh-status'; st.textContent = 'Salvo no iPad (VM aguardando rota de controle Alexa)'; }
+    if(st){ st.className = 'sh-status'; st.textContent = 'Sem confirmação da VM — estado revertido'; }
+    toast((name || device) + ': sem confirmação');
   });
 }
 
-// Renderiza imediatamente na abertura (mesmo antes da VM responder)
 renderSmartHome();
 
 function adicionarCompra(e){
@@ -1541,6 +2248,11 @@ function enviarJarvis(e){
   var ta = document.getElementById('msg');
   var txt = ta.value.trim();
   if(!txt) return;
+  var parsedSplit = parseDivisaoTexto(txt);
+  if(parsedSplit && parsedSplit.partes.length >= 1 && parsedSplit.total > 0){
+    abrirSplitPreview(parsedSplit);
+    return;
+  }
   var btn = document.getElementById('send-btn');
   btn.disabled = true;
   setOrbState('thinking', 'Processando...');
@@ -1572,17 +2284,262 @@ function enviarJarvis(e){
   });
 }
 
-/* Apple Pay mode (preservado 100% do original) */
+/* Apple Pay mode + Divisao Multipla (100% Safari 12) */
 var _AP_QUEM = 'David';
+var _SP_ROWS = [];
+var _SP_NEXT_ID = 1;
+var _SP_PREVIEW_DATA = null;
 window._FATURAS_ATIVAS = null;
 window._AP_FATURA_EDITADA = false;
+
+function parseValorBR(str){
+  var s = String(str || '').replace(/[^0-9.,]/g, '');
+  if(!s) return 0;
+  var hasComma = s.indexOf(',') > -1;
+  var hasDot = s.indexOf('.') > -1;
+  if(hasComma && hasDot){
+    if(s.lastIndexOf(',') > s.lastIndexOf('.')){
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  } else if(hasDot && !hasComma){
+    var lastDot = s.lastIndexOf('.');
+    var afterDot = s.slice(lastDot + 1);
+    var beforeDot = s.slice(0, lastDot);
+    if(afterDot.length === 3 && beforeDot !== '0' && beforeDot !== ''){
+      s = s.replace(/\./g, '');
+    }
+  } else if(hasComma && !hasDot){
+    s = s.replace(/,/g, '.');
+  }
+  var n = parseFloat(s);
+  return isNaN(n) ? 0 : Math.round(n * 100) / 100;
+}
+function parseNumeroBR(v){ return parseValorBR(v); }
+
+function faturaAtivaParaCartao(cartao){
+  var cName = String(cartao || 'XP');
+  var cLow = cName.toLowerCase();
+  var fAtivas = (LAST_PAINEL && LAST_PAINEL.financas && LAST_PAINEL.financas.faturasAtivas) || window._FATURAS_ATIVAS || null;
+  if(fAtivas){
+    for(var k in fAtivas){
+      if(Object.prototype.hasOwnProperty.call(fAtivas, k) && k.toLowerCase().indexOf(cLow) > -1 && fAtivas[k]){
+        var ymA = parseYMKey(fAtivas[k]);
+        if(ymA) return ymA.yr + '-' + (ymA.mo < 10 ? '0' + ymA.mo : ymA.mo);
+      }
+    }
+  }
+  if(LAST_PAINEL && LAST_PAINEL.financas && LAST_PAINEL.financas.faturas){
+    var sel = selecionarFaturaCiclo(LAST_PAINEL.financas.faturas, cLow, fAtivas);
+    if(sel && sel.label){
+      var ymS = parseYMKey(sel.label);
+      if(ymS) return ymS.yr + '-' + (ymS.mo < 10 ? '0' + ymS.mo : ymS.mo);
+    }
+  }
+  return defaultFaturaInputYM();
+}
+
+function defaultFaturaInputYM(){
+  var c = cicloAtualYM(new Date());
+  return c.yr + '-' + (c.mo < 10 ? '0' + c.mo : c.mo);
+}
+
 function selecionarQuem(q, btn){
   _AP_QUEM = q;
   var pills = document.querySelectorAll('.ap-pill');
-  for(var i=0;i<pills.length;i++) pills[i].className = 'ap-pill';
-  if(btn) btn.className = 'ap-pill active';
+  for(var i=0;i<pills.length;i++){
+    var p = pills[i];
+    p.className = (btn ? p === btn : p.getAttribute('data-quem') === q) ? 'ap-pill active' : 'ap-pill';
+  }
   document.getElementById('ap-pessoa-box').style.display = (q === 'outro') ? 'block' : 'none';
+  document.getElementById('ap-split-box').style.display = (q === 'dividir') ? 'block' : 'none';
+  if(q === 'dividir'){
+    if(!_SP_ROWS.length){
+      spAdicionarLinha('David', '');
+      spAdicionarLinha('', '');
+    } else {
+      spRenderRows();
+    }
+  }
 }
+
+function spAdicionarLinha(pessoa, valor){
+  _AP_SPLIT_QUEUE = null;
+  _SP_ROWS.push({ id: _SP_NEXT_ID++, pessoa: pessoa || '', valor: (valor !== undefined && valor !== null && valor !== '') ? String(valor) : '' });
+  spRenderRows();
+}
+
+function spRemoverLinha(id){
+  _AP_SPLIT_QUEUE = null;
+  var next = [];
+  for(var i=0;i<_SP_ROWS.length;i++){
+    if(_SP_ROWS[i].id !== id) next.push(_SP_ROWS[i]);
+  }
+  _SP_ROWS = next;
+  spRenderRows();
+}
+
+function spAtualizarCampo(id, campo, val){
+  _AP_SPLIT_QUEUE = null;
+  for(var i=0;i<_SP_ROWS.length;i++){
+    if(_SP_ROWS[i].id === id){
+      _SP_ROWS[i][campo] = val;
+      break;
+    }
+  }
+  spAtualizarResumo();
+}
+
+function spSugerirPessoa(id, nome){
+  spAtualizarCampo(id, 'pessoa', nome);
+  spRenderRows();
+}
+
+function spCalcularRestante(){
+  var total = parseNumeroBR(document.getElementById('ap-valor').value);
+  var soma = 0;
+  for(var i=0;i<_SP_ROWS.length;i++){
+    soma += parseNumeroBR(_SP_ROWS[i].valor);
+  }
+  return {
+    total: Math.round(total * 100) / 100,
+    soma: Math.round(soma * 100) / 100,
+    falta: Math.round((total - soma) * 100) / 100
+  };
+}
+
+function spAtualizarResumo(){
+  var tEl = document.getElementById('sp-total-lbl');
+  var rEl = document.getElementById('sp-rem-lbl');
+  var bEl = document.getElementById('sp-btn-restante');
+  if(!rEl) return;
+  var calc = spCalcularRestante();
+  if(tEl) tEl.textContent = brl(calc.total);
+  if(Math.abs(calc.falta) < 0.005 && calc.total > 0){
+    rEl.className = 'sp-rem ok';
+    rEl.textContent = 'Falta alocar: R$ 0,00 (Fechado!)';
+    if(bEl) bEl.style.display = 'none';
+  } else if(calc.falta < 0){
+    rEl.className = 'sp-rem bad';
+    rEl.textContent = 'Passou ' + brl(Math.abs(calc.falta)) + ' do total';
+    if(bEl) bEl.style.display = 'none';
+  } else {
+    rEl.className = 'sp-rem warn';
+    rEl.textContent = 'Falta alocar: ' + brl(calc.falta);
+    if(bEl) bEl.style.display = calc.falta > 0.005 ? 'inline-block' : 'none';
+  }
+}
+
+function spJogarRestanteDavid(){
+  var calc = spCalcularRestante();
+  if(calc.falta <= 0.005) return;
+  var idxDavid = -1;
+  for(var i=0;i<_SP_ROWS.length;i++){
+    if(String(_SP_ROWS[i].pessoa || '').replace(/^\s+|\s+$/g, '').toLowerCase() === 'david'){
+      idxDavid = i;
+      break;
+    }
+  }
+  if(idxDavid >= 0){
+    var atual = parseNumeroBR(_SP_ROWS[idxDavid].valor);
+    _SP_ROWS[idxDavid].valor = (atual + calc.falta).toFixed(2).replace('.', ',');
+  } else {
+    _SP_ROWS.push({ id: _SP_NEXT_ID++, pessoa: 'David', valor: calc.falta.toFixed(2).replace('.', ',') });
+  }
+  spRenderRows();
+}
+
+function spRenderRows(){
+  var box = document.getElementById('sp-rows');
+  if(!box) return;
+  var sugs = ['David', 'Mari', 'Mãe', 'Amor'];
+  var html = '';
+  for(var i=0;i<_SP_ROWS.length;i++){
+    var row = _SP_ROWS[i];
+    var sugHtml = '';
+    for(var s=0;s<sugs.length;s++){
+      sugHtml += '<button type="button" class="sp-sug" onclick="spSugerirPessoa(' + row.id + ',\'' + esc(sugs[s]) + '\')">' + esc(sugs[s]) + '</button>';
+    }
+    html += '<div class="sp-row">' +
+      '<div class="sp-row-top">' +
+        '<input type="text" class="sp-pessoa" placeholder="Pessoa" value="' + esc(row.pessoa) + '" oninput="spAtualizarCampo(' + row.id + ',\'pessoa\',this.value)">' +
+        '<input type="text" class="sp-valor" placeholder="R$ 0,00" value="' + esc(row.valor) + '" oninput="spAtualizarCampo(' + row.id + ',\'valor\',this.value)">' +
+        '<button type="button" class="btn btn-sm" onclick="spRemoverLinha(' + row.id + ')">×</button>' +
+      '</div>' +
+      '<div class="sp-sugs">' + sugHtml + '</div>' +
+    '</div>';
+  }
+  box.innerHTML = html || '<p class="empty" style="margin-bottom:6px">Adicione pelo menos uma pessoa.</p>';
+  spAtualizarResumo();
+}
+
+function mapearQuemPessoa(nome){
+  var low = String(nome || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+  if(low === 'david' || low === 'eu'){
+    return { quem: 'David', pessoa: '' };
+  }
+  if(low === 'amor' || low === 'dani'){
+    return { quem: 'amor', pessoa: '' };
+  }
+  return { quem: 'outro', pessoa: String(nome || '').replace(/^\s+|\s+$/g, '') };
+}
+
+var _AP_SPLIT_QUEUE = null;
+var _PV_SPLIT_QUEUE = null;
+
+function enviarFilaSplit(items, onProgress, onDone){
+  var pendingIndices = [];
+  var okCount = 0;
+  for(var i=0;i<items.length;i++){
+    if(items[i].ok === true){
+      okCount++;
+    } else {
+      pendingIndices.push(i);
+    }
+  }
+  var pPos = 0;
+  var erros = [];
+  var ultimoSaldo = null;
+
+  function proximo(){
+    if(pPos >= pendingIndices.length){
+      onDone({ okCount: okCount, total: items.length, erros: erros, saldo: ultimoSaldo, items: items });
+      return;
+    }
+    var realIdx = pendingIndices[pPos];
+    var entry = items[realIdx];
+    var current = entry.payload || entry;
+    if(onProgress) onProgress(okCount + 1, items.length, current);
+    fetch(API_URL, {
+      method:'POST',
+      body: JSON.stringify(current)
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(d && d.ok){
+        entry.ok = true;
+        entry.erro = '';
+        okCount++;
+        if(d.financas && d.financas.aindaPossoGastar !== undefined){
+          ultimoSaldo = d.financas.aindaPossoGastar;
+        }
+      } else {
+        entry.ok = false;
+        entry.erro = (d && d.erro) ? d.erro : 'erro desconhecido';
+        erros.push(current.descricao + ': ' + entry.erro);
+      }
+      pPos++;
+      proximo();
+    }).catch(function(err){
+      entry.ok = false;
+      entry.erro = (err && err.message) ? err.message : 'erro de rede';
+      erros.push(current.descricao + ': ' + entry.erro);
+      pPos++;
+      proximo();
+    });
+  }
+  proximo();
+}
+
 function atualizarFaturaPorCartao(){
   if(window._AP_FATURA_EDITADA || !window._FATURAS_ATIVAS) return;
   var c = document.getElementById('ap-cartao').value;
@@ -1592,15 +2549,46 @@ function atualizarFaturaPorCartao(){
     document.getElementById('ap-fatura-hint').textContent = 'Fatura ativa do ' + c;
   }
 }
+
 function atualizarParcelaPreview(){
-  var v = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
+  var v = parseNumeroBR(document.getElementById('ap-valor').value);
   var p = Number(document.getElementById('ap-parcelas').value || 1);
   var el = document.getElementById('ap-parc-info');
   if(p > 1 && v > 0){
     el.style.display = 'block';
     el.textContent = p + 'x de ' + brl(v / p) + ' nas próximas ' + p + ' faturas';
   } else { el.style.display = 'none'; }
+  spAtualizarResumo();
 }
+
+function abrirTelaApplePayComDados(dados){
+  document.getElementById('main-shell').style.display = 'none';
+  document.getElementById('dock').style.display = 'none';
+  document.getElementById('ap-wrap').style.display = 'block';
+  if(dados.cartao) document.getElementById('ap-cartao').value = dados.cartao;
+  if(dados.total) document.getElementById('ap-valor').value = Number(dados.total).toFixed(2).replace('.', ',');
+  if(dados.descricao) document.getElementById('ap-desc').value = dados.descricao;
+  document.getElementById('ap-fatura').value = dados.fatura || defaultFaturaInputYM();
+  if(dados.parcelas) document.getElementById('ap-parcelas').value = String(dados.parcelas);
+  _SP_ROWS = [];
+  if(dados.partes && dados.partes.length){
+    for(var i=0;i<dados.partes.length;i++){
+      _SP_ROWS.push({
+        id: _SP_NEXT_ID++,
+        pessoa: dados.partes[i].pessoa,
+        valor: Number(dados.partes[i].valor).toFixed(2).replace('.', ',')
+      });
+    }
+  }
+  atualizarParcelaPreview();
+  selecionarQuem('dividir', null);
+  fetch(API_URL + '?modo=faturas_ativas&token=' + encodeURIComponent(TOKEN))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.ok && d.faturasAtivas){ window._FATURAS_ATIVAS = d.faturasAtivas; atualizarFaturaPorCartao(); }
+    }).catch(function(){});
+}
+
 function iniciarModoApplePay(){
   if((location.search || '').indexOf('applepay') < 0) return false;
   document.getElementById('main-shell').style.display = 'none';
@@ -1619,11 +2607,8 @@ function iniciarModoApplePay(){
   var vRaw = getP('valor').replace(/[^0-9.,]/g,'').replace(',','.');
   if(vRaw) document.getElementById('ap-valor').value = vRaw;
   document.getElementById('ap-desc').value = getP('loja') || getP('desc') || 'Compra Apple Pay';
-  var now = new Date();
-  var mm = now.getMonth() + 1;
-  var ym = now.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm);
   var fatP = getP('fatura');
-  document.getElementById('ap-fatura').value = fatP || ym;
+  document.getElementById('ap-fatura').value = fatP || defaultFaturaInputYM();
   if(fatP) window._AP_FATURA_EDITADA = true;
   atualizarParcelaPreview();
   fetch(API_URL + '?modo=faturas_ativas&token=' + encodeURIComponent(TOKEN))
@@ -1633,22 +2618,84 @@ function iniciarModoApplePay(){
     }).catch(function(){});
   return true;
 }
+
 function confirmarApplePay(e){
   e.preventDefault();
-  var valor = Number(String(document.getElementById('ap-valor').value || '').replace(/[^0-9.,]/g,'').replace(',','.')) || 0;
+  var valor = parseNumeroBR(document.getElementById('ap-valor').value);
   if(valor <= 0){ toast('Informe um valor válido.'); return; }
-  var pessoa = document.getElementById('ap-pessoa').value.trim();
-  if(_AP_QUEM === 'outro' && !pessoa){ toast('Digite o nome.'); return; }
+  var cartao = document.getElementById('ap-cartao').value;
+  var fatura = document.getElementById('ap-fatura').value.replace(/^\s+|\s+$/g, '');
+  var parcelas = Number(document.getElementById('ap-parcelas').value || 1);
+  var descBase = document.getElementById('ap-desc').value.replace(/^\s+|\s+$/g, '') || 'Compra Apple Pay';
   var btn = document.getElementById('ap-btn');
   var st = document.getElementById('ap-status');
+
+  if(_AP_QUEM === 'dividir'){
+    var calc = spCalcularRestante();
+    if(Math.abs(calc.falta) > 0.01){
+      toast('A soma das partes precisa fechar com o total (' + brl(calc.total) + ').');
+      return;
+    }
+    if(!_AP_SPLIT_QUEUE){
+      var built = [];
+      for(var i=0;i<_SP_ROWS.length;i++){
+        var nm = String(_SP_ROWS[i].pessoa || '').replace(/^\s+|\s+$/g, '');
+        var vl = parseValorBR(_SP_ROWS[i].valor);
+        if(!nm || vl <= 0){
+          toast('Preencha nome e valor válido em todas as linhas.');
+          return;
+        }
+        var mp = mapearQuemPessoa(nm);
+        built.push({
+          ok: false,
+          erro: '',
+          payload: {
+            token: TOKEN,
+            acao: 'registrar_applepay',
+            cartao: cartao,
+            valor: vl,
+            fatura: fatura,
+            parcelas: parcelas,
+            descricao: descBase + ' - parte ' + nm,
+            quem: mp.quem,
+            pessoa: mp.pessoa
+          }
+        });
+      }
+      if(!built.length){ toast('Adicione ao menos uma pessoa.'); return; }
+      _AP_SPLIT_QUEUE = built;
+    }
+    btn.disabled = true;
+    st.style.display = 'block';
+    enviarFilaSplit(_AP_SPLIT_QUEUE, function(num, tot){
+      btn.textContent = 'Enviando ' + num + '/' + tot + '...';
+      st.innerHTML = '<div style="padding:10px;border-radius:8px;background:rgba(14,165,233,.15);color:#7DF9FF">Enviando parte ' + num + '/' + tot + '...</div>';
+    }, function(res){
+      var okMsg = '<b>' + res.okCount + '/' + res.total + ' parte(s) registrada(s)!</b>';
+      if(res.saldo !== null) okMsg += ' Ainda pode gastar: <b>' + brl(res.saldo) + '</b>';
+      if(res.erros.length){
+        st.innerHTML = '<div style="padding:10px;border-radius:8px;background:rgba(239,68,68,.2);color:#F87171">' + okMsg + '<br>Erros:<br>' + esc(res.erros.join(' | ')) + '</div>';
+        btn.disabled = false;
+        btn.textContent = 'Tentar novamente';
+      } else {
+        st.innerHTML = '<div style="padding:10px;border-radius:8px;background:rgba(16,185,129,.2);color:#34D399">' + okMsg + '</div>';
+        btn.textContent = 'Confirmado';
+        _AP_SPLIT_QUEUE = null;
+      }
+    });
+    return;
+  }
+
+  var pessoa = document.getElementById('ap-pessoa').value.trim();
+  if(_AP_QUEM === 'outro' && !pessoa){ toast('Digite o nome.'); return; }
   btn.disabled = true; btn.textContent = 'Registrando...';
   fetch(API_URL, {
     method:'POST',
     body: JSON.stringify({
-      token:TOKEN, acao:'registrar_applepay', cartao:document.getElementById('ap-cartao').value,
-      valor:valor, fatura:document.getElementById('ap-fatura').value.trim(),
-      parcelas:Number(document.getElementById('ap-parcelas').value || 1),
-      descricao:document.getElementById('ap-desc').value.trim(), quem:_AP_QUEM, pessoa:pessoa
+      token:TOKEN, acao:'registrar_applepay', cartao:cartao,
+      valor:valor, fatura:fatura,
+      parcelas:parcelas,
+      descricao:descBase, quem:_AP_QUEM, pessoa:pessoa
     })
   }).then(function(r){ return r.json(); }).then(function(d){
     if(d.ok){
@@ -1659,12 +2706,576 @@ function confirmarApplePay(e){
   }).catch(function(err){ toast('Erro: ' + err.message); btn.disabled = false; btn.textContent = 'Confirmar e Registrar'; });
 }
 
+/* Parser de divisao multipla em texto livre no chat */
+function parseDivisaoTexto(txt){
+  var raw = String(txt || '').replace(/^\s+|\s+$/g, '');
+  if(raw.indexOf(';') < 0) return null;
+
+  var splitPartesStr = '';
+  var headStr = '';
+  var mParen = raw.match(/^(.*?)\(([^()]*;[^()]*)\)\s*$/);
+  if(mParen){
+    headStr = mParen[1].replace(/^\s+|\s+$/g, '');
+    splitPartesStr = mParen[2];
+  } else {
+    var dashIdx = raw.indexOf(' - ');
+    if(dashIdx < 0) dashIdx = raw.indexOf('-');
+    if(dashIdx < 0) return null;
+    headStr = raw.slice(0, dashIdx).replace(/^\s+|\s+$/g, '');
+    splitPartesStr = raw.slice(dashIdx + (raw.slice(dashIdx, dashIdx + 3) === ' - ' ? 3 : 1));
+  }
+
+  var mTotal = headStr.match(/(\d+(?:[.,]\d{1,2})?)/);
+  if(!mTotal) return null;
+  var total = parseNumeroBR(mTotal[1]);
+  if(total <= 0) return null;
+
+  var cartao = 'XP';
+  var headLow = headStr.toLowerCase();
+  if(headLow.indexOf('inter') > -1) cartao = 'Inter';
+  else if(headLow.indexOf('nubank') > -1 || /\bnu\b/.test(headLow)) cartao = 'Nubank';
+  else if(headLow.indexOf('xp') > -1) cartao = 'XP';
+
+  var desc = headStr
+    .replace(mTotal[0], '')
+    .replace(/\b(xp|inter|nubank|nu|r\$)\b/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s,:-]+|[\s,:-]+$/g, '') || 'Compra dividida';
+
+  var rawParts = splitPartesStr.split(';');
+  var partes = [];
+  var soma = 0;
+  var temDavid = false;
+
+  for(var i=0;i<rawParts.length;i++){
+    var seg = rawParts[i].replace(/^\s+|\s+$/g, '');
+    if(!seg) continue;
+    var mp = seg.match(/^(\d+(?:[.,]\d{1,2})?)\s+(.+)$/);
+    var mp2 = !mp ? seg.match(/^(.+?)\s+(\d+(?:[.,]\d{1,2})?)$/) : null;
+    var val = 0, pessoa = '';
+    if(mp){ val = parseNumeroBR(mp[1]); pessoa = mp[2]; }
+    else if(mp2){ pessoa = mp2[1]; val = parseNumeroBR(mp2[2]); }
+    else continue;
+    pessoa = pessoa.replace(/^\s+|\s+$/g, '');
+    if(!pessoa || val <= 0) continue;
+    if(pessoa.toLowerCase() === 'david' || pessoa.toLowerCase() === 'eu') temDavid = true;
+    partes.push({ pessoa: pessoa, valor: val });
+    soma += val;
+  }
+  if(!partes.length) return null;
+  soma = Math.round(soma * 100) / 100;
+  var falta = Math.round((total - soma) * 100) / 100;
+  if(falta > 0.01 && !temDavid){
+    partes.push({ pessoa: 'David', valor: falta, autoRestante: true });
+    soma = total;
+  }
+  return {
+    descricao: desc,
+    total: total,
+    cartao: cartao,
+    fatura: faturaAtivaParaCartao(cartao),
+    parcelas: 1,
+    partes: partes,
+    soma: soma
+  };
+}
+
+function abrirSplitPreview(data){
+  _SP_PREVIEW_DATA = data;
+  _PV_SPLIT_QUEUE = null;
+  var meta = document.getElementById('sp-pv-meta');
+  var lines = document.getElementById('sp-pv-lines');
+  var st = document.getElementById('sp-pv-status');
+  var btn = document.getElementById('sp-pv-confirm');
+  if(st){ st.style.display = 'none'; st.innerHTML = ''; }
+  if(btn){ btn.disabled = false; btn.textContent = 'Confirmar e Registrar (' + data.partes.length + ' partes)'; }
+  if(meta){
+    meta.innerHTML = '<b>' + esc(data.descricao) + '</b> · Total: <b>' + brl(data.total) + '</b> · Cartão: <b>' + esc(data.cartao) + '</b> · Fatura: <b>' + esc(data.fatura) + '</b>';
+  }
+  var h = '';
+  for(var i=0;i<data.partes.length;i++){
+    var p = data.partes[i];
+    var mp = mapearQuemPessoa(p.pessoa);
+    var tag = mp.quem === 'David' ? '100%' : (mp.quem === 'amor' ? '50/50' : 'devedor');
+    h += '<div class="sp-preview-line"><span>' + esc(p.pessoa) + ' <span class="tag">' + tag + '</span>' + (p.autoRestante ? ' <span class="tag cyan">restante</span>' : '') + '</span><b>' + brl(p.valor) + '</b></div>';
+  }
+  if(Math.abs(data.total - data.soma) > 0.01){
+    h += '<div style="margin-top:6px;font-size:12px;color:#F87171">Atenção: soma (' + brl(data.soma) + ') difere do total (' + brl(data.total) + '). Use "Editar na divisão" para ajustar.</div>';
+  }
+  if(lines) lines.innerHTML = h;
+  document.getElementById('split-preview-modal').className = 'modal-bg open';
+}
+
+function fecharSplitPreview(){
+  document.getElementById('split-preview-modal').className = 'modal-bg';
+}
+
+function editarSplitPreviewNoApplePay(){
+  var data = _SP_PREVIEW_DATA;
+  fecharSplitPreview();
+  if(data) abrirTelaApplePayComDados(data);
+}
+
+function confirmarSplitPreview(){
+  var data = _SP_PREVIEW_DATA;
+  if(!data) return;
+  if(Math.abs(data.total - data.soma) > 0.01){
+    toast('Soma não fecha com o total. Clique em "Editar na divisão".');
+    return;
+  }
+  if(!_PV_SPLIT_QUEUE){
+    var builtPv = [];
+    for(var i=0;i<data.partes.length;i++){
+      var p = data.partes[i];
+      var mp = mapearQuemPessoa(p.pessoa);
+      builtPv.push({
+        ok: false,
+        erro: '',
+        payload: {
+          token: TOKEN,
+          acao: 'registrar_applepay',
+          cartao: data.cartao,
+          valor: p.valor,
+          fatura: data.fatura,
+          parcelas: data.parcelas || 1,
+          descricao: data.descricao + ' - parte ' + p.pessoa,
+          quem: mp.quem,
+          pessoa: mp.pessoa
+        }
+      });
+    }
+    _PV_SPLIT_QUEUE = builtPv;
+  }
+  var btn = document.getElementById('sp-pv-confirm');
+  var st = document.getElementById('sp-pv-status');
+  btn.disabled = true;
+  st.style.display = 'block';
+  enviarFilaSplit(_PV_SPLIT_QUEUE, function(num, tot){
+    btn.textContent = 'Enviando ' + num + '/' + tot + '...';
+    st.innerHTML = '<span style="color:#7DF9FF">Enviando parte ' + num + '/' + tot + '...</span>';
+  }, function(res){
+    var msg = res.okCount + '/' + res.total + ' parte(s) registrada(s)!';
+    if(res.erros.length){
+      st.innerHTML = '<span style="color:#F87171">' + esc(msg) + ' Erros: ' + esc(res.erros.join(' | ')) + '</span>';
+      btn.disabled = false;
+      btn.textContent = 'Tentar novamente';
+    } else {
+      st.innerHTML = '<span style="color:#34D399"><b>' + esc(msg) + '</b></span>';
+      document.getElementById('msg').value = '';
+      setOrbState('', 'Divisão registrada: ' + data.descricao + ' (' + res.okCount + ' partes).');
+      carregarPainel();
+      setTimeout(fecharSplitPreview, 1200);
+    }
+  });
+}
+
+function confirmarPrepararCasa(){
+  if(!confirm('Ligar o ar-condicionado em 22°C e iniciar o Roborock agora?')) return;
+  perguntarRapido('Ligar o ar-condicionado em 22 graus e iniciar Roborock');
+}
+
+function updateNightMode(){
+  var hr = (new Date()).getHours();
+  var isNight = (hr >= 22 || hr < 7);
+  var root = document.documentElement;
+  var cls = root.className || '';
+  var hasNight = /(^|\s)night(\s|$)/.test(cls);
+  if(isNight && !hasNight){
+    root.className = (cls ? cls + ' ' : '') + 'night';
+  } else if(!isNight && hasNight){
+    root.className = cls.replace(/(^|\s)night(\s|$)/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+}
+
+function toggleModoVisita(){
+  var root = document.documentElement;
+  var cls = root.className || '';
+  var hasV = /(^|\s)visita(\s|$)/.test(cls);
+  if(hasV){
+    root.className = cls.replace(/(^|\s)visita(\s|$)/g, ' ').replace(/^\s+|\s+$/g, '');
+    toast('Modo Visita desligado');
+  } else {
+    root.className = (cls ? cls + ' ' : '') + 'visita';
+    toast('Modo Visita ativo (finanças ocultas)');
+  }
+  var btn = document.getElementById('btn-visita');
+  if(btn) btn.textContent = hasV ? 'Modo Visita' : 'Visita: ON';
+}
+
+
+/* === V5: PERFIL SALA/QUARTO + ROTINAS + METRONOMO + PORTA-RETRATO === */
+var PERFIL_ATUAL = 'quarto';
+
+function detectarPerfilInicial(){
+  var q = location.search || '';
+  var mp = q.match(/[?&]perfil=(sala|quarto)/i);
+  if(mp){
+    var pUrl = mp[1].toLowerCase();
+    lsSet('jarvis_perfil', pUrl);
+    return pUrl;
+  }
+  var saved = lsGet('jarvis_perfil', 'quarto');
+  return (saved === 'sala') ? 'sala' : 'quarto';
+}
+
+function aplicarPerfil(perfil, salvar){
+  PERFIL_ATUAL = (perfil === 'sala') ? 'sala' : 'quarto';
+  if(salvar) lsSet('jarvis_perfil', PERFIL_ATUAL);
+  var root = document.documentElement;
+  var cls = (root.className || '').replace(/(^|\s)perfil-(sala|quarto)(\s|$)/g, ' ').replace(/^\s+|\s+$/g, '');
+  root.className = (cls ? cls + ' ' : '') + 'perfil-' + PERFIL_ATUAL;
+  var btn = document.getElementById('btn-perfil');
+  if(btn) btn.textContent = (PERFIL_ATUAL === 'sala') ? 'Perfil: Sala · Piano' : 'Perfil: Quarto';
+}
+
+function togglePerfil(){
+  var next = (PERFIL_ATUAL === 'sala') ? 'quarto' : 'sala';
+  aplicarPerfil(next, true);
+  toast(next === 'sala' ? 'Perfil Sala · Piano ativo' : 'Perfil Quarto (completo) ativo');
+  if(next === 'quarto') focarAba('tudo');
+}
+
+function irParaSecao(sec, targetId){
+  focarAba(sec);
+  setTimeout(function(){
+    var el = document.getElementById(targetId);
+    if(el && typeof el.scrollIntoView === 'function'){
+      try { el.scrollIntoView(true); } catch(e){}
+    }
+  }, 60);
+}
+
+function salaSetDevice(id, ligar){
+  var d = shGetDevice(id);
+  if(!d) return;
+  var prev = shCloneObj(d);
+  d.ligado = !!ligar;
+  d._unconfirmed = false;
+  var updates = { ligado: d.ligado };
+  if(!d.ligado && d.tipo === 'ac'){
+    d.timerMin = 0;
+    d.timerFim = 0;
+    updates.timer_min = 0;
+  }
+  renderSmartHome();
+  cmdCasa(d.id, updates, d.nome, d.ligado ? 'ligar' : 'desligar', prev);
+}
+
+function executarRotinaSala(rotina){
+  if(rotina === 'jogar'){
+    salaSetDevice('xbox', true);
+    salaSetDevice('tv', true);
+    salaSetDevice('ar_sala', true);
+    toast('Rotina: Vamos jogar');
+  } else if(rotina === 'parar_jogar'){
+    salaSetDevice('xbox', false);
+    salaSetDevice('tv', false);
+    salaSetDevice('ar_sala', false);
+    toast('Rotina: Parei de jogar');
+  } else if(rotina === 'tv'){
+    salaSetDevice('tv', true);
+    salaSetDevice('ar_sala', true);
+    toast('Rotina: Ver TV');
+  } else if(rotina === 'desligar_tudo'){
+    salaSetDevice('xbox', false);
+    salaSetDevice('tv', false);
+    salaSetDevice('ar_sala', false);
+    toast('Rotina: Desligar tudo');
+  }
+}
+
+/* Metronomo (AudioContext compativel com Safari 12, SEM diapasao 440 Hz) */
+var METRO_BPM = 90;
+var METRO_BEATS = 4;
+var METRO_RUNNING = false;
+var METRO_TIMER = null;
+var METRO_BEAT_IDX = 0;
+var METRO_CTX = null;
+var METRO_TAPS = [];
+
+function metroGetCtx(){
+  if(!METRO_CTX){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC){
+      try { METRO_CTX = new AC(); } catch(e){}
+    }
+  }
+  if(METRO_CTX && METRO_CTX.state === 'suspended'){
+    try { METRO_CTX.resume(); } catch(e){}
+  }
+  return METRO_CTX;
+}
+
+function metroClickSound(isAccent){
+  var ctx = metroGetCtx();
+  if(!ctx) return;
+  try {
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    var now = ctx.currentTime;
+    osc.type = 'triangle';
+    osc.frequency.value = isAccent ? 1200 : 850;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(isAccent ? 0.35 : 0.22, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  } catch(e){}
+}
+
+function metroTick(){
+  if(!METRO_RUNNING) return;
+  var isAccent = (METRO_BEAT_IDX === 0);
+  metroClickSound(isAccent);
+  var dot = document.getElementById('metro-dot');
+  if(dot){
+    dot.className = isAccent ? 'metro-dot accent' : 'metro-dot beat';
+    setTimeout(function(){
+      if(dot) dot.className = 'metro-dot';
+    }, 110);
+  }
+  METRO_BEAT_IDX = (METRO_BEAT_IDX + 1) % METRO_BEATS;
+}
+
+function metroRestartInterval(){
+  if(METRO_TIMER) clearInterval(METRO_TIMER);
+  if(!METRO_RUNNING) return;
+  var ms = Math.round(60000 / METRO_BPM);
+  METRO_TIMER = setInterval(metroTick, ms);
+}
+
+function metroAtualizarUI(){
+  var bpmEl = document.getElementById('metro-bpm');
+  var btnEl = document.getElementById('metro-play');
+  if(bpmEl) bpmEl.textContent = String(METRO_BPM);
+  if(btnEl) btnEl.textContent = METRO_RUNNING ? 'Stop' : 'Play';
+}
+
+function metroAjustarBpm(delta){
+  METRO_BPM = Math.max(40, Math.min(220, METRO_BPM + Number(delta || 0)));
+  metroAtualizarUI();
+  if(METRO_RUNNING) metroRestartInterval();
+}
+
+function metroMudarCompasso(val){
+  var b = parseInt(val, 10);
+  if(b === 2 || b === 3 || b === 4 || b === 6){
+    METRO_BEATS = b;
+    METRO_BEAT_IDX = 0;
+  }
+}
+
+function metroTap(){
+  var now = Date.now();
+  if(METRO_TAPS.length && (now - METRO_TAPS[METRO_TAPS.length - 1] > 2500)){
+    METRO_TAPS = [];
+  }
+  METRO_TAPS.push(now);
+  if(METRO_TAPS.length > 5) METRO_TAPS.shift();
+  if(METRO_TAPS.length >= 2){
+    var sum = 0;
+    for(var i=1;i<METRO_TAPS.length;i++){
+      sum += (METRO_TAPS[i] - METRO_TAPS[i-1]);
+    }
+    var avg = sum / (METRO_TAPS.length - 1);
+    if(avg > 0){
+      METRO_BPM = Math.max(40, Math.min(220, Math.round(60000 / avg)));
+      metroAtualizarUI();
+      if(METRO_RUNNING) metroRestartInterval();
+    }
+  }
+}
+
+function metroToggle(){
+  METRO_RUNNING = !METRO_RUNNING;
+  if(METRO_RUNNING){
+    METRO_BEAT_IDX = 0;
+    metroGetCtx();
+    metroAtualizarUI();
+    metroTick();
+    metroRestartInterval();
+    resetInatividadePorta();
+  } else {
+    if(METRO_TIMER){ clearInterval(METRO_TIMER); METRO_TIMER = null; }
+    var dot = document.getElementById('metro-dot');
+    if(dot) dot.className = 'metro-dot';
+    metroAtualizarUI();
+    resetInatividadePorta();
+  }
+}
+
+/* Porta-Retrato (#porta) */
+var PORTA_OPEN = false;
+var PORTA_IDLE_TIMER = null;
+var PORTA_SLIDE_TIMER = null;
+var PORTA_FOTOS = [];
+var PORTA_IDX = 0;
+var PORTA_IDLE_MS = 120000;
+
+function resetInatividadePorta(){
+  if(PORTA_IDLE_TIMER) clearTimeout(PORTA_IDLE_TIMER);
+  if(PORTA_OPEN) return;
+  PORTA_IDLE_TIMER = setTimeout(function(){
+    if(!METRO_RUNNING && !PORTA_OPEN){
+      abrirPortaRetrato();
+    }
+  }, PORTA_IDLE_MS);
+}
+
+function portaMostrarMsg(msg){
+  var img = document.getElementById('porta-img');
+  var emp = document.getElementById('porta-empty');
+  var empMsg = document.getElementById('porta-empty-msg');
+  if(img){ img.className = ''; img.style.display = 'none'; }
+  if(emp) emp.style.display = 'block';
+  if(empMsg) empMsg.textContent = msg;
+}
+
+function portaExibirFotoAtual(){
+  if(!PORTA_FOTOS.length){
+    portaMostrarMsg('Aguardando fotos em /api/fotos');
+    return;
+  }
+  var url = PORTA_FOTOS[PORTA_IDX % PORTA_FOTOS.length];
+  if(typeof url === 'object' && url){ url = url.url || url.src || ''; }
+  if(!url){
+    portaMostrarMsg('Aguardando fotos em /api/fotos');
+    return;
+  }
+  var img = document.getElementById('porta-img');
+  var emp = document.getElementById('porta-empty');
+  if(!img) return;
+  img.className = '';
+  img.onload = function(){
+    if(emp) emp.style.display = 'none';
+    img.style.display = 'block';
+    setTimeout(function(){ img.className = 'visible'; }, 30);
+  };
+  img.onerror = function(){
+    portaMostrarMsg('Aguardando fotos em /api/fotos');
+  };
+  img.src = url;
+  PORTA_IDX = (PORTA_IDX + 1) % PORTA_FOTOS.length;
+}
+
+function carregarFotosPorta(){
+  if(!TOKEN){
+    portaMostrarMsg('Configure o Token em Config para carregar /api/fotos');
+    return;
+  }
+  fetch(HUB_URL + '/api/fotos?token=' + encodeURIComponent(TOKEN))
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(d){
+      var lista = [];
+      if(d && d.fotos && d.fotos.length) lista = d.fotos;
+      else if(d && d.items && d.items.length) lista = d.items;
+      else if(Object.prototype.toString.call(d) === '[object Array]') lista = d;
+      PORTA_FOTOS = lista;
+      PORTA_IDX = 0;
+      if(!PORTA_FOTOS.length){
+        portaMostrarMsg('Aguardando fotos em /api/fotos');
+      } else {
+        portaExibirFotoAtual();
+        if(PORTA_SLIDE_TIMER) clearInterval(PORTA_SLIDE_TIMER);
+        PORTA_SLIDE_TIMER = setInterval(function(){
+          if(PORTA_OPEN && PORTA_FOTOS.length > 1) portaExibirFotoAtual();
+        }, 12000);
+      }
+    })
+    .catch(function(){
+      PORTA_FOTOS = [];
+      portaMostrarMsg('Aguardando fotos em /api/fotos');
+    });
+}
+
+function abrirPortaRetrato(){
+  var el = document.getElementById('porta');
+  if(!el) return;
+  PORTA_OPEN = true;
+  if(PORTA_IDLE_TIMER){ clearTimeout(PORTA_IDLE_TIMER); PORTA_IDLE_TIMER = null; }
+  updateClock();
+  el.className = 'open';
+  carregarFotosPorta();
+}
+
+function fecharPortaRetratoEvento(e){
+  if(e){
+    if(typeof e.preventDefault === 'function') e.preventDefault();
+    if(typeof e.stopPropagation === 'function') e.stopPropagation();
+  }
+  if(!PORTA_OPEN) return;
+  PORTA_OPEN = false;
+  var el = document.getElementById('porta');
+  if(el) el.className = '';
+  if(PORTA_SLIDE_TIMER){ clearInterval(PORTA_SLIDE_TIMER); PORTA_SLIDE_TIMER = null; }
+  resetInatividadePorta();
+}
+
+function initInatividadePorta(){
+  var evs = ['mousemove', 'touchstart', 'click', 'keydown'];
+  for(var i=0;i<evs.length;i++){
+    document.addEventListener(evs[i], function(){
+      if(!PORTA_OPEN) resetInatividadePorta();
+    }, false);
+  }
+  resetInatividadePorta();
+}
+
+aplicarPerfil(detectarPerfilInicial(), false);
+initInatividadePorta();
+
 updateWakeUI();
 updateShopEmailsUI();
+updateTokenBannerUI();
+updateClock();
+updateNightMode();
+if(/OS 12_|iPad/i.test(navigator.userAgent)){
+  LOW_POWER = true;
+  updateBodyClasses();
+}
 if(!iniciarModoApplePay()){
   carregarTudo();
-  setInterval(carregarHubState, 20000);
+  setInterval(updateClock, 15000);
+  setInterval(updateNightMode, 60000);
+  setInterval(carregarHubState, 60000);
+  setInterval(carregarPainel, 180000);
+  setInterval(carregarClima, 600000);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){
+      updateClock();
+      updateNightMode();
+      carregarHubState();
+      carregarPainel();
+      carregarClima();
+    }
+  });
 }
 </script>
+<!-- Porta-Retrato em tela cheia -->
+<div id="porta" onclick="fecharPortaRetratoEvento(event)" ontouchstart="fecharPortaRetratoEvento(event)">
+  <div class="porta-frame">
+    <img id="porta-img" alt="Porta-Retrato" style="display:none">
+    <div id="porta-empty">
+      <b>Porta-Retrato</b>
+      <span id="porta-empty-msg">Aguardando fotos em /api/fotos</span>
+    </div>
+  </div>
+  <div class="porta-bar">
+    <div class="filete-carmesim" style="margin:0 0 6px"></div>
+    <div class="porta-info">
+      <div>
+        <div id="porta-clock">--:--</div>
+        <div id="porta-date">--</div>
+      </div>
+      <div id="porta-wx">Lourdes · --°C</div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
