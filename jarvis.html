@@ -400,6 +400,45 @@ html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!i
 #porta-wx{font-size:16px;color:#C9A15A;font-weight:600;text-align:right}
 #porta-date{font-size:12px;color:#B9A58C;margin-top:2px}
 
+
+/* === V6: ROTINAS CUSTOM + TIMER/CRONOMETRO + MODO FOCO === */
+.piano-key-wrap{position:relative}
+.piano-key.key-add{background:#1C1412;color:#C9A15A;border:1px dashed #C9A15A;border-bottom:4px solid #C9A15A}
+.piano-key.key-add small{color:#B9A58C}
+.piano-key-edit{position:absolute;top:4px;right:4px;min-height:26px!important;padding:2px 7px!important;font-size:11px!important;border-radius:6px;background:#231815!important;border:1px solid #C9A15A!important;color:#C9A15A!important;cursor:pointer}
+.rot-dev-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px -4px}
+.rot-dev-col{width:50%;padding:0 4px 6px}
+@media (max-width:420px){.rot-dev-col{width:100%}}
+.rot-dev-lbl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#0F0B0A;border:1px solid #4A2F22;border-radius:8px;padding:7px 9px;font-size:13px;color:#F2E8D5;cursor:pointer}
+.rot-dev-lbl input{margin-right:8px}
+
+#timer-panel{display:none;margin-bottom:14px}
+#timer-panel.open{display:block}
+.tm-modes{display:-webkit-flex;display:flex;margin-bottom:10px}
+.tm-modes .btn{-webkit-flex:1;flex:1;margin-right:6px}
+.tm-modes .btn:last-child{margin-right:0}
+.tm-display{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:56px;line-height:1.05;text-align:center;color:#F2E8D5;padding:14px 8px;background:#0F0B0A;border:1px solid #4A2F22;border-radius:12px;margin-bottom:10px;letter-spacing:.03em}
+.tm-display.alarm{background:#9E1B32;border-color:#C9A15A;color:#F2E8D5}
+.tm-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;margin-bottom:8px}
+.tm-row>*{margin:0 4px 6px}
+.tm-inputs{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;margin-bottom:10px}
+.tm-inputs input{width:78px!important;text-align:center;font-size:16px!important}
+.tm-inputs span{color:#B9A58C;margin:0 8px;font-size:13px}
+.tm-laps{max-height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0F0B0A;border:1px solid #4A2F22;border-radius:10px;padding:6px 10px;margin-top:8px}
+.tm-lap{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #2A1D18;color:#F2E8D5}
+.tm-lap:last-child{border-bottom:0}
+.tm-lap span{color:#C9A15A;font-weight:600}
+
+#timer-focus{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:#0F0B0A;z-index:1300;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:20px;text-align:center}
+#timer-focus.open{display:-webkit-flex;display:flex}
+#tm-focus-mode{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:#C9A15A;margin-bottom:10px}
+#tm-focus-clock{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:84px;line-height:1;color:#F2E8D5;margin-bottom:24px}
+#tm-focus-clock.alarm{color:#C9A15A}
+@media (max-width:600px){
+  .tm-display{font-size:44px}
+  #tm-focus-clock{font-size:58px}
+}
+
 </style>
 </head>
 <body>
@@ -483,6 +522,8 @@ html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!i
       <button type="button" class="btn" id="btn-wake" onclick="toggleWakeListening()">Ditado: Teclado</button>
       <button type="button" class="btn" id="btn-car" onclick="toggleCarMode()">Modo Carro</button>
       <button type="button" class="btn" id="btn-perfil" onclick="togglePerfil()">Perfil: Quarto</button>
+      <button type="button" class="btn" id="btn-timer-top" onclick="toggleTimerPanel(true)">Timer</button>
+      <button type="button" class="btn" id="btn-porta-top" onclick="abrirPortaRetrato()">Porta-Retrato</button>
       <button type="button" class="btn btn-visita" id="btn-visita" onclick="toggleModoVisita()">Modo Visita</button>
       <button type="button" class="btn" id="btn-voice" onclick="toggleAutoVoice()">Voz: ON</button>
       <button type="button" class="btn" onclick="openConfig()">Config</button>
@@ -559,20 +600,7 @@ html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!i
         <span class="tag ok">Amazon Fire HD 6</span>
       </div>
       <div class="filete-carmesim"></div>
-      <div class="piano-keys">
-        <div class="piano-key-col">
-          <button type="button" class="piano-key" onclick="executarRotinaSala('jogar')">Vamos jogar<small>Xbox · TV · Ar da sala</small></button>
-        </div>
-        <div class="piano-key-col">
-          <button type="button" class="piano-key" onclick="executarRotinaSala('parar_jogar')">Parei de jogar<small>Desliga Xbox · TV · Ar</small></button>
-        </div>
-        <div class="piano-key-col">
-          <button type="button" class="piano-key" onclick="executarRotinaSala('tv')">Ver TV<small>TV · Ar da sala</small></button>
-        </div>
-        <div class="piano-key-col">
-          <button type="button" class="piano-key" onclick="executarRotinaSala('desligar_tudo')">Desligar tudo<small>Xbox · TV · Ar da sala</small></button>
-        </div>
-      </div>
+      <div class="piano-keys" id="sala-keys"></div>
       <div class="sala-shortcuts">
         <button type="button" class="btn sala-sc-btn" onclick="irParaSecao('restaurantes','rest-cards')">Ver Duo Gourmet</button>
         <button type="button" class="btn sala-sc-btn" onclick="irParaSecao('restaurantes','movie-cards')">Cinema</button>
@@ -602,6 +630,53 @@ html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!i
       </div>
     </section>
 
+    <!-- TIMER & CRONOMETRO COMPARTILHADO (SALA E QUARTO) -->
+    <section class="panel" id="timer-panel">
+      <div class="flex-between" style="margin-bottom:8px">
+        <h2 style="margin:0">Timer &amp; Cronômetro</h2>
+        <div>
+          <button type="button" class="btn btn-sm" onclick="abrirTimerFocus()" style="margin-right:4px">Modo Foco</button>
+          <button type="button" class="btn btn-sm" onclick="toggleTimerPanel(false)">Fechar</button>
+        </div>
+      </div>
+      <div class="tm-modes">
+        <button type="button" class="btn btn-accent" id="tm-tab-timer" onclick="tmSetModo('timer')">Timer (regressivo)</button>
+        <button type="button" class="btn" id="tm-tab-sw" onclick="tmSetModo('sw')">Cronômetro</button>
+      </div>
+      <div class="tm-display" id="tm-display">25:00</div>
+
+      <div id="tm-box-timer">
+        <div class="tm-row">
+          <button type="button" class="btn btn-sm" onclick="tmPreset(15)">15 min</button>
+          <button type="button" class="btn btn-sm" onclick="tmPreset(25)">25 min</button>
+          <button type="button" class="btn btn-sm" onclick="tmPreset(45)">45 min</button>
+          <button type="button" class="btn btn-sm" onclick="tmPreset(60)">60 min</button>
+        </div>
+        <div class="tm-inputs">
+          <input type="number" id="tm-in-min" min="0" max="999" value="25" onchange="tmAplicarInputs()">
+          <span>min</span>
+          <input type="number" id="tm-in-sec" min="0" max="59" value="0" onchange="tmAplicarInputs()">
+          <span>seg</span>
+        </div>
+        <div class="tm-row">
+          <button type="button" class="btn btn-accent" id="tm-btn-toggle" onclick="tmToggle()">Iniciar</button>
+          <button type="button" class="btn" onclick="tmReset()">Zerar</button>
+          <label style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-size:12px;color:#B9A58C;cursor:pointer;margin-left:6px">
+            <input type="checkbox" id="tm-beep" checked style="margin-right:5px"> Bipe ao zerar
+          </label>
+        </div>
+      </div>
+
+      <div id="tm-box-sw" style="display:none">
+        <div class="tm-row">
+          <button type="button" class="btn btn-accent" id="sw-btn-toggle" onclick="swToggle()">Iniciar</button>
+          <button type="button" class="btn" onclick="swVolta()">Volta</button>
+          <button type="button" class="btn" onclick="swReset()">Zerar</button>
+        </div>
+        <div class="tm-laps" id="sw-laps" style="display:none"></div>
+      </div>
+    </section>
+
     <!-- KPI TILES: FINANÇAS / FATURA XP / COMPRAS -->
     <section class="tiles" id="tiles"></section>
 
@@ -612,6 +687,7 @@ html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!i
       <button type="button" class="nav-tab" data-tab="financas" onclick="focarAba('financas',this)">Finanças</button>
       <button type="button" class="nav-tab" data-tab="restaurantes" onclick="focarAba('restaurantes',this)">Restaurantes &amp; Cinema</button>
       <button type="button" class="nav-tab" data-tab="ufmg" onclick="focarAba('ufmg',this)">Caixa &amp; Presentes</button>
+      <button type="button" class="nav-tab" data-tab="timer" onclick="toggleTimerPanel(true)">Timer</button>
     </div>
 
     <div class="grid">
@@ -1795,7 +1871,7 @@ function shCardHtml(d){
   var openAttr = clickable ? (' onclick="abrirModalCasa(\'' + esc(d.id) + '\')"') : '';
   var hint = d.tipo === 'ac' ? 'Temp. e timer' : (d.tipo === 'light' ? 'Brilho e cor' : (d.tipo === 'roborock' ? 'Escolher cômodo' : ''));
   var onDot = d.ligado ? '<span class="sh-on-dot">●</span>' : '';
-  var badge = d._unconfirmed ? '<div class="sh-unconfirmed">Sem confirmação</div>' : '';
+  var badge = d._unconfirmed ? ('<div class="sh-unconfirmed">' + esc(d._unconfirmedMsg || 'Sem confirmação') + '</div>') : '';
   return '<div class="sh-col">' +
     '<div class="' + cls + '"' + openAttr + '>' +
       '<div class="sh-card-top">' +
@@ -2079,15 +2155,33 @@ function shRoborockStatus(status){
 
 function cmdCasa(device, updates, name, action, prevSnap){
   var dev = shGetDevice(device);
+  if(!TOKEN){
+    if(dev && prevSnap){
+      shRestoreObj(dev, prevSnap);
+      dev._unconfirmed = true;
+      dev._unconfirmedMsg = 'Sem token em Config';
+      shSaveDevices();
+      renderSmartHome();
+    }
+    var stNoTok = document.getElementById('sh-status');
+    if(stNoTok){ stNoTok.className = 'sh-status'; stNoTok.textContent = 'Sem token em Config'; }
+    toast((name || device) + ': Sem token em Config');
+    return;
+  }
   fetch(HUB_URL + '/api/home', {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({token:TOKEN, device:device, name:name || device, action:action || 'update', updates:updates})
   }).then(function(r){
-    if(!r.ok) throw new Error('HTTP ' + r.status);
+    if(!r.ok){
+      var errTxt = r.status === 401 ? 'HTTP 401 (token inválido)' : ('HTTP ' + r.status);
+      var e = new Error(errTxt);
+      e._isShort = true;
+      throw e;
+    }
     return r.json();
   }).then(function(d){
     if(d && d.ok){
-      if(dev) dev._unconfirmed = false;
+      if(dev){ dev._unconfirmed = false; dev._unconfirmedMsg = ''; }
       if(d.home){
         if(LAST_STATE) LAST_STATE.home = d.home;
         setVmBadge(true);
@@ -2096,18 +2190,22 @@ function cmdCasa(device, updates, name, action, prevSnap){
       shSaveDevices();
       renderSmartHome();
     } else {
-      throw new Error((d && d.erro) ? d.erro : 'resposta invalida');
+      var e2 = new Error((d && d.erro) ? String(d.erro) : 'Resposta inválida do Hub');
+      e2._isShort = true;
+      throw e2;
     }
-  }).catch(function(){
+  }).catch(function(err){
+    var motivo = (err && err._isShort && err.message) ? err.message : 'Sem resposta/timeout';
     if(dev && prevSnap){
       shRestoreObj(dev, prevSnap);
       dev._unconfirmed = true;
+      dev._unconfirmedMsg = motivo;
       shSaveDevices();
       renderSmartHome();
     }
     var st = document.getElementById('sh-status');
-    if(st){ st.className = 'sh-status'; st.textContent = 'Sem confirmação da VM — estado revertido'; }
-    toast((name || device) + ': sem confirmação');
+    if(st){ st.className = 'sh-status'; st.textContent = 'Erro VM: ' + motivo; }
+    toast((name || device) + ': ' + motivo);
   });
 }
 
@@ -2248,6 +2346,10 @@ function enviarJarvis(e){
   var ta = document.getElementById('msg');
   var txt = ta.value.trim();
   if(!txt) return;
+  if(tentarAtalhoTimerTexto(txt)){
+    ta.value = '';
+    return;
+  }
   var parsedSplit = parseDivisaoTexto(txt);
   if(parsedSplit && parsedSplit.partes.length >= 1 && parsedSplit.total > 0){
     abrirSplitPreview(parsedSplit);
@@ -2961,27 +3063,398 @@ function salaSetDevice(id, ligar){
   cmdCasa(d.id, updates, d.nome, d.ligado ? 'ligar' : 'desligar', prev);
 }
 
-function executarRotinaSala(rotina){
-  if(rotina === 'jogar'){
-    salaSetDevice('xbox', true);
-    salaSetDevice('tv', true);
-    salaSetDevice('ar_sala', true);
-    toast('Rotina: Vamos jogar');
-  } else if(rotina === 'parar_jogar'){
-    salaSetDevice('xbox', false);
-    salaSetDevice('tv', false);
-    salaSetDevice('ar_sala', false);
-    toast('Rotina: Parei de jogar');
-  } else if(rotina === 'tv'){
-    salaSetDevice('tv', true);
-    salaSetDevice('ar_sala', true);
-    toast('Rotina: Ver TV');
-  } else if(rotina === 'desligar_tudo'){
-    salaSetDevice('xbox', false);
-    salaSetDevice('tv', false);
-    salaSetDevice('ar_sala', false);
-    toast('Rotina: Desligar tudo');
+var ROTINAS_KEY = 'jarvis_rotinas_sala';
+var ROTINAS_FIXAS = [
+  { id: 'fix_jogar', nome: 'Vamos jogar', sub: 'Xbox · TV · Ar', acao: 'ligar', devices: ['xbox', 'tv', 'ar'], fixa: true },
+  { id: 'fix_parar', nome: 'Parei de jogar', sub: 'Desliga Xbox · TV · Ar', acao: 'desligar', devices: ['xbox', 'tv', 'ar'], fixa: true },
+  { id: 'fix_tv', nome: 'Ver TV', sub: 'TV · Ar', acao: 'ligar', devices: ['tv', 'ar'], fixa: true }
+];
+var ROTINA_EDIT_ID = null;
+
+function carregarRotinasCustom(){
+  var raw = lsGet(ROTINAS_KEY, '');
+  if(!raw) return [];
+  try {
+    var arr = JSON.parse(raw);
+    return (Object.prototype.toString.call(arr) === '[object Array]') ? arr : [];
+  } catch(e){ return []; }
+}
+
+function salvarRotinasCustom(arr){
+  lsSet(ROTINAS_KEY, JSON.stringify(arr || []));
+}
+
+function renderRotinasSala(){
+  var box = document.getElementById('sala-keys');
+  if(!box) return;
+  var customs = carregarRotinasCustom();
+  var html = '';
+  for(var i=0;i<ROTINAS_FIXAS.length;i++){
+    var rf = ROTINAS_FIXAS[i];
+    html += '<div class="piano-key-col"><button type="button" class="piano-key" onclick="executarRotinaSala(\'' + esc(rf.id) + '\')">' +
+      esc(rf.nome) + '<small>' + esc(rf.sub) + '</small></button></div>';
   }
+  for(var j=0;j<customs.length;j++){
+    var rc = customs[j];
+    var subTxt = (rc.acao === 'desligar' ? 'Desliga ' : 'Liga ') + (rc.devices ? rc.devices.length : 0) + ' item(ns)';
+    html += '<div class="piano-key-col"><div class="piano-key-wrap">' +
+      '<button type="button" class="piano-key" onclick="executarRotinaCustom(\'' + esc(rc.id) + '\')">' +
+      esc(rc.nome) + '<small>' + esc(subTxt) + '</small></button>' +
+      '<button type="button" class="piano-key-edit" title="Editar" onclick="event.stopPropagation();abrirRotinaModal(\'' + esc(rc.id) + '\')">Editar</button>' +
+      '</div></div>';
+  }
+  html += '<div class="piano-key-col"><button type="button" class="piano-key key-add" onclick="abrirRotinaModal(null)">+ Nova rotina<small>Criar tecla da sala</small></button></div>';
+  box.innerHTML = html;
+}
+
+function executarRotinaLista(nome, devices, ligar){
+  if(!TOKEN){
+    toast(nome + ': Sem token em Config');
+    return;
+  }
+  var list = devices || [];
+  for(var i=0;i<list.length;i++){
+    salaSetDevice(list[i], ligar);
+  }
+  toast('Rotina: ' + nome);
+}
+
+function executarRotinaSala(rotinaId){
+  for(var i=0;i<ROTINAS_FIXAS.length;i++){
+    var r = ROTINAS_FIXAS[i];
+    if(r.id === rotinaId){
+      executarRotinaLista(r.nome, r.devices, r.acao !== 'desligar');
+      return;
+    }
+  }
+}
+
+function executarRotinaCustom(id){
+  var arr = carregarRotinasCustom();
+  for(var i=0;i<arr.length;i++){
+    if(arr[i].id === id){
+      executarRotinaLista(arr[i].nome, arr[i].devices, arr[i].acao !== 'desligar');
+      return;
+    }
+  }
+}
+
+function abrirRotinaModal(editId){
+  ROTINA_EDIT_ID = editId || null;
+  var nomeEl = document.getElementById('rot-nome');
+  var acaoEl = document.getElementById('rot-acao');
+  var titleEl = document.getElementById('rot-modal-title');
+  var delBtn = document.getElementById('rot-btn-del');
+  var listEl = document.getElementById('rot-dev-list');
+  var selected = {};
+
+  if(ROTINA_EDIT_ID){
+    var arr = carregarRotinasCustom();
+    for(var i=0;i<arr.length;i++){
+      if(arr[i].id === ROTINA_EDIT_ID){
+        nomeEl.value = arr[i].nome || '';
+        acaoEl.value = arr[i].acao || 'ligar';
+        var ds = arr[i].devices || [];
+        for(var d=0;d<ds.length;d++) selected[ds[d]] = true;
+        break;
+      }
+    }
+    if(titleEl) titleEl.textContent = 'Editar rotina da sala';
+    if(delBtn) delBtn.style.display = 'inline-block';
+  } else {
+    nomeEl.value = '';
+    acaoEl.value = 'ligar';
+    if(titleEl) titleEl.textContent = 'Nova rotina da sala';
+    if(delBtn) delBtn.style.display = 'none';
+  }
+
+  var h = '';
+  for(var k=0;k<SH_DEFAULT_DEVICES.length;k++){
+    var dev = SH_DEFAULT_DEVICES[k];
+    var chk = selected[dev.id] ? ' checked' : '';
+    h += '<div class="rot-dev-col"><label class="rot-dev-lbl">' +
+      '<input type="checkbox" class="rot-dev-chk" value="' + esc(dev.id) + '"' + chk + '> ' + esc(dev.nome) +
+      '</label></div>';
+  }
+  if(listEl) listEl.innerHTML = h;
+  document.getElementById('rotina-modal').className = 'modal-bg open';
+}
+
+function fecharRotinaModal(){
+  ROTINA_EDIT_ID = null;
+  document.getElementById('rotina-modal').className = 'modal-bg';
+}
+
+function salvarRotinaModal(){
+  var nome = (document.getElementById('rot-nome').value || '').replace(/^\s+|\s+$/g, '');
+  var acao = document.getElementById('rot-acao').value || 'ligar';
+  if(!nome){ toast('Digite o nome da tecla.'); return; }
+  var chks = document.querySelectorAll('.rot-dev-chk');
+  var devices = [];
+  for(var i=0;i<chks.length;i++){
+    if(chks[i].checked) devices.push(chks[i].value);
+  }
+  if(!devices.length){ toast('Selecione ao menos 1 dispositivo.'); return; }
+
+  var arr = carregarRotinasCustom();
+  if(ROTINA_EDIT_ID){
+    for(var j=0;j<arr.length;j++){
+      if(arr[j].id === ROTINA_EDIT_ID){
+        arr[j].nome = nome;
+        arr[j].acao = acao;
+        arr[j].devices = devices;
+        break;
+      }
+    }
+  } else {
+    arr.push({ id: 'rot_' + Date.now(), nome: nome, acao: acao, devices: devices });
+  }
+  salvarRotinasCustom(arr);
+  renderRotinasSala();
+  fecharRotinaModal();
+  toast('Rotina salva!');
+}
+
+function excluirRotinaModal(){
+  if(!ROTINA_EDIT_ID) return;
+  var next = [];
+  var arr = carregarRotinasCustom();
+  for(var i=0;i<arr.length;i++){
+    if(arr[i].id !== ROTINA_EDIT_ID) next.push(arr[i]);
+  }
+  salvarRotinasCustom(next);
+  renderRotinasSala();
+  fecharRotinaModal();
+  toast('Rotina excluída');
+}
+
+/* Timer & Cronometro Compartilhado (sala e quarto) */
+var TM_MODO = 'timer';
+var TM_TOTAL_SEC = 1500;
+var TM_REM_SEC = 1500;
+var TM_RUNNING = false;
+var TM_INTERVAL = null;
+var TM_ALARM = false;
+
+var SW_ELAPSED_MS = 0;
+var SW_START_AT = 0;
+var SW_RUNNING = false;
+var SW_INTERVAL = null;
+var SW_LAPS = [];
+
+function tmPad2(n){ return (n < 10 ? '0' : '') + n; }
+
+function tmFormatMMSS(sec){
+  var s = Math.max(0, Math.floor(sec));
+  var hh = Math.floor(s / 3600);
+  var mm = Math.floor((s % 3600) / 60);
+  var ss = s % 60;
+  if(hh > 0) return tmPad2(hh) + ':' + tmPad2(mm) + ':' + tmPad2(ss);
+  return tmPad2(mm) + ':' + tmPad2(ss);
+}
+
+function swFormatMS(ms){
+  var totSec = Math.floor(ms / 1000);
+  var tenths = Math.floor((ms % 1000) / 100);
+  return tmFormatMMSS(totSec) + '.' + tenths;
+}
+
+function tmBeep(){
+  var chk = document.getElementById('tm-beep');
+  if(chk && !chk.checked) return;
+  var ctx = metroGetCtx();
+  if(!ctx) return;
+  try {
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    var now = ctx.currentTime;
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.3, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.38);
+  } catch(e){}
+}
+
+function tmRenderDisplay(){
+  var dEl = document.getElementById('tm-display');
+  var fEl = document.getElementById('tm-focus-clock');
+  var fmEl = document.getElementById('tm-focus-mode');
+  var txt = (TM_MODO === 'timer') ? tmFormatMMSS(TM_REM_SEC) : swFormatMS(SW_ELAPSED_MS + (SW_RUNNING ? (Date.now() - SW_START_AT) : 0));
+  if(dEl){
+    dEl.textContent = txt;
+    dEl.className = (TM_MODO === 'timer' && TM_ALARM) ? 'tm-display alarm' : 'tm-display';
+  }
+  if(fEl){
+    fEl.textContent = txt;
+    fEl.className = (TM_MODO === 'timer' && TM_ALARM) ? 'alarm' : '';
+  }
+  if(fmEl) fmEl.textContent = (TM_MODO === 'timer') ? 'Timer' : 'Cronômetro';
+  var tBtn = document.getElementById('tm-btn-toggle');
+  if(tBtn) tBtn.textContent = TM_RUNNING ? 'Pausar' : 'Iniciar';
+  var sBtn = document.getElementById('sw-btn-toggle');
+  if(sBtn) sBtn.textContent = SW_RUNNING ? 'Pausar' : 'Iniciar';
+}
+
+function toggleTimerPanel(open){
+  var p = document.getElementById('timer-panel');
+  if(!p) return;
+  var shouldOpen = (typeof open === 'boolean') ? open : (p.className.indexOf('open') < 0);
+  p.className = shouldOpen ? 'panel open' : 'panel';
+  if(shouldOpen){
+    tmRenderDisplay();
+    try { p.scrollIntoView(true); } catch(e){}
+  }
+}
+
+function tmSetModo(modo){
+  TM_MODO = (modo === 'sw') ? 'sw' : 'timer';
+  document.getElementById('tm-box-timer').style.display = (TM_MODO === 'timer') ? 'block' : 'none';
+  document.getElementById('tm-box-sw').style.display = (TM_MODO === 'sw') ? 'block' : 'none';
+  document.getElementById('tm-tab-timer').className = (TM_MODO === 'timer') ? 'btn btn-accent' : 'btn';
+  document.getElementById('tm-tab-sw').className = (TM_MODO === 'sw') ? 'btn btn-accent' : 'btn';
+  tmRenderDisplay();
+}
+
+function tmPreset(mins){
+  tmPause();
+  TM_ALARM = false;
+  TM_TOTAL_SEC = Math.max(1, Number(mins || 0) * 60);
+  TM_REM_SEC = TM_TOTAL_SEC;
+  document.getElementById('tm-in-min').value = String(mins);
+  document.getElementById('tm-in-sec').value = '0';
+  tmRenderDisplay();
+}
+
+function tmAplicarInputs(){
+  if(TM_RUNNING) return;
+  var m = parseInt(document.getElementById('tm-in-min').value, 10) || 0;
+  var s = parseInt(document.getElementById('tm-in-sec').value, 10) || 0;
+  TM_ALARM = false;
+  TM_TOTAL_SEC = Math.max(1, (Math.max(0, m) * 60) + Math.max(0, Math.min(59, s)));
+  TM_REM_SEC = TM_TOTAL_SEC;
+  tmRenderDisplay();
+}
+
+function tmPause(){
+  TM_RUNNING = false;
+  if(TM_INTERVAL){ clearInterval(TM_INTERVAL); TM_INTERVAL = null; }
+  tmRenderDisplay();
+}
+
+function tmToggle(){
+  if(TM_RUNNING){
+    tmPause();
+    return;
+  }
+  if(TM_REM_SEC <= 0) tmAplicarInputs();
+  TM_ALARM = false;
+  TM_RUNNING = true;
+  metroGetCtx();
+  tmRenderDisplay();
+  TM_INTERVAL = setInterval(function(){
+    if(!TM_RUNNING) return;
+    TM_REM_SEC--;
+    if(TM_REM_SEC <= 0){
+      TM_REM_SEC = 0;
+      TM_RUNNING = false;
+      TM_ALARM = true;
+      clearInterval(TM_INTERVAL);
+      TM_INTERVAL = null;
+      tmBeep();
+      toast('Timer encerrado!');
+    }
+    tmRenderDisplay();
+  }, 1000);
+}
+
+function tmReset(){
+  tmPause();
+  TM_ALARM = false;
+  TM_REM_SEC = TM_TOTAL_SEC;
+  tmRenderDisplay();
+}
+
+function swToggle(){
+  if(SW_RUNNING){
+    SW_ELAPSED_MS += (Date.now() - SW_START_AT);
+    SW_RUNNING = false;
+    if(SW_INTERVAL){ clearInterval(SW_INTERVAL); SW_INTERVAL = null; }
+    tmRenderDisplay();
+  } else {
+    SW_START_AT = Date.now();
+    SW_RUNNING = true;
+    tmRenderDisplay();
+    SW_INTERVAL = setInterval(tmRenderDisplay, 100);
+  }
+}
+
+function swVolta(){
+  var nowMs = SW_ELAPSED_MS + (SW_RUNNING ? (Date.now() - SW_START_AT) : 0);
+  if(nowMs <= 0) return;
+  SW_LAPS.unshift(swFormatMS(nowMs));
+  var box = document.getElementById('sw-laps');
+  if(!box) return;
+  var h = '';
+  for(var i=0;i<SW_LAPS.length;i++){
+    h += '<div class="tm-lap"><span>Volta ' + (SW_LAPS.length - i) + '</span><b>' + esc(SW_LAPS[i]) + '</b></div>';
+  }
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+
+function swReset(){
+  SW_RUNNING = false;
+  SW_ELAPSED_MS = 0;
+  SW_LAPS = [];
+  if(SW_INTERVAL){ clearInterval(SW_INTERVAL); SW_INTERVAL = null; }
+  var box = document.getElementById('sw-laps');
+  if(box){ box.innerHTML = ''; box.style.display = 'none'; }
+  tmRenderDisplay();
+}
+
+function abrirTimerFocus(){
+  var el = document.getElementById('timer-focus');
+  if(!el) return;
+  el.className = 'open';
+  tmRenderDisplay();
+}
+
+function fecharTimerFocusEvento(e){
+  if(e){
+    if(typeof e.preventDefault === 'function') e.preventDefault();
+    if(typeof e.stopPropagation === 'function') e.stopPropagation();
+  }
+  var el = document.getElementById('timer-focus');
+  if(el) el.className = '';
+}
+
+function tentarAtalhoTimerTexto(txt){
+  var low = String(txt || '').toLowerCase().replace(/^\s+|\s+$/g, '');
+  if(low === 'cronometro' || low === 'cronômetro' || low.indexOf('abrir cron') === 0){
+    toggleTimerPanel(true);
+    tmSetModo('sw');
+    toast('Cronômetro aberto');
+    return true;
+  }
+  var m = low.match(/^timer(?:\s+(\d+)\s*(?:min|m|minutos?)?)?$/);
+  if(m){
+    toggleTimerPanel(true);
+    tmSetModo('timer');
+    if(m[1]){
+      tmPreset(parseInt(m[1], 10));
+      tmToggle();
+      toast('Timer de ' + m[1] + ' min iniciado');
+    } else {
+      toast('Timer aberto');
+    }
+    return true;
+  }
+  return false;
 }
 
 /* Metronomo (AudioContext compativel com Safari 12, SEM diapasao 440 Hz) */
@@ -3118,7 +3591,7 @@ function resetInatividadePorta(){
   if(PORTA_IDLE_TIMER) clearTimeout(PORTA_IDLE_TIMER);
   if(PORTA_OPEN) return;
   PORTA_IDLE_TIMER = setTimeout(function(){
-    if(!METRO_RUNNING && !PORTA_OPEN){
+    if(!METRO_RUNNING && !TM_RUNNING && !SW_RUNNING && !PORTA_OPEN){
       abrirPortaRetrato();
     }
   }, PORTA_IDLE_MS);
@@ -3227,6 +3700,8 @@ function initInatividadePorta(){
 }
 
 aplicarPerfil(detectarPerfilInicial(), false);
+renderRotinasSala();
+tmRenderDisplay();
 initInatividadePorta();
 
 updateWakeUI();
@@ -3275,6 +3750,40 @@ if(!iniciarModoApplePay()){
       <div id="porta-wx">Lourdes · --°C</div>
     </div>
   </div>
+</div>
+
+<!-- Modal de Rotinas Personalizadas da Sala -->
+<div class="modal-bg" id="rotina-modal" onclick="if(event.target===this)fecharRotinaModal()">
+  <div class="modal-box">
+    <h3 id="rot-modal-title">Nova rotina da sala</h3>
+    <div class="m-field">
+      <label for="rot-nome">Nome da tecla</label>
+      <input type="text" id="rot-nome" placeholder="Ex.: Noite de filme">
+    </div>
+    <div class="m-field">
+      <label for="rot-acao">Ação</label>
+      <select class="inp" id="rot-acao">
+        <option value="ligar">Ligar dispositivos</option>
+        <option value="desligar">Desligar dispositivos</option>
+      </select>
+    </div>
+    <div class="m-field">
+      <label>Dispositivos</label>
+      <div class="rot-dev-grid" id="rot-dev-list"></div>
+    </div>
+    <div style="display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:12px">
+      <button type="button" class="btn btn-accent" style="-webkit-flex:1;flex:1;margin-right:6px;margin-bottom:6px" onclick="salvarRotinaModal()">Salvar rotina</button>
+      <button type="button" class="btn btn-danger" id="rot-btn-del" style="display:none;margin-right:6px;margin-bottom:6px" onclick="excluirRotinaModal()">Excluir</button>
+      <button type="button" class="btn" style="margin-bottom:6px" onclick="fecharRotinaModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modo Foco do Timer / Cronômetro -->
+<div id="timer-focus" onclick="fecharTimerFocusEvento(event)" ontouchstart="fecharTimerFocusEvento(event)">
+  <div id="tm-focus-mode">Timer</div>
+  <div id="tm-focus-clock">25:00</div>
+  <button type="button" class="btn btn-accent" onclick="fecharTimerFocusEvento(event)">Sair</button>
 </div>
 
 </body>
