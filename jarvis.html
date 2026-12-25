@@ -439,6 +439,38 @@ html.perfil-sala #btn-perfil{background:#9E1B32!important;border-color:#C9A15A!i
   #tm-focus-clock{font-size:58px}
 }
 
+/* === V7: COMPACTACAO SILK / FIRE HD 8 (PERFIL SALA) === */
+@media (max-width:980px) and (orientation:landscape), (max-height:560px){
+  html.perfil-sala body{padding-bottom:112px}
+  html.perfil-sala .topbar{padding:5px 10px}
+  html.perfil-sala .brand-title{font-size:14px}
+  html.perfil-sala .brand-sub{font-size:10px!important;margin:1px 0 0}
+  html.perfil-sala .top-actions{margin-top:2px}
+  html.perfil-sala .top-actions .btn{min-height:34px!important;padding:4px 8px;font-size:11px!important}
+  html.perfil-sala .wrap{padding:6px 8px 10px}
+  html.perfil-sala .widget-row{margin:0 -4px 6px}
+  html.perfil-sala .w-col-clock,html.perfil-sala .w-col-status,html.perfil-sala .w-col-voice{padding:0 4px 6px}
+  html.perfil-sala .w-card{padding:8px 10px}
+  html.perfil-sala .clock-time{font-size:32px!important}
+  html.perfil-sala .wx-temp{font-size:28px!important}
+  html.perfil-sala .clock-event,html.perfil-sala .wx-toggle-hint{margin-top:4px;padding-top:4px}
+  html.perfil-sala .hero-reply{min-height:36px;max-height:64px;padding:6px 8px;margin-bottom:6px;font-size:12px}
+  html.perfil-sala .btn-falar{min-height:38px!important;padding:6px 14px;font-size:14px}
+  html.perfil-sala .filete-carmesim{height:4px;margin:0 0 6px}
+  html.perfil-sala .sala-head{margin-bottom:6px}
+  html.perfil-sala .sala-title{font-size:15px}
+  html.perfil-sala .piano-keys{margin:0 -4px 6px}
+  html.perfil-sala .piano-key-col{padding:0 4px 6px}
+  html.perfil-sala .piano-key{min-height:54px;padding:8px 6px;font-size:13px}
+  html.perfil-sala .piano-key small{font-size:10px;margin-top:2px}
+  html.perfil-sala .sala-shortcuts{margin:0 -3px 6px}
+  html.perfil-sala .metro-box{padding:8px}
+  html.perfil-sala .dock{padding:5px 8px calc(6px + constant(safe-area-inset-bottom));padding:5px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  html.perfil-sala .chips{margin-bottom:4px}
+  html.perfil-sala .chip{min-height:30px!important;padding:3px 9px;font-size:11px!important}
+  html.perfil-sala .composer textarea,html.perfil-sala .dock-falar,html.perfil-sala .dock-send{height:38px;min-height:38px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1205,13 +1237,154 @@ function updateWakeUI(){
   }
 }
 
+var _FALAR_AUTO = {
+  active: false,
+  startedAt: 0,
+  spokeDetected: false,
+  lastActivityAt: 0,
+  lastText: '',
+  textTimer: null,
+  maxTimer: null,
+  stream: null,
+  ctx: null,
+  source: null,
+  processor: null
+};
+
+function _falarSetButtons(active){
+  var b1 = document.getElementById('btn-falar-big');
+  var b2 = document.querySelector ? document.querySelector('.dock-falar') : null;
+  if(b1){
+    b1.textContent = active ? 'Ouvindo… (parar)' : 'Falar';
+    b1.className = active ? 'btn-falar btn-listening' : 'btn-falar';
+  }
+  if(b2){
+    b2.textContent = active ? 'Ouvindo…' : 'Falar';
+    b2.className = active ? 'dock-falar btn-listening' : 'dock-falar';
+  }
+}
+
+function _falarLimparAudio(){
+  try {
+    if(_FALAR_AUTO.processor){ _FALAR_AUTO.processor.onaudioprocess = null; _FALAR_AUTO.processor.disconnect(); }
+  } catch(e){}
+  try { if(_FALAR_AUTO.source) _FALAR_AUTO.source.disconnect(); } catch(e){}
+  try {
+    if(_FALAR_AUTO.stream && _FALAR_AUTO.stream.getTracks){
+      var tr = _FALAR_AUTO.stream.getTracks();
+      for(var i=0;i<tr.length;i++){ try { tr[i].stop(); } catch(e2){} }
+    }
+  } catch(e){}
+  try { if(_FALAR_AUTO.ctx && _FALAR_AUTO.ctx.close) _FALAR_AUTO.ctx.close(); } catch(e){}
+  _FALAR_AUTO.processor = null;
+  _FALAR_AUTO.source = null;
+  _FALAR_AUTO.stream = null;
+  _FALAR_AUTO.ctx = null;
+}
+
+function _falarFinalizar(enviarSeTiverTexto){
+  if(!_FALAR_AUTO.active) return;
+  _FALAR_AUTO.active = false;
+  if(_FALAR_AUTO.textTimer){ clearInterval(_FALAR_AUTO.textTimer); _FALAR_AUTO.textTimer = null; }
+  if(_FALAR_AUTO.maxTimer){ clearTimeout(_FALAR_AUTO.maxTimer); _FALAR_AUTO.maxTimer = null; }
+  _falarLimparAudio();
+  _falarSetButtons(false);
+  var ta = document.getElementById('msg');
+  var val = ta ? String(ta.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if(enviarSeTiverTexto && val){
+    enviarJarvis({preventDefault:function(){}});
+  } else if(enviarSeTiverTexto){
+    setOrbState('', 'Nenhum comando detectado. Toque em Falar ou digite abaixo.');
+  }
+}
+
+function _falarIniciarMonitorSilencio(){
+  var ta = document.getElementById('msg');
+  _FALAR_AUTO.lastText = ta ? String(ta.value || '') : '';
+  _FALAR_AUTO.lastActivityAt = Date.now();
+  _FALAR_AUTO.spokeDetected = false;
+
+  if(_FALAR_AUTO.textTimer) clearInterval(_FALAR_AUTO.textTimer);
+  _FALAR_AUTO.textTimer = setInterval(function(){
+    if(!_FALAR_AUTO.active) return;
+    var now = Date.now();
+    var elapsed = now - _FALAR_AUTO.startedAt;
+    var cur = ta ? String(ta.value || '').replace(/^\s+|\s+$/g, '') : '';
+    if(cur !== _FALAR_AUTO.lastText){
+      _FALAR_AUTO.lastText = cur;
+      _FALAR_AUTO.lastActivityAt = now;
+      if(cur.length > 0) _FALAR_AUTO.spokeDetected = true;
+    }
+    var sil = now - _FALAR_AUTO.lastActivityAt;
+    if(elapsed >= 1000 && _FALAR_AUTO.spokeDetected && sil >= 1500){
+      _falarFinalizar(true);
+    }
+  }, 200);
+
+  if(_FALAR_AUTO.maxTimer) clearTimeout(_FALAR_AUTO.maxTimer);
+  _FALAR_AUTO.maxTimer = setTimeout(function(){
+    if(_FALAR_AUTO.active) _falarFinalizar(true);
+  }, 15000);
+
+  var hasGUM = (navigator && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function');
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!hasGUM || !AC) return;
+
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    if(!_FALAR_AUTO.active){
+      try {
+        var ts = stream.getTracks();
+        for(var k=0;k<ts.length;k++) ts[k].stop();
+      } catch(e){}
+      return;
+    }
+    var ctx = new AC();
+    var src = ctx.createMediaStreamSource(stream);
+    var proc = ctx.createScriptProcessor(2048, 1, 1);
+    _FALAR_AUTO.stream = stream;
+    _FALAR_AUTO.ctx = ctx;
+    _FALAR_AUTO.source = src;
+    _FALAR_AUTO.processor = proc;
+    proc.onaudioprocess = function(ev){
+      if(!_FALAR_AUTO.active) return;
+      var buf = ev.inputBuffer.getChannelData(0);
+      var sum = 0;
+      for(var i=0;i<buf.length;i++){ sum += buf[i] * buf[i]; }
+      var rms = Math.sqrt(sum / buf.length);
+      var now = Date.now();
+      if(rms > 0.03){
+        _FALAR_AUTO.spokeDetected = true;
+        _FALAR_AUTO.lastActivityAt = now;
+      } else {
+        var elapsed = now - _FALAR_AUTO.startedAt;
+        var sil = now - _FALAR_AUTO.lastActivityAt;
+        if(elapsed >= 1000 && _FALAR_AUTO.spokeDetected && sil >= 1500){
+          _falarFinalizar(true);
+        }
+      }
+    };
+    src.connect(proc);
+    proc.connect(ctx.destination);
+  }).catch(function(){
+    // Fallback silencioso: monitora pausas no ditado do teclado em #msg
+  });
+}
+
 function focarComandoFalar(){
+  if(_FALAR_AUTO.active){
+    _falarFinalizar(true);
+    return;
+  }
   var ta = document.getElementById('msg');
   if(!ta) return;
   try { ta.focus(); } catch(e){}
   try { ta.scrollIntoView(false); } catch(e){}
-  setOrbState('awake', 'Toque no microfone do teclado para ditar seu comando e depois toque em Enviar.');
-  toast('Toque no microfone do teclado e envie com 1 toque');
+  _FALAR_AUTO.active = true;
+  _FALAR_AUTO.startedAt = Date.now();
+  _falarSetButtons(true);
+  _falarIniciarMonitorSilencio();
+  setOrbState('awake', 'Ouvindo… fale agora (envio automático após ~1,5 s de silêncio ou toque para parar).');
+  toast('Ouvindo… envia sozinho após silêncio');
 }
 
 function toggleWakeListening(){
@@ -2341,12 +2514,162 @@ function perguntarRapido(txt){
   enviarJarvis({preventDefault:function(){}});
 }
 
+function _normalizarTextoCmd(s){
+  var t = String(s || '').toLowerCase();
+  t = t.replace(/[áàâãä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i')
+       .replace(/[óòôõö]/g, 'o').replace(/[úùûü]/g, 'u').replace(/ç/g, 'c');
+  t = t.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  return t;
+}
+
+function _enviarHubCasaLocal(device, action, updates, extraValue, label, okMsg){
+  if(!TOKEN){
+    setOrbState('', label + ': Sem token em Config.');
+    toast('Configure o Token em Config');
+    return;
+  }
+  setOrbState('thinking', label + '…');
+  var bodyObj = {token:TOKEN, device:device, name:label, action:action, updates:updates || {}};
+  if(typeof extraValue === 'number') bodyObj.value = extraValue;
+  fetch(HUB_URL + '/api/home', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(bodyObj)
+  }).then(function(r){
+    return r.json().then(function(d){ return {status:r.status, ok:r.ok, data:d}; });
+  }).then(function(res){
+    if(res.ok && res.data && res.data.ok){
+      if(res.data.home){
+        if(LAST_STATE) LAST_STATE.home = res.data.home;
+        setVmBadge(true);
+        syncSmartHomeFromHub(res.data.home);
+        shSaveDevices();
+        renderSmartHome();
+      }
+      setOrbState('', okMsg);
+      falarTexto(okMsg);
+      toast(okMsg);
+    } else {
+      var errTxt = (res.data && res.data.erro) ? String(res.data.erro) : ('HTTP ' + res.status);
+      var msgErr = 'Hub não aceitou ' + action + ' em ' + label + ' (' + errTxt + ').';
+      setOrbState('', msgErr);
+      toast(msgErr);
+    }
+  }).catch(function(){
+    var m = 'Erro de conexão com o Hub ao controlar ' + label + '.';
+    setOrbState('', m);
+    toast(m);
+  });
+}
+
+function _detectarArLocal(t){
+  if(t.indexOf('casal') > -1) return {id:'ar_casal', nome:'Ar casal'};
+  if(t.indexOf('dani') > -1) return {id:'ar_dani', nome:'Ar Dani'};
+  if(t.indexOf('david') > -1) return {id:'ar_david', nome:'Ar David'};
+  if(t.indexOf('vovo') > -1) return {id:'ar_vovo', nome:'Ar vovô'};
+  if(t.indexOf('sala') > -1) return {id:'ar_sala', nome:'Ar da sala'};
+  if(t.indexOf('quarto') > -1) return {id:'ar', nome:'Ar do quarto'};
+  if(typeof PERFIL_ATUAL !== 'undefined' && PERFIL_ATUAL === 'sala') return {id:'ar_sala', nome:'Ar da sala'};
+  return {id:'ar', nome:'Ar'};
+}
+
+function tentarComandoCasaLocal(raw){
+  var t = _normalizarTextoCmd(raw);
+  if(!t) return false;
+
+  // Modo jogo -> liga TV 58 + Xbox
+  if(/\bmodo jogo\b/.test(t)){
+    _enviarHubCasaLocal('tv_58', 'ligar', {ligado:true}, null, 'TV 58', 'Modo jogo: ligando TV 58 e Xbox.');
+    _enviarHubCasaLocal('xbox', 'ligar', {ligado:true}, null, 'Xbox', 'Modo jogo: TV 58 e Xbox ligados.');
+    return true;
+  }
+
+  var isLigar = /\b(liga|ligar|acende|acender|ativa|ativar)\b/.test(t);
+  var isDesligar = /\b(desliga|desligar|apaga|apagar|desativa|desativar)\b/.test(t);
+
+  // Brilho (aumentar / diminuir)
+  if(/\b(brilho|claro|escuro)\b/.test(t)){
+    var isUpB = /\b(aumenta|aumentar|sobe|subir|mais)\b/.test(t);
+    var isDnB = /\b(diminui|diminuir|abaixa|abaixar|menos|reduz|reduzir)\b/.test(t);
+    if(isUpB || isDnB){
+      var bDev = 'luz_quarto', bNome = 'Luzes do quarto';
+      var mL = t.match(/\bluz\s*([1-4])\b/);
+      if(mL){ bDev = 'luz_' + mL[1]; bNome = 'Luz ' + mL[1]; }
+      var bAct = isUpB ? 'brilho_up' : 'brilho_down';
+      _enviarHubCasaLocal(bDev, bAct, {ligado:true}, null, bNome, (isUpB ? 'Aumentando' : 'Diminuindo') + ' brilho de ' + bNome + '.');
+      return true;
+    }
+  }
+
+  // Ar-condicionado: temperatura relativa ou exata (16..30)
+  if(/\b(ar|ar condicionado|temperatura|graus)\b/.test(t)){
+    var ar = _detectarArLocal(t);
+    if(/\b(aumenta|aumentar|sobe|subir|mais quente)\b/.test(t)){
+      _enviarHubCasaLocal(ar.id, 'temp_up', {ligado:true}, null, ar.nome, 'Aumentando temperatura do ' + ar.nome + '.');
+      return true;
+    }
+    if(/\b(diminui|diminuir|abaixa|abaixar|mais frio|reduz|reduzir)\b/.test(t)){
+      _enviarHubCasaLocal(ar.id, 'temp_down', {ligado:true}, null, ar.nome, 'Diminuindo temperatura do ' + ar.nome + '.');
+      return true;
+    }
+    var mTemp = t.match(/\b(1[6-9]|2[0-9]|30)\b/);
+    if(mTemp){
+      var tempVal = parseInt(mTemp[1], 10);
+      _enviarHubCasaLocal(ar.id, 'ligar', {ligado:true}, null, ar.nome, ar.nome + ' ligado.');
+      _enviarHubCasaLocal(ar.id, 'set_temp', {ligado:true, temp:tempVal}, tempVal, ar.nome, ar.nome + ' em ' + tempVal + '°C.');
+      return true;
+    }
+    if(isLigar || isDesligar){
+      var actAr = isDesligar ? 'desligar' : 'ligar';
+      _enviarHubCasaLocal(ar.id, actAr, {ligado:actAr === 'ligar'}, null, ar.nome, ar.nome + (actAr === 'ligar' ? ' ligado.' : ' desligado.'));
+      return true;
+    }
+  }
+
+  // Luzes (grupo luz_quarto ou luz_1..4)
+  if(/\b(luz|luzes|lampada|lampadas)\b/.test(t) && (isLigar || isDesligar)){
+    var actL = isDesligar ? 'desligar' : 'ligar';
+    var mLuz = t.match(/\b(?:luz|lampada)\s*([1-4])\b/);
+    var lDev = mLuz ? ('luz_' + mLuz[1]) : 'luz_quarto';
+    var lNome = mLuz ? ('Luz ' + mLuz[1]) : 'Luzes do quarto';
+    _enviarHubCasaLocal(lDev, actL, {ligado:actL === 'ligar'}, null, lNome, lNome + (actL === 'ligar' ? ' ligadas.' : ' desligadas.'));
+    return true;
+  }
+
+  // Xbox / TV / TV 58 / Aspirador
+  if(/\bxbox\b/.test(t) && (isLigar || isDesligar)){
+    var ax = isDesligar ? 'desligar' : 'ligar';
+    _enviarHubCasaLocal('xbox', ax, {ligado:ax === 'ligar'}, null, 'Xbox', 'Xbox ' + (ax === 'ligar' ? 'ligado.' : 'desligado.'));
+    return true;
+  }
+  if(/\btv\s*58\b/.test(t) && (isLigar || isDesligar)){
+    var a58 = isDesligar ? 'desligar' : 'ligar';
+    _enviarHubCasaLocal('tv_58', a58, {ligado:a58 === 'ligar'}, null, 'TV 58', 'TV 58 ' + (a58 === 'ligar' ? 'ligada.' : 'desligada.'));
+    return true;
+  }
+  if(/\btv\b/.test(t) && (isLigar || isDesligar)){
+    var atv = isDesligar ? 'desligar' : 'ligar';
+    _enviarHubCasaLocal('tv', atv, {ligado:atv === 'ligar'}, null, 'TV', 'TV ' + (atv === 'ligar' ? 'ligada.' : 'desligada.'));
+    return true;
+  }
+  if(/\b(aspirador|roborock)\b/.test(t) && (isLigar || isDesligar)){
+    var aa = isDesligar ? 'desligar' : 'ligar';
+    _enviarHubCasaLocal('aspirador', aa, {ligado:aa === 'ligar'}, null, 'Aspirador', 'Aspirador ' + (aa === 'ligar' ? 'iniciado.' : 'desligado.'));
+    return true;
+  }
+
+  return false;
+}
+
 function enviarJarvis(e){
   e.preventDefault();
   var ta = document.getElementById('msg');
   var txt = ta.value.trim();
   if(!txt) return;
   if(tentarAtalhoTimerTexto(txt)){
+    ta.value = '';
+    return;
+  }
+  if(tentarComandoCasaLocal(txt)){
     ta.value = '';
     return;
   }
