@@ -1372,7 +1372,17 @@ function _falarEnviarAudioSTT(b64){
   }
   _FALAR_AUTO.sending = true;
   _falarSetButtons('sending');
-  setOrbState('thinking', 'Transcrevendo áudio no Hub…');
+  setOrbState('thinking', 'Transcrevendo…');
+  var sttDone = false;
+  var sttTimer = setTimeout(function(){
+    if(sttDone) return;
+    sttDone = true;
+    _FALAR_AUTO.sending = false;
+    _falarSetButtons('idle');
+    var mT = 'Timeout ao transcrever áudio no Hub (/api/stt).';
+    setOrbState('', mT);
+    toast(mT);
+  }, 15000);
   fetch(HUB_URL + '/api/stt', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -1384,6 +1394,9 @@ function _falarEnviarAudioSTT(b64){
       return {ok:r.ok, status:r.status, data:d};
     });
   }).then(function(res){
+    if(sttDone) return;
+    sttDone = true;
+    clearTimeout(sttTimer);
     _FALAR_AUTO.sending = false;
     _falarSetButtons('idle');
     if(res.ok && res.data && res.data.ok && res.data.texto){
@@ -1400,9 +1413,12 @@ function _falarEnviarAudioSTT(b64){
     setOrbState('', motivo);
     toast(motivo);
   }).catch(function(){
+    if(sttDone) return;
+    sttDone = true;
+    clearTimeout(sttTimer);
     _FALAR_AUTO.sending = false;
     _falarSetButtons('idle');
-    var m = 'STT indisponível no Hub (sem conexão).';
+    var m = 'STT indisponível no Hub (erro de rede/CORS).';
     setOrbState('', m);
     toast(m);
   });
@@ -2694,15 +2710,26 @@ function tentarComandoCasaLocal(raw){
   var t = _normalizarTextoCmd(raw);
   if(!t) return false;
 
-  // Modo jogo -> liga TV 58 + Xbox
+  // Modo jogo -> liga TV + Xbox + Ar
   if(/\bmodo jogo\b/.test(t)){
-    _enviarHubCasaLocal('tv_58', 'ligar', {ligado:true}, null, 'TV 58', 'Modo jogo: ligando TV 58 e Xbox.');
-    _enviarHubCasaLocal('xbox', 'ligar', {ligado:true}, null, 'Xbox', 'Modo jogo: TV 58 e Xbox ligados.');
+    var arJogo = _detectarArLocal(t);
+    _enviarHubCasaLocal('tv', 'ligar', {ligado:true}, null, 'TV', 'Modo jogo: ligando TV, Xbox e ' + arJogo.nome + '.');
+    _enviarHubCasaLocal('xbox', 'ligar', {ligado:true}, null, 'Xbox', 'Modo jogo: Xbox ligado.');
+    _enviarHubCasaLocal(arJogo.id, 'ligar', {ligado:true}, null, arJogo.nome, 'Modo jogo: TV, Xbox e ' + arJogo.nome + ' ligados.');
     return true;
   }
 
-  var isLigar = /\b(liga|ligar|acende|acender|ativa|ativar)\b/.test(t);
-  var isDesligar = /\b(desliga|desligar|apaga|apagar|desativa|desativar)\b/.test(t);
+  // Desliga tudo / apaga tudo
+  if(/\b(desliga|desligar|apaga|apagar)\s+tudo\b/.test(t)){
+    _enviarHubCasaLocal('luz_quarto', 'desligar', {ligado:false}, null, 'Luzes do quarto', 'Desligando luzes, TV, Xbox e ar.');
+    _enviarHubCasaLocal('tv', 'desligar', {ligado:false}, null, 'TV', 'TV desligada.');
+    _enviarHubCasaLocal('xbox', 'desligar', {ligado:false}, null, 'Xbox', 'Xbox desligado.');
+    _enviarHubCasaLocal('ar', 'desligar', {ligado:false}, null, 'Ar', 'Tudo desligado.');
+    return true;
+  }
+
+  var isLigar = /\b(liga|ligar|ligue|acende|acender|acenda|ativa|ativar|ative|bota|coloca|poe|põe)\b/.test(t);
+  var isDesligar = /\b(desliga|desligar|desligue|apaga|apagar|apague|desativa|desativar|desative|fecha|fechar)\b/.test(t);
 
   // Brilho (aumentar / diminuir)
   if(/\b(brilho|claro|escuro)\b/.test(t)){
@@ -4047,15 +4074,29 @@ function portaMostrarMsg(msg){
   if(empMsg) empMsg.textContent = msg;
 }
 
+function _portaNormalizarUrlFoto(rawUrl){
+  var u = String(rawUrl || '').replace(/^\s+|\s+$/g, '');
+  if(!u) return '';
+  if(u.indexOf('http://') !== 0 && u.indexOf('https://') !== 0){
+    if(u.charAt(0) === '/') u = HUB_URL + u;
+    else u = HUB_URL + '/' + u;
+  }
+  if(TOKEN && u.indexOf(HUB_URL) === 0 && u.indexOf('token=') === -1){
+    u += (u.indexOf('?') > -1 ? '&' : '?') + 'token=' + encodeURIComponent(TOKEN);
+  }
+  return u;
+}
+
 function portaExibirFotoAtual(){
   if(!PORTA_FOTOS.length){
-    portaMostrarMsg('Aguardando fotos em /api/fotos');
+    portaMostrarMsg('0 fotos em /api/fotos');
     return;
   }
-  var url = PORTA_FOTOS[PORTA_IDX % PORTA_FOTOS.length];
-  if(typeof url === 'object' && url){ url = url.url || url.src || ''; }
+  var item = PORTA_FOTOS[PORTA_IDX % PORTA_FOTOS.length];
+  var raw = (typeof item === 'object' && item) ? (item.url || item.src || item.path || '') : item;
+  var url = _portaNormalizarUrlFoto(raw);
   if(!url){
-    portaMostrarMsg('Aguardando fotos em /api/fotos');
+    portaMostrarMsg('URL de foto inválida em /api/fotos');
     return;
   }
   var img = document.getElementById('porta-img');
@@ -4068,7 +4109,7 @@ function portaExibirFotoAtual(){
     setTimeout(function(){ img.className = 'visible'; }, 30);
   };
   img.onerror = function(){
-    portaMostrarMsg('Aguardando fotos em /api/fotos');
+    portaMostrarMsg('Falha ao carregar imagem: ' + url.replace(/token=[^&]+/, 'token=***'));
   };
   img.src = url;
   PORTA_IDX = (PORTA_IDX + 1) % PORTA_FOTOS.length;
@@ -4079,20 +4120,21 @@ function carregarFotosPorta(){
     portaMostrarMsg('Configure o Token em Config para carregar /api/fotos');
     return;
   }
+  portaMostrarMsg('Carregando fotos de /api/fotos…');
   fetch(HUB_URL + '/api/fotos?token=' + encodeURIComponent(TOKEN))
     .then(function(r){
-      if(!r.ok) throw new Error('HTTP ' + r.status);
+      if(!r.ok) throw new Error('HTTP ' + r.status + ' em /api/fotos');
       return r.json();
     })
     .then(function(d){
       var lista = [];
-      if(d && d.fotos && d.fotos.length) lista = d.fotos;
-      else if(d && d.items && d.items.length) lista = d.items;
-      else if(Object.prototype.toString.call(d) === '[object Array]') lista = d;
+      if(Object.prototype.toString.call(d) === '[object Array]') lista = d;
+      else if(d && Object.prototype.toString.call(d.fotos) === '[object Array]') lista = d.fotos;
+      else if(d && Object.prototype.toString.call(d.items) === '[object Array]') lista = d.items;
       PORTA_FOTOS = lista;
       PORTA_IDX = 0;
       if(!PORTA_FOTOS.length){
-        portaMostrarMsg('Aguardando fotos em /api/fotos');
+        portaMostrarMsg('0 fotos em /api/fotos');
       } else {
         portaExibirFotoAtual();
         if(PORTA_SLIDE_TIMER) clearInterval(PORTA_SLIDE_TIMER);
@@ -4101,9 +4143,12 @@ function carregarFotosPorta(){
         }, 12000);
       }
     })
-    .catch(function(){
+    .catch(function(err){
       PORTA_FOTOS = [];
-      portaMostrarMsg('Aguardando fotos em /api/fotos');
+      var msg = (err && err.message && err.message.indexOf('HTTP ') === 0)
+        ? err.message
+        : 'Erro de CORS/rede em /api/fotos';
+      portaMostrarMsg(msg);
     });
 }
 
